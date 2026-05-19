@@ -19,7 +19,7 @@ export const products: Product[] = [
     regularPrice: 1599,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/139.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -30,7 +30,7 @@ export const products: Product[] = [
     regularPrice: 1499,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/92-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -41,7 +41,7 @@ export const products: Product[] = [
     regularPrice: 750,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-23.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -52,7 +52,7 @@ export const products: Product[] = [
     regularPrice: 1250,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/161-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -63,7 +63,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/116-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -74,7 +74,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-16-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -85,7 +85,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/142-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -96,7 +96,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/168-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -107,7 +107,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/91-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -118,7 +118,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/101-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -129,7 +129,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-15-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -140,7 +140,7 @@ export const products: Product[] = [
     regularPrice: 899,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/79-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -151,7 +151,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/93-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -162,7 +162,7 @@ export const products: Product[] = [
     regularPrice: 14000,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-14-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -173,7 +173,7 @@ export const products: Product[] = [
     regularPrice: 4999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-3-1.png",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -184,7 +184,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/49-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -195,7 +195,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/48-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -206,7 +206,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/156-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -217,7 +217,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/153-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -228,7 +228,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/125-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -239,7 +239,7 @@ export const products: Product[] = [
     regularPrice: 1800,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/32-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -250,7 +250,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Leads-Gorilla-2.0-AI-Powered-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -261,7 +261,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/56-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -272,7 +272,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-13-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -283,7 +283,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/140-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -294,7 +294,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/137-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -305,7 +305,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/50-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -316,7 +316,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/26-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -327,7 +327,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/27-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -338,7 +338,7 @@ export const products: Product[] = [
     regularPrice: 14999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/175-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -349,7 +349,7 @@ export const products: Product[] = [
     regularPrice: 899,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/157-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -360,7 +360,7 @@ export const products: Product[] = [
     regularPrice: 3500,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/175-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -371,7 +371,7 @@ export const products: Product[] = [
     regularPrice: 499,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/144-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -382,7 +382,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/115-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -393,7 +393,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/114-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -404,7 +404,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/97-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -415,7 +415,7 @@ export const products: Product[] = [
     regularPrice: 1599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/98-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -426,7 +426,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/99-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -437,7 +437,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/102-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -448,7 +448,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/104-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -459,7 +459,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/107-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -470,7 +470,7 @@ export const products: Product[] = [
     regularPrice: 3999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-12-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -481,7 +481,7 @@ export const products: Product[] = [
     regularPrice: 3599,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/28-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -492,7 +492,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/130-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -503,7 +503,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/119-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -514,7 +514,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/108-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -525,7 +525,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/109-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -536,7 +536,7 @@ export const products: Product[] = [
     regularPrice: 699,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/110-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -547,7 +547,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/111-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -558,7 +558,7 @@ export const products: Product[] = [
     regularPrice: 2999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/112-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -569,7 +569,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/113-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -580,7 +580,7 @@ export const products: Product[] = [
     regularPrice: 9600,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-11-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -591,7 +591,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/29-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -602,7 +602,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/95-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -613,7 +613,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/148-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -624,7 +624,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/154-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -635,7 +635,7 @@ export const products: Product[] = [
     regularPrice: 4999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/30-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -646,7 +646,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/96-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -657,7 +657,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/134-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -668,7 +668,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/58-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -679,7 +679,7 @@ export const products: Product[] = [
     regularPrice: 24999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-10-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -690,7 +690,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-2-1.png",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -701,7 +701,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-9-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -712,7 +712,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-8-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -723,7 +723,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/109-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -734,7 +734,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-1.png",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -745,7 +745,7 @@ export const products: Product[] = [
     regularPrice: 1299,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/69-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -756,7 +756,7 @@ export const products: Product[] = [
     regularPrice: 450,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-7-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -767,7 +767,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-6-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -778,7 +778,7 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/66-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -789,7 +789,7 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/65-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -800,7 +800,7 @@ export const products: Product[] = [
     regularPrice: 399,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-4.png",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -811,7 +811,7 @@ export const products: Product[] = [
     regularPrice: 249,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/77-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -822,7 +822,7 @@ export const products: Product[] = [
     regularPrice: 249,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/77-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -833,7 +833,7 @@ export const products: Product[] = [
     regularPrice: 399,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/76-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -844,7 +844,7 @@ export const products: Product[] = [
     regularPrice: 399,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/75-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -855,7 +855,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-5-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -866,7 +866,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/85-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -877,7 +877,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/82-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -888,7 +888,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/72-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -899,7 +899,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/80-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -910,7 +910,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/83-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -921,7 +921,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/84-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -932,7 +932,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/87-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -943,7 +943,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Discover-The-Ultimate-eBooks-Bundle-300000-eBooks-500-Genres-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -954,7 +954,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-3-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -965,7 +965,7 @@ export const products: Product[] = [
     regularPrice: 3999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/163-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -976,7 +976,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/52-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -987,7 +987,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/28-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -998,7 +998,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/47-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1009,7 +1009,7 @@ export const products: Product[] = [
     regularPrice: 2999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-4-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1020,7 +1020,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/31-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1031,7 +1031,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/46-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1042,7 +1042,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/45-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1053,7 +1053,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/46-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1064,7 +1064,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-2-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1075,7 +1075,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/44-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1086,7 +1086,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/43-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1097,7 +1097,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/42-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1108,7 +1108,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/41-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1119,7 +1119,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/40-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1130,7 +1130,7 @@ export const products: Product[] = [
     regularPrice: 250,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-1-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1141,7 +1141,7 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-3.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1152,7 +1152,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/37-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1163,7 +1163,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/34-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1174,7 +1174,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/180-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1185,7 +1185,7 @@ export const products: Product[] = [
     regularPrice: 1250,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/62-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1196,7 +1196,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/71-1-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1207,7 +1207,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/162-1-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1218,7 +1218,7 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/24-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1229,7 +1229,7 @@ export const products: Product[] = [
     regularPrice: 8999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/21-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1240,7 +1240,7 @@ export const products: Product[] = [
     regularPrice: 2999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/20-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1251,7 +1251,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/19-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1262,7 +1262,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/18-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1273,7 +1273,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/17-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1284,7 +1284,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/15-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1295,7 +1295,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/14-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1306,7 +1306,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/13-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1317,7 +1317,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/12-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1328,7 +1328,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/11-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1339,7 +1339,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/10-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1350,7 +1350,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/100-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1361,7 +1361,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/9-2.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1372,7 +1372,7 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-17-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1383,7 +1383,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-18-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1394,7 +1394,7 @@ export const products: Product[] = [
     regularPrice: 899,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-19-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1405,7 +1405,7 @@ export const products: Product[] = [
     regularPrice: 19000,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-20-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1416,7 +1416,7 @@ export const products: Product[] = [
     regularPrice: 15000,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-21-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1427,7 +1427,7 @@ export const products: Product[] = [
     regularPrice: 6500,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-5.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1438,7 +1438,7 @@ export const products: Product[] = [
     regularPrice: 15000,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-1-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1449,7 +1449,7 @@ export const products: Product[] = [
     regularPrice: 1000,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-2-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1460,7 +1460,7 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-3-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1471,7 +1471,7 @@ export const products: Product[] = [
     regularPrice: 1200,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-4-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1482,7 +1482,7 @@ export const products: Product[] = [
     regularPrice: 5000,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-22-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1493,7 +1493,7 @@ export const products: Product[] = [
     regularPrice: 3000,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-2-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1504,7 +1504,7 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/moviebox-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1515,7 +1515,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/sonyliv-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1526,7 +1526,7 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/jiocinema-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1537,7 +1537,7 @@ export const products: Product[] = [
     regularPrice: 1199,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/spotify-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1548,7 +1548,7 @@ export const products: Product[] = [
     regularPrice: 1500,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-3-1-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   },
   {
@@ -1559,7 +1559,7 @@ export const products: Product[] = [
     regularPrice: 1499,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-2-1-1.jpg",
-    externalUrl: "https://cosmofeed.com/vp/642a0b95713227002add768b",
+    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
     buttonText: "Buy Now"
   }
 ];

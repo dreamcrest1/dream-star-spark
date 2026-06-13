@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, ExternalLink, Clock, Zap } from 'lucide-react';
 import Navbar from '@/components/Navbar';

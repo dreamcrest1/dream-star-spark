@@ -12,6 +12,7 @@ import Contact from "./pages/Contact";
 import Terms from "./pages/Terms";
 import Blog from "./pages/Blog";
 import AiTools from "./pages/AiTools";
+import AiToolDetail from "./pages/AiToolDetail";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 import StickmanMascot from "./components/StickmanMascot";
@@ -54,6 +55,7 @@ const AppShell = () => {
         <Route path="/terms" element={<Terms />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/ai-tools" element={<AiTools />} />
+        <Route path="/ai-tools/:id" element={<AiToolDetail />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
 
         {/* Admin */}

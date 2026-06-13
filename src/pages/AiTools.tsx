@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, ExternalLink, Clock, Zap } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -91,23 +92,27 @@ const AiTools = () => {
               whileHover={{ y: -4 }}
               className="glass-card rounded-2xl overflow-hidden border border-border/50 hover:border-neon-pink/60 transition-all group flex flex-col"
             >
-              <div className="aspect-square bg-deep-purple/40 relative overflow-hidden">
-                <ProductImage
-                  src={guessLogo(tool.name, tool.image)}
-                  name={tool.name}
-                  className="w-full h-full transition-transform group-hover:scale-105"
-                />
-                {tool.validity && (
-                  <Badge className="absolute top-2 right-2 bg-neon-cyan/90 text-background border-0">
-                    <Clock className="w-3 h-3 mr-1" />
-                    {tool.validity}
-                  </Badge>
-                )}
-              </div>
+              <Link to={`/ai-tools/${tool.id}`} className="block">
+                <div className="aspect-square bg-deep-purple/40 relative overflow-hidden">
+                  <ProductImage
+                    src={guessLogo(tool.name, tool.image)}
+                    name={tool.name}
+                    className="w-full h-full transition-transform group-hover:scale-105"
+                  />
+                  {tool.validity && (
+                    <Badge className="absolute top-2 right-2 bg-neon-cyan/90 text-background border-0">
+                      <Clock className="w-3 h-3 mr-1" />
+                      {tool.validity}
+                    </Badge>
+                  )}
+                </div>
+              </Link>
               <div className="p-4 flex flex-col flex-1">
-                <h3 className="font-display font-bold text-sm mb-2 line-clamp-2 min-h-[2.5rem]">
-                  {tool.name}
-                </h3>
+                <Link to={`/ai-tools/${tool.id}`}>
+                  <h3 className="font-display font-bold text-sm mb-2 line-clamp-2 min-h-[2.5rem] hover:text-neon-cyan transition-colors">
+                    {tool.name}
+                  </h3>
+                </Link>
                 <div className="flex items-center gap-1 text-xs text-muted-foreground mb-3">
                   <Zap className="w-3 h-3 text-neon-pink" />
                   <span className="line-clamp-1">{tool.activation}</span>

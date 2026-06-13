@@ -1,0 +1,147 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Search, ExternalLink, Clock, Zap } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
+import ProductImage from '@/components/ProductImage';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { aiTools } from '@/data/aiTools';
+import { guessLogo } from '@/lib/guessLogo';
+
+const BUY_URL = 'https://secure.paypur.in/p/be41d9e16f5c9ac1';
+
+const AiTools = () => {
+  const [q, setQ] = useState('');
+  const [validity, setValidity] = useState<string>('all');
+
+  const validityOptions = useMemo(() => {
+    const set = new Set(aiTools.map((t) => t.validity).filter(Boolean));
+    return ['all', ...Array.from(set)];
+  }, []);
+
+  const filtered = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    return aiTools.filter((t) => {
+      const matchQ = !term || t.name.toLowerCase().includes(term);
+      const matchV = validity === 'all' || t.validity === validity;
+      return matchQ && matchV;
+    });
+  }, [q, validity]);
+
+  return (
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      <SEO
+        title="AI Tools Subscriptions – Dreamstar Solution"
+        description="Premium AI tools at unbeatable prices: ChatGPT, Claude, Perplexity, ElevenLabs, Lovable, Cursor, Adobe, Canva, and 100+ more."
+      />
+      <Navbar />
+
+      <main className="pt-32 pb-20 px-4 max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-12"
+        >
+          <h1 className="font-display text-4xl md:text-6xl font-bold mb-4">
+            <span className="text-neon-pink neon-text">AI</span>{' '}
+            <span className="text-neon-cyan neon-text-cyan">TOOLS</span>
+          </h1>
+          <p className="text-muted-foreground max-w-2xl mx-auto font-body">
+            {aiTools.length}+ premium AI tools and SaaS subscriptions at insane prices. Activated on
+            your email — start using in minutes.
+          </p>
+        </motion.div>
+
+        {/* Filters */}
+        <div className="glass-card rounded-2xl p-4 mb-8 flex flex-col md:flex-row gap-3 border border-border/50">
+          <div className="flex-1 flex items-center gap-2 px-3 rounded-lg bg-background/50 border border-border">
+            <Search className="w-4 h-4 text-muted-foreground" />
+            <Input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search tools (ChatGPT, Claude, Cursor...)"
+              className="border-0 bg-transparent focus-visible:ring-0"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {validityOptions.map((v) => (
+              <Button
+                key={v}
+                size="sm"
+                variant={validity === v ? 'default' : 'outline'}
+                onClick={() => setValidity(v)}
+                className="text-xs"
+              >
+                {v === 'all' ? 'All Durations' : v}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          {filtered.map((tool, i) => (
+            <motion.div
+              key={tool.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: Math.min(i * 0.02, 0.4) }}
+              whileHover={{ y: -4 }}
+              className="glass-card rounded-2xl overflow-hidden border border-border/50 hover:border-neon-pink/60 transition-all group flex flex-col"
+            >
+              <div className="aspect-square bg-deep-purple/40 relative overflow-hidden">
+                <ProductImage
+                  src={guessLogo(tool.name, tool.image)}
+                  name={tool.name}
+                  className="w-full h-full transition-transform group-hover:scale-105"
+                />
+                {tool.validity && (
+                  <Badge className="absolute top-2 right-2 bg-neon-cyan/90 text-background border-0">
+                    <Clock className="w-3 h-3 mr-1" />
+                    {tool.validity}
+                  </Badge>
+                )}
+              </div>
+              <div className="p-4 flex flex-col flex-1">
+                <h3 className="font-display font-bold text-sm mb-2 line-clamp-2 min-h-[2.5rem]">
+                  {tool.name}
+                </h3>
+                <div className="flex items-center gap-1 text-xs text-muted-foreground mb-3">
+                  <Zap className="w-3 h-3 text-neon-pink" />
+                  <span className="line-clamp-1">{tool.activation}</span>
+                </div>
+                <div className="mt-auto flex items-center justify-between gap-2">
+                  <div className="font-display font-bold text-lg text-neon-pink">
+                    {tool.price ? `₹${tool.price}` : 'Contact'}
+                  </div>
+                  <a
+                    href={BUY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-neon-pink to-neon-cyan text-background text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                  >
+                    Buy
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <div className="text-center py-20 text-muted-foreground">
+            No tools match your search.
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default AiTools;

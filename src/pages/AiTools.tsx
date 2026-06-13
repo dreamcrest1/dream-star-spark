@@ -116,15 +116,26 @@ const AiTools = () => {
                   <div className="font-display font-bold text-lg text-neon-pink">
                     {tool.price ? `₹${tool.price}` : 'Contact'}
                   </div>
-                  <a
-                    href={BUY_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-neon-pink to-neon-cyan text-background text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
-                  >
-                    Buy
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  {tool.price ? (
+                    <BuyNowButton
+                      productId={tool.id}
+                      productName={tool.name}
+                      amount={Number(tool.price)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-neon-pink to-neon-cyan text-background text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                    >
+                      Buy
+                      <ExternalLink className="w-3 h-3" />
+                    </BuyNowButton>
+                  ) : (
+                    <a
+                      href="https://wa.me/919991483279"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-neon-cyan/50 text-neon-cyan text-xs font-bold uppercase tracking-wider hover:bg-neon-cyan/10 transition-colors"
+                    >
+                      Enquire
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

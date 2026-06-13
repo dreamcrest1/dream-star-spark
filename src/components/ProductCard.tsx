@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Sparkles, Eye } from 'lucide-react';
+import { Sparkles, Eye, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { type Product } from '@/data/products';
 import ProductImage from '@/components/ProductImage';
-import { trackProductClick } from '@/lib/trackClick';
+import BuyNowButton from '@/components/BuyNowButton';
 
 interface ProductCardProps {
   product: Product;
@@ -11,7 +11,7 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
-  const { id, name, image, regularPrice, salePrice, externalUrl } = product;
+  const { id, name, image, regularPrice, salePrice } = product;
   const displayPrice = salePrice ?? regularPrice;
   const discount = salePrice ? Math.round(((regularPrice - salePrice) / regularPrice) * 100) : 0;
   return (
@@ -60,16 +60,15 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
               <Eye className="w-4 h-4" />
               View
             </Link>
-            <a
-              href={externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackProductClick({ id, name })}
+            <BuyNowButton
+              productId={id}
+              productName={name}
+              amount={displayPrice}
               className="px-4 py-2 bg-gradient-to-r from-neon-pink to-neon-purple rounded-xl font-display font-bold uppercase text-xs flex items-center gap-2 hover:scale-105 transition-transform text-white"
             >
+              <ShoppingBag className="w-4 h-4" />
               Buy Now
-              <ExternalLink className="w-4 h-4" />
-            </a>
+            </BuyNowButton>
           </motion.div>
         </div>
 

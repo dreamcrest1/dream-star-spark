@@ -163,8 +163,33 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
           </motion.div>
         </div>
 
-        {/* Bottom */}
+        {/* Payment Partner */}
         <div className="pt-8 border-t border-border/50">
+          <a
+            href="https://upi.paypur.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto max-w-md flex flex-col sm:flex-row items-center justify-center gap-4 px-6 py-4 rounded-2xl glass-card border border-neon-cyan/30 hover:border-neon-cyan/60 transition-colors group"
+          >
+            <img
+              src="https://upi.paypur.in/style/paypur.svg"
+              alt="PayPur — World's India First UPI Payment Gateway"
+              loading="lazy"
+              className="h-10 w-auto drop-shadow-[0_0_8px_hsl(var(--neon-cyan)/0.4)] group-hover:scale-105 transition-transform"
+            />
+            <div className="text-center sm:text-left">
+              <div className="font-display text-sm font-bold tracking-wider">
+                <span className="text-neon-cyan neon-text-cyan">World's India First</span>
+              </div>
+              <div className="font-body text-xs text-muted-foreground">
+                UPI Payment Gateway — <span className="text-neon-pink font-bold">PayPur</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        {/* Bottom */}
+        <div className="pt-6 mt-6 border-t border-border/50">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground font-body text-center md:text-left">
               {footer.copyright || '© 2026 Dreamstar Solution. All rights reserved.'}

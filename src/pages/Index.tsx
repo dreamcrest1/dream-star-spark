@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import Preloader from '@/components/Preloader';
 import InteractiveBackground from '@/components/InteractiveBackground';
 import InteractiveElements from '@/components/InteractiveElements';
 import CursorTrail from '@/components/CursorTrail';
@@ -34,7 +32,6 @@ const SECTION_COMPONENTS: Record<SectionId, React.FC> = {
 };
 
 const Index = () => {
-  const [isLoading, setIsLoading] = useState(true);
   const layout = useHomeLayout();
 
   return (
@@ -46,28 +43,24 @@ const Index = () => {
         canonical="https://dreamstarsolution.com/"
         jsonLd={homeJsonLd}
       />
-      {isLoading && <Preloader onComplete={() => setIsLoading(false)} />}
+      <div className="relative min-h-screen">
+        <InteractiveBackground />
+        <InteractiveElements />
+        <CursorTrail />
 
-      {!isLoading && (
-        <div className="relative min-h-screen">
-          <InteractiveBackground />
-          <InteractiveElements />
-          <CursorTrail />
-
-          <div className="relative z-10">
-            <Navbar />
-            <main>
-              {layout
-                .filter((s) => s.enabled)
-                .map(({ id }) => {
-                  const Section = SECTION_COMPONENTS[id];
-                  return Section ? <Section key={id} /> : null;
-                })}
-            </main>
-            <Footer />
-          </div>
+        <div className="relative z-10">
+          <Navbar />
+          <main>
+            {layout
+              .filter((s) => s.enabled)
+              .map(({ id }) => {
+                const Section = SECTION_COMPONENTS[id];
+                return Section ? <Section key={id} /> : null;
+              })}
+          </main>
+          <Footer />
         </div>
-      )}
+      </div>
     </>
   );
 };

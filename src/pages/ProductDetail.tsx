@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import ProductCard from '@/components/ProductCard';
 import ProductImage from '@/components/ProductImage';
 import { trackProductClick } from '@/lib/trackClick';
+import BuyNowButton from '@/components/BuyNowButton';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();

@@ -10,8 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { aiTools } from '@/data/aiTools';
 import { guessLogo } from '@/lib/guessLogo';
-
-const BUY_URL = 'https://secure.paypur.in/p/be41d9e16f5c9ac1';
+import BuyNowButton from '@/components/BuyNowButton';
 
 const AiTools = () => {
   const [q, setQ] = useState('');

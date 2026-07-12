@@ -128,7 +128,7 @@ Deno.serve(async (req) => {
     const signature = await hmacHex([order_id, amount, surl, furl].join('|'), SALT);
 
     // Insert pending order BEFORE calling PayPur so we have a record even if PayPur errors.
-    const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+    // (`admin` client already created above for the discount lookup.)
 
     // Best-effort: link to user if the request carried an Authorization JWT.
     let user_id: string | null = null;

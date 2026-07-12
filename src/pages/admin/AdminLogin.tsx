@@ -35,9 +35,9 @@ const AdminLogin = () => {
         description="Admin panel login for Dreamstar Solution."
         noindex
       />
-      <Card className="w-full max-w-md p-8 glass-card border-neon-pink/30">
+      <Card className="w-full max-w-md p-8 glass-card border-primary/30">
         <div className="flex justify-center mb-6">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-neon-pink to-neon-purple flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center">
             <Lock className="w-8 h-8 text-white" />
           </div>
         </div>
@@ -55,7 +55,7 @@ const AdminLogin = () => {
               required
             />
           </div>
-          <Button type="submit" className="w-full bg-gradient-to-r from-neon-pink to-neon-purple text-white">
+          <Button type="submit" className="w-full bg-gradient-to-r from-primary to-primary text-white">
             Sign In
           </Button>
         </form>

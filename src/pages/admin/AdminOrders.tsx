@@ -37,8 +37,8 @@ const AdminOrders = () => {
     <AdminLayout title="Orders">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-2 text-sm">
-          <div className="glass-card px-3 py-1.5 rounded-lg border border-border/50">Total orders: <span className="text-neon-cyan font-bold">{orders.length}</span></div>
-          <div className="glass-card px-3 py-1.5 rounded-lg border border-border/50">Successful revenue: <span className="text-neon-pink font-bold">₹{totalSuccess.toLocaleString()}</span></div>
+          <div className="glass-card px-3 py-1.5 rounded-lg border border-border/50">Total orders: <span className="text-primary font-bold">{orders.length}</span></div>
+          <div className="glass-card px-3 py-1.5 rounded-lg border border-border/50">Successful revenue: <span className="text-primary font-bold">₹{totalSuccess.toLocaleString()}</span></div>
         </div>
         <div className="flex items-center gap-2">
           <div className="relative">
@@ -80,7 +80,7 @@ const AdminOrders = () => {
                   <td className="p-3 align-top max-w-xs">
                     <div className="line-clamp-2">{o.product_summary}</div>
                   </td>
-                  <td className="p-3 align-top text-right font-display text-neon-pink">₹{Number(o.amount).toLocaleString()}</td>
+                  <td className="p-3 align-top text-right font-display text-primary">₹{Number(o.amount).toLocaleString()}</td>
                   <td className="p-3 align-top">
                     <span className={`text-[10px] uppercase px-2 py-1 rounded-full border ${statusColor[o.status] || statusColor.pending}`}>{o.status}</span>
                   </td>

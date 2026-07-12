@@ -118,7 +118,7 @@ const FlappyGame = ({ onBack }: { onBack: () => void }) => {
 
   return (
     <div
-      className="relative bg-gradient-to-b from-background via-background/90 to-neon-purple/10 cursor-pointer select-none"
+      className="relative bg-gradient-to-b from-background via-background/90 to-primary/10 cursor-pointer select-none"
       style={{ width: CANVAS_WIDTH, height: CANVAS_HEIGHT }}
       onClick={jump}
     >
@@ -129,12 +129,12 @@ const FlappyGame = ({ onBack }: { onBack: () => void }) => {
         <RotateCcw className="w-3 h-3 text-muted-foreground" />
       </button>
 
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 text-xs font-bold text-neon-cyan">
+      <div className="absolute top-2 left-1/2 -translate-x-1/2 text-xs font-bold text-primary">
         {score} | Best: {highScore}
       </div>
 
       <motion.div
-        className="absolute w-5 h-5 rounded-full bg-gradient-to-br from-neon-yellow to-neon-orange shadow-lg"
+        className="absolute w-5 h-5 rounded-full bg-gradient-to-br from-neon-yellow to-primary shadow-lg"
         style={{ left: 30, top: birdY, transform: `rotate(${Math.min(birdVelocity * 3, 45)}deg)` }}
       >
         <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-white" />
@@ -159,7 +159,7 @@ const FlappyGame = ({ onBack }: { onBack: () => void }) => {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm">
           <div className="text-center">
             <p className="text-sm font-bold text-destructive mb-1">Game Over!</p>
-            <p className="text-xs text-neon-cyan">Score: {score}</p>
+            <p className="text-xs text-primary">Score: {score}</p>
           </div>
         </motion.div>
       )}
@@ -262,7 +262,7 @@ const SnakeGame = ({ onBack }: { onBack: () => void }) => {
             />
           ))}
           <div
-            className="absolute rounded-full bg-neon-pink animate-pulse"
+            className="absolute rounded-full bg-primary animate-pulse"
             style={{ left: food.x * CELL_SIZE, top: food.y * CELL_SIZE, width: CELL_SIZE - 1, height: CELL_SIZE - 1 }}
           />
         </div>
@@ -365,7 +365,7 @@ const MemoryGame = ({ onBack }: { onBack: () => void }) => {
         <button onClick={onBack} className="p-1 hover:bg-muted rounded">
           <ChevronLeft className="w-4 h-4 text-muted-foreground" />
         </button>
-        <span className="text-xs text-neon-purple">Moves: {moves} | Best: {bestMoves === 999 ? '-' : bestMoves}</span>
+        <span className="text-xs text-primary">Moves: {moves} | Best: {bestMoves === 999 ? '-' : bestMoves}</span>
         <button onClick={initGame} className="p-1 hover:bg-muted rounded">
           <RotateCcw className="w-3 h-3 text-muted-foreground" />
         </button>
@@ -377,7 +377,7 @@ const MemoryGame = ({ onBack }: { onBack: () => void }) => {
             key={i}
             onClick={() => handleClick(i)}
             className={`aspect-square rounded-lg text-lg flex items-center justify-center transition-all ${
-              card.flipped || card.matched ? 'bg-neon-purple/30' : 'bg-muted hover:bg-muted/80'
+              card.flipped || card.matched ? 'bg-primary/30' : 'bg-muted hover:bg-muted/80'
             } ${card.matched ? 'opacity-50' : ''}`}
             whileTap={{ scale: 0.95 }}
           >
@@ -389,7 +389,7 @@ const MemoryGame = ({ onBack }: { onBack: () => void }) => {
       {allMatched && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm">
           <div className="text-center">
-            <p className="text-sm font-bold text-neon-purple mb-1">🎉 You Won!</p>
+            <p className="text-sm font-bold text-primary mb-1">🎉 You Won!</p>
             <p className="text-xs">In {moves} moves</p>
           </div>
         </motion.div>
@@ -448,21 +448,21 @@ const ReactionGame = ({ onBack }: { onBack: () => void }) => {
       <div
         onClick={handleClick}
         className={`w-full h-full flex flex-col items-center justify-center cursor-pointer transition-colors ${
-          state === 'waiting' || state === 'result' ? 'bg-neon-cyan/20' :
-          state === 'ready' ? 'bg-neon-pink/30' :
+          state === 'waiting' || state === 'result' ? 'bg-primary/20' :
+          state === 'ready' ? 'bg-primary/30' :
           'bg-neon-green/40'
         }`}
       >
         {state === 'waiting' && (
           <div className="text-center">
-            <Target className="w-10 h-10 text-neon-cyan mx-auto mb-2" />
+            <Target className="w-10 h-10 text-primary mx-auto mb-2" />
             <p className="text-sm font-medium">Click to Start</p>
             <p className="text-xs text-muted-foreground mt-1">Best: {bestTime === 999 ? '-' : `${bestTime}ms`}</p>
           </div>
         )}
         {state === 'ready' && (
           <div className="text-center">
-            <p className="text-lg font-bold text-neon-pink">Wait...</p>
+            <p className="text-lg font-bold text-primary">Wait...</p>
             <p className="text-xs text-muted-foreground">Click when green!</p>
           </div>
         )}
@@ -474,9 +474,9 @@ const ReactionGame = ({ onBack }: { onBack: () => void }) => {
         )}
         {state === 'result' && (
           <div className="text-center">
-            <p className="text-2xl font-bold text-neon-cyan">{reactionTime}ms</p>
+            <p className="text-2xl font-bold text-primary">{reactionTime}ms</p>
             <p className="text-xs text-muted-foreground mt-1">Click to try again</p>
-            <p className="text-xs text-neon-purple mt-2">Best: {bestTime}ms</p>
+            <p className="text-xs text-primary mt-2">Best: {bestTime}ms</p>
           </div>
         )}
       </div>
@@ -587,7 +587,7 @@ const TicTacToeGame = ({ onBack }: { onBack: () => void }) => {
         <button onClick={onBack} className="p-1 hover:bg-muted rounded">
           <ChevronLeft className="w-4 h-4 text-muted-foreground" />
         </button>
-        <span className="text-xs text-neon-cyan">Wins: {wins}</span>
+        <span className="text-xs text-primary">Wins: {wins}</span>
         <button onClick={resetGame} className="p-1 hover:bg-muted rounded">
           <RotateCcw className="w-3 h-3 text-muted-foreground" />
         </button>
@@ -601,8 +601,8 @@ const TicTacToeGame = ({ onBack }: { onBack: () => void }) => {
             className="aspect-square rounded-lg bg-muted hover:bg-muted/80 flex items-center justify-center text-2xl font-bold"
             whileTap={{ scale: 0.95 }}
           >
-            {cell === 'X' && <span className="text-neon-cyan">X</span>}
-            {cell === 'O' && <span className="text-neon-pink">O</span>}
+            {cell === 'X' && <span className="text-primary">X</span>}
+            {cell === 'O' && <span className="text-primary">O</span>}
           </motion.button>
         ))}
       </div>
@@ -617,7 +617,7 @@ const TicTacToeGame = ({ onBack }: { onBack: () => void }) => {
             <p className="text-sm font-bold mb-2">
               {winner === 'X' ? '🎉 You Won!' : winner === 'O' ? '😢 AI Wins!' : '🤝 Draw!'}
             </p>
-            <button onClick={resetGame} className="text-xs text-neon-cyan underline">Play Again</button>
+            <button onClick={resetGame} className="text-xs text-primary underline">Play Again</button>
           </div>
         </motion.div>
       )}
@@ -709,16 +709,16 @@ const PongGame = ({ onBack }: { onBack: () => void }) => {
       </button>
 
       <div className="absolute top-1 left-1/2 -translate-x-1/2 text-xs font-bold">
-        <span className="text-neon-cyan">{score.player}</span>
+        <span className="text-primary">{score.player}</span>
         <span className="text-muted-foreground mx-2">-</span>
-        <span className="text-neon-pink">{score.ai}</span>
+        <span className="text-primary">{score.ai}</span>
       </div>
 
       {/* Player paddle */}
-      <div className="absolute bg-neon-cyan rounded" style={{ left: 5, top: playerY, width: PADDLE_WIDTH, height: PADDLE_HEIGHT }} />
+      <div className="absolute bg-primary rounded" style={{ left: 5, top: playerY, width: PADDLE_WIDTH, height: PADDLE_HEIGHT }} />
       
       {/* AI paddle */}
-      <div className="absolute bg-neon-pink rounded" style={{ right: 5, top: aiY, width: PADDLE_WIDTH, height: PADDLE_HEIGHT }} />
+      <div className="absolute bg-primary rounded" style={{ right: 5, top: aiY, width: PADDLE_WIDTH, height: PADDLE_HEIGHT }} />
       
       {/* Ball */}
       <div className="absolute bg-white rounded-full" style={{ left: ball.x, top: ball.y, width: BALL_SIZE, height: BALL_SIZE }} />
@@ -818,7 +818,7 @@ const ColorMatchGame = ({ onBack }: { onBack: () => void }) => {
       <div className="text-center my-4">
         <p className="text-xs text-muted-foreground mb-2">Match this color:</p>
         <div className="w-16 h-16 mx-auto rounded-lg shadow-lg" style={{ backgroundColor: targetColor }} />
-        <p className="text-2xl font-bold text-neon-cyan mt-2">{score}</p>
+        <p className="text-2xl font-bold text-primary mt-2">{score}</p>
       </div>
 
       <div className="grid grid-cols-5 gap-2 mt-4">
@@ -845,7 +845,7 @@ const ColorMatchGame = ({ onBack }: { onBack: () => void }) => {
           <div className="text-center">
             <p className="text-sm font-bold text-neon-yellow mb-1">Time's Up!</p>
             <p className="text-xs">Score: {score}</p>
-            <button onClick={resetGame} className="text-xs text-neon-cyan underline mt-2">Play Again</button>
+            <button onClick={resetGame} className="text-xs text-primary underline mt-2">Play Again</button>
           </div>
         </motion.div>
       )}
@@ -956,7 +956,7 @@ const MathQuizGame = ({ onBack }: { onBack: () => void }) => {
         <p className="text-3xl font-bold my-4">
           {problem.a} {problem.op} {problem.b} = ?
         </p>
-        <p className="text-2xl font-bold text-neon-cyan">{score}</p>
+        <p className="text-2xl font-bold text-primary">{score}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-2 mt-6">
@@ -983,7 +983,7 @@ const MathQuizGame = ({ onBack }: { onBack: () => void }) => {
           <div className="text-center">
             <p className="text-sm font-bold text-neon-green mb-1">Time's Up!</p>
             <p className="text-xs">Score: {score}</p>
-            <button onClick={resetGame} className="text-xs text-neon-cyan underline mt-2">Play Again</button>
+            <button onClick={resetGame} className="text-xs text-primary underline mt-2">Play Again</button>
           </div>
         </motion.div>
       )}
@@ -1071,13 +1071,13 @@ const WhackAMoleGame = ({ onBack }: { onBack: () => void }) => {
         <button onClick={onBack} className="p-1 hover:bg-muted rounded">
           <ChevronLeft className="w-4 h-4 text-muted-foreground" />
         </button>
-        <span className="text-xs text-neon-orange">{timeLeft}s | Best: {highScore}</span>
+        <span className="text-xs text-primary">{timeLeft}s | Best: {highScore}</span>
         <button onClick={resetGame} className="p-1 hover:bg-muted rounded">
           <RotateCcw className="w-3 h-3 text-muted-foreground" />
         </button>
       </div>
 
-      <p className="text-center text-2xl font-bold text-neon-cyan mb-4">{score}</p>
+      <p className="text-center text-2xl font-bold text-primary mb-4">{score}</p>
 
       <div className="grid grid-cols-3 gap-2 mx-auto" style={{ width: 160 }}>
         {moles.map((isMole, i) => (
@@ -1085,7 +1085,7 @@ const WhackAMoleGame = ({ onBack }: { onBack: () => void }) => {
             key={i}
             onClick={() => whackMole(i)}
             className={`aspect-square rounded-lg flex items-center justify-center text-2xl transition-colors ${
-              isMole ? 'bg-neon-orange' : 'bg-muted hover:bg-muted/80'
+              isMole ? 'bg-primary' : 'bg-muted hover:bg-muted/80'
             }`}
             whileTap={{ scale: 0.9 }}
           >
@@ -1103,9 +1103,9 @@ const WhackAMoleGame = ({ onBack }: { onBack: () => void }) => {
       {gameOver && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm">
           <div className="text-center">
-            <p className="text-sm font-bold text-neon-orange mb-1">Time's Up!</p>
+            <p className="text-sm font-bold text-primary mb-1">Time's Up!</p>
             <p className="text-xs">Score: {score}</p>
-            <button onClick={resetGame} className="text-xs text-neon-cyan underline mt-2">Play Again</button>
+            <button onClick={resetGame} className="text-xs text-primary underline mt-2">Play Again</button>
           </div>
         </motion.div>
       )}
@@ -1230,7 +1230,7 @@ const BrickBreakerGame = ({ onBack }: { onBack: () => void }) => {
         <RotateCcw className="w-3 h-3 text-muted-foreground" />
       </button>
 
-      <div className="absolute top-1 left-1/2 -translate-x-1/2 text-xs font-bold text-neon-purple">{score}</div>
+      <div className="absolute top-1 left-1/2 -translate-x-1/2 text-xs font-bold text-primary">{score}</div>
 
       {/* Bricks */}
       {bricks.map((row, r) =>
@@ -1255,7 +1255,7 @@ const BrickBreakerGame = ({ onBack }: { onBack: () => void }) => {
       <div className="absolute bg-white rounded-full" style={{ left: ball.x, top: ball.y, width: BALL_SIZE, height: BALL_SIZE }} />
 
       {/* Paddle */}
-      <div className="absolute bg-neon-cyan rounded" style={{ left: paddleX, bottom: 20, width: PADDLE_WIDTH, height: PADDLE_HEIGHT }} />
+      <div className="absolute bg-primary rounded" style={{ left: paddleX, bottom: 20, width: PADDLE_WIDTH, height: PADDLE_HEIGHT }} />
 
       {/* Controls */}
       <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-4">
@@ -1274,7 +1274,7 @@ const BrickBreakerGame = ({ onBack }: { onBack: () => void }) => {
           <div className="text-center">
             <p className="text-sm font-bold mb-1">{won ? '🎉 You Won!' : '😢 Game Over!'}</p>
             <p className="text-xs">Score: {score}</p>
-            <button onClick={resetGame} className="text-xs text-neon-cyan underline mt-2">Play Again</button>
+            <button onClick={resetGame} className="text-xs text-primary underline mt-2">Play Again</button>
           </div>
         </motion.div>
       )}
@@ -1288,16 +1288,16 @@ const FloatingGame = () => {
   const [currentGame, setCurrentGame] = useState<GameType>('menu');
 
   const games = [
-    { id: 'flappy' as GameType, name: 'Flappy Star', icon: Bird, color: 'text-neon-orange' },
+    { id: 'flappy' as GameType, name: 'Flappy Star', icon: Bird, color: 'text-primary' },
     { id: 'snake' as GameType, name: 'Snake', icon: Grid3X3, color: 'text-neon-green' },
-    { id: 'memory' as GameType, name: 'Memory', icon: Grid3X3, color: 'text-neon-purple' },
-    { id: 'reaction' as GameType, name: 'Reaction', icon: Zap, color: 'text-neon-cyan' },
-    { id: 'tictactoe' as GameType, name: 'Tic-Tac-Toe', icon: Hash, color: 'text-neon-pink' },
+    { id: 'memory' as GameType, name: 'Memory', icon: Grid3X3, color: 'text-primary' },
+    { id: 'reaction' as GameType, name: 'Reaction', icon: Zap, color: 'text-primary' },
+    { id: 'tictactoe' as GameType, name: 'Tic-Tac-Toe', icon: Hash, color: 'text-primary' },
     { id: 'pong' as GameType, name: 'Pong', icon: Circle, color: 'text-neon-yellow' },
-    { id: 'colormatch' as GameType, name: 'Color Match', icon: Palette, color: 'text-neon-orange' },
+    { id: 'colormatch' as GameType, name: 'Color Match', icon: Palette, color: 'text-primary' },
     { id: 'mathquiz' as GameType, name: 'Math Quiz', icon: Calculator, color: 'text-neon-green' },
-    { id: 'whackamole' as GameType, name: 'Whack-a-Mole', icon: MousePointer, color: 'text-neon-cyan' },
-    { id: 'brickbreaker' as GameType, name: 'Brick Breaker', icon: Square, color: 'text-neon-purple' },
+    { id: 'whackamole' as GameType, name: 'Whack-a-Mole', icon: MousePointer, color: 'text-primary' },
+    { id: 'brickbreaker' as GameType, name: 'Brick Breaker', icon: Square, color: 'text-primary' },
   ];
 
   const renderGame = () => {
@@ -1320,7 +1320,7 @@ const FloatingGame = () => {
     <>
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-40 right-6 z-50 p-3 rounded-full glass-card border border-neon-cyan/40 hover:border-neon-cyan transition-all group"
+        className="fixed bottom-40 right-6 z-50 p-3 rounded-full glass-card border border-primary/40 hover:border-primary transition-all group"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, x: 50 }}
@@ -1328,7 +1328,7 @@ const FloatingGame = () => {
         transition={{ delay: 1 }}
         title="Play Mini Games"
       >
-        <Gamepad2 className="w-5 h-5 text-neon-cyan" />
+        <Gamepad2 className="w-5 h-5 text-primary" />
       </motion.button>
 
       <AnimatePresence>
@@ -1337,10 +1337,10 @@ const FloatingGame = () => {
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="fixed bottom-40 right-20 z-50 glass-card border border-neon-cyan/40 rounded-xl overflow-hidden shadow-2xl"
+            className="fixed bottom-40 right-20 z-50 glass-card border border-primary/40 rounded-xl overflow-hidden shadow-2xl"
           >
-            <div className="flex items-center justify-between px-3 py-2 bg-background/80 border-b border-neon-cyan/20">
-              <span className="text-xs font-medium text-neon-cyan">
+            <div className="flex items-center justify-between px-3 py-2 bg-background/80 border-b border-primary/20">
+              <span className="text-xs font-medium text-primary">
                 {currentGame === 'menu' ? 'Mini Games' : games.find(g => g.id === currentGame)?.name}
               </span>
               <button onClick={() => { setIsOpen(false); setCurrentGame('menu'); }} className="p-1 hover:bg-destructive/20 rounded">

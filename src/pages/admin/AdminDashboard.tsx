@@ -44,10 +44,10 @@ const AdminDashboard = () => {
   }, []);
 
   const cards = [
-    { label: 'Total Products', value: stats.products, icon: Package, color: 'text-neon-pink' },
-    { label: 'Views Today', value: stats.viewsToday, icon: Eye, color: 'text-neon-cyan' },
-    { label: 'Views (7 days)', value: stats.views7d, icon: TrendingUp, color: 'text-neon-purple' },
-    { label: 'Unique Visitors (7d)', value: stats.visitors7d, icon: Users, color: 'text-neon-orange' },
+    { label: 'Total Products', value: stats.products, icon: Package, color: 'text-primary' },
+    { label: 'Views Today', value: stats.viewsToday, icon: Eye, color: 'text-primary' },
+    { label: 'Views (7 days)', value: stats.views7d, icon: TrendingUp, color: 'text-primary' },
+    { label: 'Unique Visitors (7d)', value: stats.visitors7d, icon: Users, color: 'text-primary' },
   ];
 
   return (

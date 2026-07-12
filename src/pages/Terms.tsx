@@ -3,7 +3,6 @@ import { Shield, AlertCircle, Clock, CreditCard, Wrench, RefreshCw, HelpCircle }
 import { siteContent } from '@/data/siteContent';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SEO from '@/components/SEO';
 
@@ -25,10 +24,9 @@ const Terms = () => {
         description="Read our terms, refund policy, warranty info and AMC details. Trusted OTT and digital service provider since 2021."
         keywords="dreamstar terms, refund policy, warranty, AMC"
       />
-      <InteractiveBackground />
       <Navbar />
       
-      <main className="relative z-10 pt-24 pb-16">
+      <main className="relative z-10 pt-24 pb-32 md:pb-24">
         <div className="container mx-auto px-4">
           {/* Header */}
           <motion.div
@@ -37,7 +35,7 @@ const Terms = () => {
             className="text-center mb-12"
           >
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Terms & <span className="text-neon-cyan">Conditions</span>
+              Terms & Conditions
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
               Please read our policies carefully before making a purchase from {company.name}
@@ -73,8 +71,8 @@ const Terms = () => {
             transition={{ delay: 0.2 }}
             className="max-w-4xl mx-auto"
           >
-            <div className="bg-card/50 backdrop-blur-sm border border-neon-pink/20 rounded-2xl p-8">
-              <h2 className="font-display text-2xl font-bold text-neon-pink mb-6 flex items-center gap-2">
+            <div className="bg-card/50 backdrop-blur-sm border border-primary/20 rounded-2xl p-8">
+              <h2 className="font-display text-2xl font-bold text-primary mb-6 flex items-center gap-2">
                 <Shield className="w-6 h-6" />
                 {terms.refundPolicy.title}
               </h2>
@@ -93,9 +91,9 @@ const Terms = () => {
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 + index * 0.02 }}
-                        className="font-display text-lg font-bold text-neon-cyan mt-6 mb-2 flex items-center gap-3"
+                        className="font-display text-lg font-bold text-primary mt-6 mb-2 flex items-center gap-3"
                       >
-                        <span className="w-8 h-8 rounded-full bg-neon-cyan/20 flex items-center justify-center text-sm">
+                        <span className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm">
                           {numberMatch[1]}
                         </span>
                         {numberMatch[2]}
@@ -137,12 +135,12 @@ const Terms = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="mt-8 p-4 rounded-xl bg-neon-orange/10 border border-neon-orange/30"
+                className="mt-8 p-4 rounded-xl bg-primary/10 border border-primary/30"
               >
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="w-6 h-6 text-neon-orange flex-shrink-0 mt-0.5" />
+                  <AlertCircle className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-display font-bold text-neon-orange mb-1">Important Notice</h4>
+                    <h4 className="font-display font-bold text-primary mb-1">Important Notice</h4>
                     <p className="text-sm text-muted-foreground">
                       By purchasing from {company.name}, you agree to all the terms and conditions stated above. 
                       Our policies are designed to ensure fair service while maintaining affordable pricing for all customers.
@@ -156,19 +154,19 @@ const Terms = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="mt-6 p-4 rounded-xl bg-neon-cyan/10 border border-neon-cyan/30"
+                className="mt-6 p-4 rounded-xl bg-primary/10 border border-primary/30"
               >
                 <div className="flex items-start gap-3">
-                  <HelpCircle className="w-6 h-6 text-neon-cyan flex-shrink-0 mt-0.5" />
+                  <HelpCircle className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-display font-bold text-neon-cyan mb-1">Need Help?</h4>
+                    <h4 className="font-display font-bold text-primary mb-1">Need Help?</h4>
                     <p className="text-sm text-muted-foreground">
                       If you have any questions about our policies, please contact us at{' '}
-                      <a href={`tel:${siteContent.contact.mainPhone.replace(/\s/g, '')}`} className="text-neon-pink hover:underline">
+                      <a href={`tel:${siteContent.contact.mainPhone.replace(/\s/g, '')}`} className="text-primary hover:underline">
                         {siteContent.contact.mainPhone}
                       </a>{' '}
                       or email us at{' '}
-                      <a href={`mailto:${siteContent.contact.email}`} className="text-neon-pink hover:underline">
+                      <a href={`mailto:${siteContent.contact.email}`} className="text-primary hover:underline">
                         {siteContent.contact.email}
                       </a>
                     </p>

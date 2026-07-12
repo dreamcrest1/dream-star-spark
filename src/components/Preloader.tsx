@@ -57,7 +57,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute w-64 h-64 rounded-full bg-gradient-radial from-neon-pink/30 via-neon-purple/20 to-transparent blur-3xl"
+            className="absolute w-64 h-64 rounded-full bg-gradient-radial from-primary/30 via-primary/20 to-transparent blur-3xl"
           />
 
           {/* Logo */}
@@ -78,13 +78,13 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
               }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              <span className="text-neon-pink">DREAM</span>
-              <span className="text-neon-cyan">STAR</span>
+              <span className="text-primary">DREAM</span>
+              <span className="text-primary">STAR</span>
             </motion.h1>
             
             {/* Glitch Effect */}
             <motion.div
-              className="absolute inset-0 text-4xl md:text-6xl font-display font-bold tracking-wider text-neon-cyan/50"
+              className="absolute inset-0 text-4xl md:text-6xl font-display font-bold tracking-wider text-primary/50"
               animate={{
                 x: [0, -3, 3, 0],
                 opacity: [0, 0.5, 0.5, 0],
@@ -95,8 +95,8 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
                 repeatDelay: 3,
               }}
             >
-              <span className="text-neon-pink">DREAM</span>
-              <span className="text-neon-cyan">STAR</span>
+              <span className="text-primary">DREAM</span>
+              <span className="text-primary">STAR</span>
             </motion.div>
           </motion.div>
 
@@ -106,7 +106,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
             <div className="h-2 bg-muted rounded-full overflow-hidden neon-border">
               {/* Progress Bar */}
               <motion.div
-                className="h-full bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan rounded-full"
+                className="h-full bg-gradient-to-r from-primary via-primary to-primary rounded-full"
                 style={{ width: `${progress}%` }}
                 transition={{ duration: 0.1 }}
               />
@@ -115,7 +115,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
             {/* Progress Text */}
             <div className="flex justify-between items-center mt-3">
               <span className="text-sm font-body text-muted-foreground">LOADING SYSTEM</span>
-              <span className="text-sm font-display text-neon-cyan">{Math.round(progress)}%</span>
+              <span className="text-sm font-display text-primary">{Math.round(progress)}%</span>
             </div>
           </div>
 

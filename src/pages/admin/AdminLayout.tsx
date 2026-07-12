@@ -44,8 +44,8 @@ const AdminLayout = ({ children, title }: { children: ReactNode; title: string }
       <aside className="w-64 border-r border-border bg-card/50 flex flex-col">
         <div className="p-6 border-b border-border">
           <Link to="/admin/dashboard" className="font-display text-xl font-bold">
-            <span className="text-neon-pink">DREAM</span>
-            <span className="text-neon-cyan">STAR</span>
+            <span className="text-primary">DREAM</span>
+            <span className="text-primary">STAR</span>
             <div className="text-xs font-normal text-muted-foreground mt-1">Admin Panel</div>
           </Link>
         </div>

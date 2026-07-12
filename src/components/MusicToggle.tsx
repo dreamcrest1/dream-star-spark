@@ -105,7 +105,7 @@ const MusicToggle = () => {
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="absolute bottom-14 right-0 glass-card border border-neon-purple/40 rounded-xl p-3 w-48 shadow-xl"
+            className="absolute bottom-14 right-0 glass-card border border-primary/40 rounded-xl p-3 w-48 shadow-xl"
           >
             {/* Progress Bar */}
             <div className="mb-3">
@@ -114,7 +114,7 @@ const MusicToggle = () => {
                 onClick={handleProgressClick}
               >
                 <motion.div
-                  className="h-full bg-gradient-to-r from-neon-purple to-neon-pink rounded-full"
+                  className="h-full bg-gradient-to-r from-primary to-primary rounded-full"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -150,7 +150,7 @@ const MusicToggle = () => {
       {/* Expand/Collapse Button */}
       <motion.button
         onClick={() => setShowControls(!showControls)}
-        className="absolute -top-2 right-0 p-1 rounded-full glass-card border border-neon-purple/30 hover:border-neon-purple/60 transition-colors"
+        className="absolute -top-2 right-0 p-1 rounded-full glass-card border border-primary/30 hover:border-primary/60 transition-colors"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
       >
@@ -165,7 +165,7 @@ const MusicToggle = () => {
       <motion.button
         onClick={toggleMusic}
         disabled={!isLoaded}
-        className="p-3 rounded-full glass-card border border-neon-purple/40 hover:border-neon-purple transition-all group disabled:opacity-50"
+        className="p-3 rounded-full glass-card border border-primary/40 hover:border-primary transition-all group disabled:opacity-50"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, x: 50 }}
@@ -183,7 +183,7 @@ const MusicToggle = () => {
               transition={{ duration: 0.3 }}
               className="relative"
             >
-              <Volume2 className="w-5 h-5 text-neon-purple" />
+              <Volume2 className="w-5 h-5 text-primary" />
             </motion.div>
           ) : (
             <motion.div
@@ -193,7 +193,7 @@ const MusicToggle = () => {
               exit={{ scale: 0, rotate: 180 }}
               transition={{ duration: 0.3 }}
             >
-              <VolumeX className="w-5 h-5 text-muted-foreground group-hover:text-neon-purple transition-colors" />
+              <VolumeX className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -204,7 +204,7 @@ const MusicToggle = () => {
             {[0.2, 0.4, 0.3].map((delay, i) => (
               <motion.div
                 key={i}
-                className="w-1 bg-neon-purple rounded-full"
+                className="w-1 bg-primary rounded-full"
                 animate={{
                   height: [4, 12, 4],
                 }}
@@ -221,7 +221,7 @@ const MusicToggle = () => {
         {/* Pulse Ring */}
         {isPlaying && (
           <motion.div
-            className="absolute inset-0 rounded-full border-2 border-neon-purple"
+            className="absolute inset-0 rounded-full border-2 border-primary"
             animate={{
               scale: [1, 1.5],
               opacity: [0.5, 0],

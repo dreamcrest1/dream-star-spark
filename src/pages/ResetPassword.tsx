@@ -32,9 +32,9 @@ const ResetPassword = () => {
       <SEO title="Reset Password" description="Set a new password for your account." noindex />
       <Navbar />
       <main className="relative z-10 pt-28 pb-16 px-4">
-        <div className="max-w-md mx-auto glass-card rounded-3xl border border-neon-cyan/30 p-8">
-          <div className="w-14 h-14 mx-auto rounded-full bg-neon-cyan/15 border border-neon-cyan/50 flex items-center justify-center mb-4">
-            <KeyRound className="w-6 h-6 text-neon-cyan" />
+        <div className="max-w-md mx-auto glass-card rounded-3xl border border-primary/30 p-8">
+          <div className="w-14 h-14 mx-auto rounded-full bg-primary/15 border border-primary/50 flex items-center justify-center mb-4">
+            <KeyRound className="w-6 h-6 text-primary" />
           </div>
           <h1 className="font-display text-2xl font-bold mb-6 text-center">Reset Password</h1>
           <form onSubmit={onSubmit} className="space-y-4">
@@ -42,7 +42,7 @@ const ResetPassword = () => {
               <Label htmlFor="rp-pw">New Password</Label>
               <Input id="rp-pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
-            <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-neon-pink to-neon-cyan text-background">
+            <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-primary to-primary text-background">
               {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null} Update Password
             </Button>
           </form>

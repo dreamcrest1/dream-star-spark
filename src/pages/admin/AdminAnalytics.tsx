@@ -153,28 +153,28 @@ const AdminAnalytics = () => {
         <Card className="p-5">
           <div className="flex items-center justify-between mb-1">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">Page Views</div>
-            <Eye className="w-4 h-4 text-neon-cyan" />
+            <Eye className="w-4 h-4 text-primary" />
           </div>
           <div className="text-2xl font-display font-bold">{totalViews.toLocaleString()}</div>
         </Card>
         <Card className="p-5">
           <div className="flex items-center justify-between mb-1">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">Unique Visitors</div>
-            <Users className="w-4 h-4 text-neon-purple" />
+            <Users className="w-4 h-4 text-primary" />
           </div>
           <div className="text-2xl font-display font-bold">{uniqueVisitors.toLocaleString()}</div>
         </Card>
         <Card className="p-5">
           <div className="flex items-center justify-between mb-1">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">Buy Clicks</div>
-            <MousePointerClick className="w-4 h-4 text-neon-pink" />
+            <MousePointerClick className="w-4 h-4 text-primary" />
           </div>
           <div className="text-2xl font-display font-bold">{totalClicks.toLocaleString()}</div>
         </Card>
         <Card className="p-5">
           <div className="flex items-center justify-between mb-1">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">Click-through Rate</div>
-            <TrendingUp className="w-4 h-4 text-neon-orange" />
+            <TrendingUp className="w-4 h-4 text-primary" />
           </div>
           <div className="text-2xl font-display font-bold">{ctr}%</div>
         </Card>
@@ -185,9 +185,9 @@ const AdminAnalytics = () => {
         <h2 className="font-display text-lg font-bold mb-4">Conversion Funnel</h2>
         <div className="space-y-3">
           {[
-            { label: 'Page Views', value: totalViews, color: 'from-neon-cyan to-neon-purple' },
-            { label: 'Unique Visitors', value: uniqueVisitors, color: 'from-neon-purple to-neon-pink' },
-            { label: 'Buy Clicks → Cosmofeed', value: totalClicks, color: 'from-neon-pink to-neon-orange' },
+            { label: 'Page Views', value: totalViews, color: 'from-primary to-primary' },
+            { label: 'Unique Visitors', value: uniqueVisitors, color: 'from-primary to-primary' },
+            { label: 'Buy Clicks → Cosmofeed', value: totalClicks, color: 'from-primary to-primary' },
           ].map((step) => {
             const pct = totalViews > 0 ? (step.value / totalViews) * 100 : 0;
             return (

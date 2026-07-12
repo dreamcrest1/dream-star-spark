@@ -103,9 +103,9 @@ const MyOrders = () => {
               )}
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-display text-neon-pink text-lg">₹{Number(o.amount).toLocaleString()}</span>
+              <span className="font-display text-primary text-lg">₹{Number(o.amount).toLocaleString()}</span>
               {(o.subStatus === 'expiring' || o.subStatus === 'expired') && (
-                <Button size="sm" onClick={() => renew(o)} className="bg-gradient-to-r from-neon-pink to-neon-cyan text-background">
+                <Button size="sm" onClick={() => renew(o)} className="bg-gradient-to-r from-primary to-primary text-background">
                   <RotateCcw className="w-3 h-3 mr-1" /> Renew
                 </Button>
               )}
@@ -125,7 +125,7 @@ const MyOrders = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h1 className="font-display text-3xl font-bold">
-                My <span className="text-neon-cyan neon-text-cyan">Orders</span>
+                My Orders
               </h1>
               <p className="text-sm text-muted-foreground mt-1">Signed in as {user.email}</p>
             </div>
@@ -156,7 +156,7 @@ const MyOrders = () => {
             <div className="glass-card rounded-2xl border border-border/50 p-10 text-center">
               <Package className="w-10 h-10 mx-auto text-muted-foreground/40 mb-3" />
               <p className="font-display text-lg mb-2">No orders yet</p>
-              <Link to="/products" className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-neon-pink to-neon-cyan text-background font-display uppercase text-sm">
+              <Link to="/products" className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-primary to-primary text-background font-display uppercase text-sm">
                 Browse Products <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
@@ -189,7 +189,7 @@ const MyOrders = () => {
               <TabsContent value="all">
                 <div className="space-y-3">
                   {orders.map((o) => (
-                    <div key={o.id} className="glass-card rounded-2xl border border-border/50 p-5 hover:border-neon-pink/40 transition-colors">
+                    <div key={o.id} className="glass-card rounded-2xl border border-border/50 p-5 hover:border-primary/40 transition-colors">
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="min-w-0">
                           <p className="font-accent text-base line-clamp-1">{o.product_summary}</p>
@@ -201,7 +201,7 @@ const MyOrders = () => {
                       </div>
                       <div className="flex items-baseline justify-between text-sm">
                         <span className="text-muted-foreground">{new Date(o.created_at).toLocaleString()}</span>
-                        <span className="font-display text-neon-pink text-lg">₹{Number(o.amount).toLocaleString()}</span>
+                        <span className="font-display text-primary text-lg">₹{Number(o.amount).toLocaleString()}</span>
                       </div>
                     </div>
                   ))}

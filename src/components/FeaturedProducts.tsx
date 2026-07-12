@@ -25,7 +25,7 @@ const FeaturedProducts = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-sm font-display uppercase tracking-wider text-neon-pink mb-3"
+              className="text-sm font-display uppercase tracking-wider text-primary mb-3"
             >
               Hot Deals
             </motion.p>
@@ -36,7 +36,7 @@ const FeaturedProducts = () => {
               transition={{ delay: 0.1 }}
               className="text-3xl md:text-4xl font-display font-bold"
             >
-              Trending <span className="text-neon-cyan neon-text-cyan">Products</span>
+              Trending <span className="text-primary">Products</span>
             </motion.h2>
           </div>
 
@@ -48,7 +48,7 @@ const FeaturedProducts = () => {
           >
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 text-neon-cyan font-display font-semibold uppercase text-sm hover:text-neon-pink transition-colors group mt-4 md:mt-0"
+              className="inline-flex items-center gap-2 text-primary font-display font-semibold uppercase text-sm hover:text-primary transition-colors group mt-4 md:mt-0"
             >
               View All Products
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -74,7 +74,7 @@ const FeaturedProducts = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-xl font-display font-bold uppercase tracking-wider text-sm border-2 border-neon-pink text-neon-pink hover:bg-neon-pink/10 transition-colors"
+              className="px-8 py-4 rounded-xl font-display font-bold uppercase tracking-wider text-sm border-2 border-primary text-primary hover:bg-primary/10 transition-colors"
             >
               Explore All {products.length} Products
             </motion.button>

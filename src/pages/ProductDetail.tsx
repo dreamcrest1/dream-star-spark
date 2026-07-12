@@ -5,7 +5,6 @@ import { ArrowLeft, ExternalLink, Shield, Clock, Zap, Star, CheckCircle } from '
 import { useProducts } from '@/hooks/useProducts';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
@@ -30,13 +29,12 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen relative">
         <SEO title="Product Not Found" description="The product you are looking for does not exist." noindex />
-        <InteractiveBackground />
         <Navbar />
-        <main className="relative z-10 pt-24 pb-16 flex items-center justify-center min-h-[60vh]">
+        <main className="relative z-10 pt-24 pb-32 md:pb-24 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <h1 className="font-display text-4xl font-bold text-foreground mb-4">Product Not Found</h1>
             <Link to="/products">
-              <Button className="bg-gradient-neon">Back to Products</Button>
+              <Button className="bg-primary">Back to Products</Button>
             </Link>
           </div>
         </main>
@@ -86,10 +84,9 @@ const ProductDetail = () => {
         type="product"
         jsonLd={productJsonLd}
       />
-      <InteractiveBackground />
       <Navbar />
 
-      <main className="relative z-10 pt-24 pb-16">
+      <main className="relative z-10 pt-24 pb-32 md:pb-24">
         <div className="container mx-auto px-4">
           {/* Back Button */}
           <motion.div
@@ -99,7 +96,7 @@ const ProductDetail = () => {
           >
             <Link 
               to="/products" 
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-neon-cyan transition-colors font-body"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-body"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Products
@@ -114,9 +111,9 @@ const ProductDetail = () => {
               animate={{ opacity: 1, scale: 1 }}
               className="relative"
             >
-              <div className="relative aspect-square rounded-2xl overflow-hidden glass-card border border-neon-pink/30">
+              <div className="relative aspect-square rounded-2xl overflow-hidden glass-card border border-primary/30">
                 {discount > 0 && (
-                  <div className="absolute top-4 left-4 z-10 px-4 py-2 bg-gradient-to-r from-neon-pink to-neon-purple rounded-full">
+                  <div className="absolute top-4 left-4 z-10 px-4 py-2 bg-gradient-to-r from-primary to-primary rounded-full">
                     <span className="font-display font-bold text-white">{discount}% OFF</span>
                   </div>
                 )}
@@ -131,7 +128,7 @@ const ProductDetail = () => {
               
               {/* Floating glow */}
               <motion.div
-                className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-neon-pink/20 to-neon-cyan/20 blur-2xl -z-10"
+                className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-primary/20 to-primary/20 blur-2xl -z-10"
                 animate={{ opacity: [0.3, 0.6, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity }}
               />
@@ -143,7 +140,7 @@ const ProductDetail = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <span className="inline-block px-3 py-1 bg-neon-cyan/20 text-neon-cyan rounded-full text-sm font-display mb-4">
+              <span className="inline-block px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-display mb-4">
                 {product.category}
               </span>
               
@@ -157,7 +154,7 @@ const ProductDetail = () => {
 
               {/* Price */}
               <div className="flex items-baseline gap-4 mb-8">
-                <span className="font-display text-4xl font-bold text-neon-pink">
+                <span className="font-display text-4xl font-bold text-primary">
                   ₹{(product.salePrice ?? product.regularPrice).toLocaleString()}
                 </span>
                 {product.salePrice && (
@@ -194,7 +191,7 @@ const ProductDetail = () => {
                   productId={product.id}
                   productName={product.name}
                   amount={product.salePrice ?? product.regularPrice}
-                  className="flex-1 inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan rounded-xl font-display font-bold text-lg uppercase tracking-wider text-white shadow-lg shadow-neon-pink/30 hover:shadow-xl hover:shadow-neon-pink/40 transition-shadow"
+                  className="flex-1 inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-primary via-primary to-primary rounded-xl font-display font-bold text-lg uppercase tracking-wider text-white shadow-lg shadow-neon-pink/30 hover:shadow-xl hover:shadow-neon-pink/40 transition-shadow"
                 >
                   <ExternalLink className="w-5 h-5" />
                   {product.buttonText || 'Buy Now'}
@@ -231,7 +228,7 @@ const ProductDetail = () => {
               transition={{ delay: 0.3 }}
             >
               <h2 className="font-display text-2xl font-bold text-foreground mb-8">
-                Related <span className="text-neon-cyan">Products</span>
+                Related <span className="text-primary">Products</span>
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {relatedProducts.map((p, index) => (

@@ -23,7 +23,7 @@ const Categories = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-sm font-display uppercase tracking-wider text-neon-cyan mb-3"
+            className="text-sm font-display uppercase tracking-wider text-primary mb-3"
           >
             Browse By Category
           </motion.p>
@@ -34,7 +34,7 @@ const Categories = () => {
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-4xl font-display font-bold"
           >
-            Explore Our <span className="text-neon-pink neon-text">Categories</span>
+            Explore Our <span className="text-primary">Categories</span>
           </motion.h2>
         </div>
 

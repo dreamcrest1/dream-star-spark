@@ -64,9 +64,9 @@ const Mascot = () => {
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'trivia': return 'text-neon-cyan';
-      case 'joke': return 'text-neon-pink';
-      case 'quote': return 'text-neon-purple';
+      case 'trivia': return 'text-primary';
+      case 'joke': return 'text-primary';
+      case 'quote': return 'text-primary';
       default: return 'text-foreground';
     }
   };
@@ -88,7 +88,7 @@ const Mascot = () => {
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="absolute bottom-32 left-0 w-72 md:w-80 glass-card rounded-2xl p-4 border border-neon-pink/30"
+            className="absolute bottom-32 left-0 w-72 md:w-80 glass-card rounded-2xl p-4 border border-primary/30"
           >
             <div className="flex items-center justify-between mb-2">
               <span className={`text-xs font-display ${getTypeColor(currentFact.type)}`}>
@@ -96,18 +96,18 @@ const Mascot = () => {
               </span>
               <div className="flex gap-1">
                 <button onClick={getRandomFact} className="p-1 hover:bg-muted rounded-full transition-colors">
-                  <RefreshCw className="w-4 h-4 text-muted-foreground hover:text-neon-cyan" />
+                  <RefreshCw className="w-4 h-4 text-muted-foreground hover:text-primary" />
                 </button>
                 <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-muted rounded-full transition-colors">
-                  <X className="w-4 h-4 text-muted-foreground hover:text-neon-pink" />
+                  <X className="w-4 h-4 text-muted-foreground hover:text-primary" />
                 </button>
               </div>
             </div>
             <p className="text-sm font-body leading-relaxed">
               {displayedText}
-              {isTyping && <motion.span animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} className="text-neon-pink">|</motion.span>}
+              {isTyping && <motion.span animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} className="text-primary">|</motion.span>}
             </p>
-            <div className="absolute -bottom-2 left-12 w-4 h-4 glass-card border-r border-b border-neon-pink/30 transform rotate-45" />
+            <div className="absolute -bottom-2 left-12 w-4 h-4 glass-card border-r border-b border-primary/30 transform rotate-45" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -120,7 +120,7 @@ const Mascot = () => {
       >
         {/* Breathing glow */}
         <motion.div
-          className="absolute inset-0 rounded-full bg-gradient-to-r from-neon-pink/40 to-neon-cyan/40 blur-xl"
+          className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/40 to-primary/40 blur-xl"
           animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -157,13 +157,13 @@ const Mascot = () => {
               delay: i * 0.3,
             }}
           >
-            <Sparkles className="w-4 h-4 text-neon-cyan" />
+            <Sparkles className="w-4 h-4 text-primary" />
           </motion.div>
         ))}
 
         {!isOpen && (
           <motion.div
-            className="absolute -top-1 -right-1 w-5 h-5 bg-neon-pink rounded-full flex items-center justify-center"
+            className="absolute -top-1 -right-1 w-5 h-5 bg-primary rounded-full flex items-center justify-center"
             animate={{ scale: [1, 1.2, 1] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           >

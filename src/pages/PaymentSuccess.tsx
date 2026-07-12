@@ -44,12 +44,12 @@ const PaymentSuccess = () => {
       <Navbar />
       <main className="relative z-10 pt-28 pb-16 px-4">
         <div className="max-w-2xl mx-auto">
-          <div className="glass-card rounded-3xl border border-neon-cyan/40 p-8 md:p-10 text-center shadow-[0_0_60px_-15px_hsl(var(--neon-cyan)/0.4)]">
-            <div className="w-20 h-20 mx-auto rounded-full bg-neon-cyan/15 border border-neon-cyan/50 flex items-center justify-center mb-5">
-              <CheckCircle2 className="w-10 h-10 text-neon-cyan" />
+          <div className="glass-card rounded-3xl border border-primary/40 p-8 md:p-10 text-center shadow-[0_0_60px_-15px_hsl(var(--neon-cyan)/0.4)]">
+            <div className="w-20 h-20 mx-auto rounded-full bg-primary/15 border border-primary/50 flex items-center justify-center mb-5">
+              <CheckCircle2 className="w-10 h-10 text-primary" />
             </div>
             <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">
-              Payment <span className="text-neon-cyan neon-text-cyan">Successful</span>
+              Payment Successful
             </h1>
             <p className="text-muted-foreground font-body mb-6">
               Thank you! Your order has been recorded and our team has been notified.
@@ -59,7 +59,7 @@ const PaymentSuccess = () => {
               <div className="flex justify-between"><span className="text-muted-foreground">Order ID</span><span className="font-mono">{orderId || '—'}</span></div>
               {order && (
                 <>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Amount</span><span className="font-display text-neon-pink">₹{Number(order.amount).toLocaleString()}</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Amount</span><span className="font-display text-primary">₹{Number(order.amount).toLocaleString()}</span></div>
                   <div className="flex justify-between"><span className="text-muted-foreground">Status</span><span className="uppercase text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 border border-green-500/40">{order.status}</span></div>
                   {order.txn_id && <div className="flex justify-between"><span className="text-muted-foreground">Txn ID</span><span className="font-mono text-xs">{order.txn_id}</span></div>}
                   <div className="pt-2 border-t border-border/40 mt-2">
@@ -88,18 +88,18 @@ const PaymentSuccess = () => {
                 href={`https://wa.me/${WHATSAPP}?text=${message}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-neon-pink to-neon-cyan text-background font-display font-bold uppercase tracking-wider text-sm"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-primary text-background font-display font-bold uppercase tracking-wider text-sm"
               >
                 <MessageCircle className="w-4 h-4" />
                 Send Order on WhatsApp
               </a>
               {user ? (
-                <Link to="/my-orders" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan font-display font-bold uppercase tracking-wider text-sm hover:bg-neon-cyan/20 transition-colors">
+                <Link to="/my-orders" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary/40 bg-primary/10 text-primary font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/20 transition-colors">
                   <ShoppingBag className="w-4 h-4" />
                   View My Orders
                 </Link>
               ) : (
-                <Link to="/auth" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan font-display font-bold uppercase tracking-wider text-sm hover:bg-neon-cyan/20 transition-colors">
+                <Link to="/auth" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary/40 bg-primary/10 text-primary font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/20 transition-colors">
                   <User className="w-4 h-4" />
                   Create Account to Track
                 </Link>
@@ -107,7 +107,7 @@ const PaymentSuccess = () => {
             </div>
 
             <div className="mt-6 text-center">
-              <Link to="/" className="text-sm text-muted-foreground hover:text-neon-pink transition-colors">
+              <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 ← Continue Shopping
               </Link>
             </div>

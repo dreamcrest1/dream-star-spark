@@ -120,12 +120,7 @@ const ProductShowcase = () => {
     >
       {rings.map((ring, ringIndex) => {
         const radius = ring.diameter / 2;
-        const ringAnimation = reduced
-          ? undefined
-          : `${ring.direction === 'cw' ? 'orbit' : 'orbit-counter'} ${ring.duration}s linear infinite`;
-        const counterAnimation = reduced
-          ? undefined
-          : `${ring.direction === 'cw' ? 'orbit-counter' : 'orbit'} ${ring.duration}s linear infinite`;
+        const keyframeName = ring.direction === 'cw' ? 'orbit-upright-cw' : 'orbit-upright-ccw';
 
         return (
           <div
@@ -139,24 +134,28 @@ const ProductShowcase = () => {
           >
             <div
               className="relative h-full w-full rounded-full border border-border/40"
-              style={{ animation: ringAnimation }}
               data-ring={ringIndex}
             >
               {ring.items.map((product, itemIndex) => {
                 const angle = (itemIndex / ring.items.length) * 360;
+                const staticTransform = `rotate(${angle}deg) translate(${radius}px) rotate(${-angle}deg)`;
                 return (
                   <div
                     key={product.id}
                     className="absolute left-1/2 top-1/2"
                     style={{
-                      transform: `rotate(${angle}deg) translate(${radius}px) rotate(${-angle}deg)`,
                       marginLeft: -geom.tile / 2,
                       marginTop: -geom.tile / 2,
+                      // CSS custom properties consumed by the orbit-upright-* keyframes.
+                      ['--a0' as any]: `${angle}deg`,
+                      ['--r' as any]: `${radius}px`,
+                      transform: reduced ? staticTransform : undefined,
+                      animation: reduced
+                        ? undefined
+                        : `${keyframeName} ${ring.duration}s linear infinite`,
                     }}
                   >
-                    <div style={{ animation: counterAnimation }}>
-                      <Tile p={product} size={geom.tile} />
-                    </div>
+                    <Tile p={product} size={geom.tile} />
                   </div>
                 );
               })}

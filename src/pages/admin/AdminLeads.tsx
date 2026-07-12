@@ -15,6 +15,8 @@ type Lead = {
   first_seen_at: string;
   last_seen_at: string;
   whatsapp_sent_at: string | null;
+  discount_code: string | null;
+  discount_pct: number | null;
 };
 
 type Enriched = Lead & {

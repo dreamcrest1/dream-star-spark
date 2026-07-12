@@ -263,6 +263,18 @@
   to { transform: rotate(-360deg); }
 }
 
+/* Single-animation orbit that keeps each tile visually upright at all times.
+   --a0 = tile's starting angle around the ring, --r = ring radius. */
+@keyframes orbit-upright-cw {
+  from { transform: rotate(var(--a0)) translate(var(--r)) rotate(calc(-1 * var(--a0))); }
+  to   { transform: rotate(calc(var(--a0) + 360deg)) translate(var(--r)) rotate(calc(-1 * (var(--a0) + 360deg))); }
+}
+
+@keyframes orbit-upright-ccw {
+  from { transform: rotate(var(--a0)) translate(var(--r)) rotate(calc(-1 * var(--a0))); }
+  to   { transform: rotate(calc(var(--a0) - 360deg)) translate(var(--r)) rotate(calc(-1 * (var(--a0) - 360deg))); }
+}
+
 @keyframes preloader-bar {
   0% { width: 0%; }
   100% { width: 100%; }

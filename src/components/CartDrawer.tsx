@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Minus, Plus, ShoppingBag, Trash2, X, CreditCard } from 'lucide-react';
+import { Minus, Plus, ShoppingBag, Trash2, CreditCard, Sparkles } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/CartContext';
 import CheckoutDialog from '@/components/CheckoutDialog';
+import { useDiscount } from '@/hooks/useDiscount';
 
 const CartDrawer = () => {
   const { items, isOpen, closeCart, removeItem, setQty, subtotal, count } = useCart();
+  const { discount, applyTo } = useDiscount();
+  const discountedSubtotal = applyTo(subtotal);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   // Signal to LeadCapturePopup to hold off while the cart drawer is open.
@@ -60,7 +63,16 @@ const CartDrawer = () => {
                     <div className="flex-1 min-w-0">
                       <p className="font-accent text-sm line-clamp-2 mb-1">{item.name}</p>
                       <p className="text-primary font-display text-sm font-bold">
-                        ₹{item.price.toLocaleString()}
+                        {discount ? (
+                          <>
+                            ₹{applyTo(item.price).toLocaleString()}{' '}
+                            <span className="text-[10px] text-muted-foreground line-through font-normal">
+                              ₹{item.price.toLocaleString()}
+                            </span>
+                          </>
+                        ) : (
+                          <>₹{item.price.toLocaleString()}</>
+                        )}
                       </p>
                       <div className="mt-2 flex items-center justify-between">
                         <div className="inline-flex items-center border border-border/60 rounded-md overflow-hidden">

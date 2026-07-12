@@ -30,7 +30,7 @@ const ProductDetail = () => {
       <div className="min-h-screen relative">
         <SEO title="Product Not Found" description="The product you are looking for does not exist." noindex />
         <Navbar />
-        <main className="relative z-10 pt-24 pb-16 flex items-center justify-center min-h-[60vh]">
+        <main className="relative z-10 pt-24 pb-32 md:pb-24 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <h1 className="font-display text-4xl font-bold text-foreground mb-4">Product Not Found</h1>
             <Link to="/products">
@@ -86,7 +86,7 @@ const ProductDetail = () => {
       />
       <Navbar />
 
-      <main className="relative z-10 pt-24 pb-16">
+      <main className="relative z-10 pt-24 pb-32 md:pb-24">
         <div className="container mx-auto px-4">
           {/* Back Button */}
           <motion.div

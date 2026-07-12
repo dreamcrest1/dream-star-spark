@@ -22,7 +22,7 @@ const BlogPost = () => {
     return (
       <div className="min-h-screen relative">
         <Navbar />
-        <main className="relative z-10 pt-24 pb-16 flex items-center justify-center min-h-[60vh]">
+        <main className="relative z-10 pt-24 pb-32 md:pb-24 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <h1 className="font-display text-4xl font-bold text-foreground mb-4">Article Not Found</h1>
             <Link to="/blog">
@@ -64,7 +64,7 @@ const BlogPost = () => {
       />
       <Navbar />
 
-      <main className="relative z-10 pt-24 pb-16">
+      <main className="relative z-10 pt-24 pb-32 md:pb-24">
         <article className="container mx-auto px-4 max-w-4xl">
           {/* Back Button */}
           <motion.div

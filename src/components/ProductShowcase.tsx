@@ -4,60 +4,43 @@ import { useProducts } from '@/hooks/useProducts';
 import { getBrandLogo, PRODUCT_PLACEHOLDER } from '@/lib/brandLogo';
 import type { Product } from '@/data/products';
 
-/**
- * Concentric rotating rings showcase.
- * Top 5 product categories become 5 nested rings. Directions alternate from
- * the outside in (CW, CCW, CW, CCW, CW). Outer rings are intentionally larger
- * than the container height so their top/bottom arcs are clipped, leaving
- * only side arcs visible — the inner rings sit fully inside as complete
- * circles.
- *
- * Honors `prefers-reduced-motion` → renders static.
- * Hovering the container pauses all rotations.
- */
-
 type Ring = {
   category: string;
-  color: string;
   items: Product[];
   diameter: number;
   duration: number;
   direction: 'cw' | 'ccw';
 };
 
-// Distinct hues (all live design tokens or fixed accents) for each ring/legend.
-const RING_COLORS = [
-  'hsl(217 91% 60%)',   // primary blue
-  'hsl(280 70% 62%)',   // violet
-  'hsl(160 65% 48%)',   // emerald
-  'hsl(30 90% 58%)',    // amber
-  'hsl(340 78% 60%)',   // rose
-];
-
-const DURATIONS = [80, 62, 50, 40, 32]; // seconds, outer -> inner
+const DURATIONS = [80, 62, 50, 40, 32];
 const DIRECTIONS: Array<'cw' | 'ccw'> = ['cw', 'ccw', 'cw', 'ccw', 'cw'];
+const ITEM_COUNTS = [14, 12, 10, 8, 6];
 
-/** Placeholder-aware logo resolver: prefer explicit image, else brand map. */
-/** Prefer clean brand logo; fall back to product image, then placeholder. */
 const logoFor = (p: Product) => {
   const brand = getBrandLogo(p.name);
   if (brand !== PRODUCT_PLACEHOLDER) return brand;
   return p.image || PRODUCT_PLACEHOLDER;
 };
 
+const demandScore = (p: Product) =>
+  (p.badge === 'bestseller' ? 1000 : p.badge === 'new' ? 500 : p.badge === 'limited' ? 250 : 0) +
+  (p.salePrice && p.regularPrice > p.salePrice
+    ? Math.round(((p.regularPrice - p.salePrice) / p.regularPrice) * 100)
+    : 0);
+
 const Tile = ({ p, size }: { p: Product; size: number }) => (
   <Link
     to={`/product/${p.id}`}
     aria-label={p.name}
     title={p.name}
-    className="block rounded-full bg-card border border-border hover:border-primary hover:shadow-soft transition-all"
+    className="block rounded-full border border-border bg-card transition-all hover:border-primary hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     style={{ width: size, height: size, padding: Math.max(4, size * 0.14) }}
   >
     <img
       src={logoFor(p)}
       alt=""
       loading="lazy"
-      className="w-full h-full object-contain rounded-full"
+      className="h-full w-full rounded-full object-contain"
       onError={(e) => { (e.currentTarget as HTMLImageElement).src = PRODUCT_PLACEHOLDER; }}
     />
   </Link>
@@ -70,139 +53,148 @@ const ProductShowcase = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const mq = window.matchMedia('(max-width: 767px)');
-    const onChange = () => setIsMobile(mq.matches);
-    onChange();
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+    const onReducedChange = () => setReduced(reducedQuery.matches);
+    const onMobileChange = () => setIsMobile(mobileQuery.matches);
+
+    onReducedChange();
+    onMobileChange();
+    reducedQuery.addEventListener('change', onReducedChange);
+    mobileQuery.addEventListener('change', onMobileChange);
+    return () => {
+      reducedQuery.removeEventListener('change', onReducedChange);
+      mobileQuery.removeEventListener('change', onMobileChange);
+    };
   }, []);
 
-  // Container + ring geometry, responsive.
   const geom = isMobile
-    ? { w: 360, h: 320, maxD: 380, tile: 30 }   // near-square on mobile
-    : { w: 960, h: 420, maxD: 720, tile: 44 };  // wide 2.3:1 on desktop
-  const ringScales = [1.0, 0.78, 0.58, 0.4, 0.24];
+    ? { w: 360, h: 340, maxD: 330, tile: 32 }
+    : { w: 1040, h: 430, maxD: 760, tile: 46 };
+  const ringScales = isMobile ? [1, 0.78, 0.58, 0.4, 0.24] : [1, 0.76, 0.56, 0.38, 0.22];
 
   const rings = useMemo<Ring[]>(() => {
     if (!products.length) return [];
-    const byCat = new Map<string, Product[]>();
-    for (const p of products) {
-      const arr = byCat.get(p.category) ?? [];
-      arr.push(p);
-      byCat.set(p.category, arr);
+    const byCategory = new Map<string, Product[]>();
+    for (const product of products) {
+      const list = byCategory.get(product.category) ?? [];
+      list.push(product);
+      byCategory.set(product.category, list);
     }
-    const topCats = [...byCat.entries()]
-      .sort((a, b) => b[1].length - a[1].length)
-      .slice(0, 5);
 
-    // Outer rings get more items so spacing looks consistent.
-    const counts = [14, 12, 10, 8, 6];
-    return topCats.map(([category, list], i) => ({
-      category,
-      color: RING_COLORS[i],
-      items: list.slice(0, counts[i]),
-      diameter: geom.maxD * ringScales[i],
-      duration: DURATIONS[i],
-      direction: DIRECTIONS[i],
-    }));
-  }, [products, geom.maxD]);
+    return [...byCategory.entries()]
+      .sort((a, b) => b[1].length - a[1].length)
+      .slice(0, 5)
+      .map(([category, list], index) => ({
+        category,
+        items: [...list].sort((a, b) => demandScore(b) - demandScore(a)).slice(0, ITEM_COUNTS[index]),
+        diameter: geom.maxD * ringScales[index],
+        duration: DURATIONS[index],
+        direction: DIRECTIONS[index],
+      }));
+  }, [products, geom.maxD, ringScales]);
 
   if (!rings.length) {
-    return <div style={{ height: geom.h }} className="mx-auto max-w-[960px] w-full" />;
+    return <div style={{ height: geom.h }} className="mx-auto w-full max-w-[1040px]" />;
   }
 
   return (
     <div className="mx-auto w-full" style={{ maxWidth: geom.w }}>
       <div
-        className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-subtle mx-auto w-full"
+        className="product-showcase group relative mx-auto w-full overflow-hidden rounded-2xl border border-border bg-card shadow-subtle"
         style={{ height: geom.h }}
         aria-label="Explore top brands across categories"
       >
-        {/* Rings */}
-        {rings.map((ring, ri) => {
-          const n = ring.items.length;
+        {rings.map((ring, ringIndex) => {
           const radius = ring.diameter / 2;
-          const anim = reduced
+          const ringAnimation = reduced
             ? undefined
             : `${ring.direction === 'cw' ? 'orbit' : 'orbit-counter'} ${ring.duration}s linear infinite`;
-          const counterAnim = reduced
+          const counterAnimation = reduced
             ? undefined
             : `${ring.direction === 'cw' ? 'orbit-counter' : 'orbit'} ${ring.duration}s linear infinite`;
 
           return (
             <div
               key={ring.category}
-              className="absolute left-1/2 top-1/2 rounded-full border border-border/40 pointer-events-none"
+              className="absolute left-1/2 top-1/2 pointer-events-none"
               style={{
                 width: ring.diameter,
                 height: ring.diameter,
                 transform: 'translate(-50%, -50%)',
-                animation: anim,
-                animationPlayState: 'running',
               }}
-              data-ring={ri}
             >
-              {ring.items.map((p, i) => {
-                const angle = (i / n) * 360;
-                return (
+              <div
+                className="relative h-full w-full rounded-full border border-border/55"
+                style={{ animation: ringAnimation, animationPlayState: 'running' }}
+                data-ring={ringIndex}
+              >
+                {!isMobile && (
                   <div
-                    key={p.id}
-                    className="absolute left-1/2 top-1/2 pointer-events-auto"
-                    style={{
-                      transform: `rotate(${angle}deg) translate(${radius}px) rotate(${-angle}deg)`,
-                      marginLeft: -geom.tile / 2,
-                      marginTop: -geom.tile / 2,
-                    }}
+                    className="absolute left-1/2 top-1/2 z-10 pointer-events-auto"
+                    style={{ transform: `rotate(0deg) translate(${Math.max(radius - 10, 0)}px) rotate(0deg)` }}
                   >
                     <div
-                      style={{
-                        animation: counterAnim,
-                        animationPlayState: 'running',
-                      }}
+                      className="-translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-background/90 px-2.5 py-1 text-[10px] font-medium text-foreground shadow-subtle backdrop-blur-sm whitespace-nowrap"
+                      style={{ animation: counterAnimation, animationPlayState: 'running' }}
                     >
-                      <Tile p={p} size={geom.tile} />
+                      {ring.category}
                     </div>
                   </div>
-                );
-              })}
+                )}
+
+                {ring.items.map((product, itemIndex) => {
+                  const angle = (itemIndex / ring.items.length) * 360;
+                  return (
+                    <div
+                      key={product.id}
+                      className="absolute left-1/2 top-1/2 pointer-events-auto"
+                      style={{
+                        transform: `rotate(${angle}deg) translate(${radius}px) rotate(${-angle}deg)`,
+                        marginLeft: -geom.tile / 2,
+                        marginTop: -geom.tile / 2,
+                      }}
+                    >
+                      <div style={{ animation: counterAnimation, animationPlayState: 'running' }}>
+                        <Tile p={product} size={geom.tile} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           );
         })}
 
-        {/* Center label — sits above all rings */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-          <div className="text-center px-6 py-4 rounded-xl bg-background/70 backdrop-blur-sm border border-border/60">
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+          <div className="rounded-xl border border-border/60 bg-background/80 px-5 py-4 text-center shadow-subtle backdrop-blur-sm sm:px-6">
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-              {rings.length} categories
+              Top {rings.length} categories
             </div>
-            <div className="font-display text-xl md:text-2xl font-bold mt-1">
+            <div className="font-display mt-1 text-xl font-bold text-foreground md:text-2xl">
               Tap any logo
             </div>
-            <div className="text-[11px] text-muted-foreground mt-1">
-              to explore that brand
+            <div className="mt-1 text-[11px] text-muted-foreground">
+              to shop that brand
             </div>
           </div>
         </div>
 
-        {/* Pause on hover: applied via CSS at the group level */}
         <style>{`
-          .group:hover [data-ring],
-          .group:hover [data-ring] > div > div {
+          .product-showcase:hover [data-ring],
+          .product-showcase:hover [data-ring] [style*="animation"] {
             animation-play-state: paused !important;
           }
         `}</style>
       </div>
 
-      {/* Legend */}
       <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs">
-        {rings.map((r) => (
-          <div key={r.category} className="flex items-center gap-1.5">
-            <span
-              className="inline-block w-2.5 h-2.5 rounded-full"
-              style={{ backgroundColor: r.color }}
-            />
-            <span className="text-muted-foreground">{r.category}</span>
+        {rings.map((ring, index) => (
+          <div key={ring.category} className="flex items-center gap-1.5">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-primary/30 bg-primary/10 px-1 text-[10px] font-semibold text-primary">
+              {index + 1}
+            </span>
+            <span className="text-muted-foreground">{ring.category}</span>
           </div>
         ))}
       </div>

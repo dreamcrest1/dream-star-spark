@@ -33,8 +33,6 @@ const DiscountPopup = () => {
   const [paused, setPaused] = useState(false);
   const location = useLocation();
   const { toast } = useToast();
-  const rafRef = useRef<number | null>(null);
-  const lastTickRef = useRef<number | null>(null);
   const shownThisMountRef = useRef(false);
 
   const suppressed =
@@ -57,33 +55,28 @@ const DiscountPopup = () => {
     return () => window.clearTimeout(t);
   }, [suppressed]);
 
-  // Countdown loop with pause support.
+  // Countdown loop with pause support. Uses setInterval + wall-clock so it
+  // still progresses even when tabs throttle rAF.
   useEffect(() => {
     if (!open) return;
     setRemaining(AUTO_DISMISS_MS);
-    lastTickRef.current = null;
-
-    const tick = (t: number) => {
-      if (lastTickRef.current == null) lastTickRef.current = t;
-      const delta = t - lastTickRef.current;
-      lastTickRef.current = t;
-      if (!paused) {
-        setRemaining((prev) => {
-          const next = prev - delta;
-          if (next <= 0) {
-            setOpen(false);
-            return 0;
-          }
-          return next;
-        });
-      }
-      rafRef.current = window.requestAnimationFrame(tick);
-    };
-    rafRef.current = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    };
+    let last = performance.now();
+    const id = window.setInterval(() => {
+      const now = performance.now();
+      const delta = now - last;
+      last = now;
+      if (paused) return;
+      setRemaining((prev) => {
+        const next = prev - delta;
+        if (next <= 0) {
+          window.clearInterval(id);
+          setOpen(false);
+          return 0;
+        }
+        return next;
+      });
+    }, 80);
+    return () => window.clearInterval(id);
   }, [open, paused]);
 
   const onSubmit = async (e: React.FormEvent) => {

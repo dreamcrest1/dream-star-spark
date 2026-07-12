@@ -13,6 +13,7 @@ import ProductCard from '@/components/ProductCard';
 import ProductImage from '@/components/ProductImage';
 import { trackProductClick } from '@/lib/trackClick';
 import BuyNowButton from '@/components/BuyNowButton';
+import AddToCartButton from '@/components/AddToCartButton';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -188,15 +189,24 @@ const ProductDetail = () => {
               </div>
 
               {/* Buy Button */}
-              <BuyNowButton
-                productId={product.id}
-                productName={product.name}
-                amount={product.salePrice ?? product.regularPrice}
-                className="w-full inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan rounded-xl font-display font-bold text-lg uppercase tracking-wider text-white shadow-lg shadow-neon-pink/30 hover:shadow-xl hover:shadow-neon-pink/40 transition-shadow"
-              >
-                <ExternalLink className="w-5 h-5" />
-                {product.buttonText || 'Buy Now'}
-              </BuyNowButton>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <BuyNowButton
+                  productId={product.id}
+                  productName={product.name}
+                  amount={product.salePrice ?? product.regularPrice}
+                  className="flex-1 inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan rounded-xl font-display font-bold text-lg uppercase tracking-wider text-white shadow-lg shadow-neon-pink/30 hover:shadow-xl hover:shadow-neon-pink/40 transition-shadow"
+                >
+                  <ExternalLink className="w-5 h-5" />
+                  {product.buttonText || 'Buy Now'}
+                </BuyNowButton>
+                <AddToCartButton
+                  id={product.id}
+                  kind="product"
+                  name={product.name}
+                  price={product.salePrice ?? product.regularPrice}
+                  image={product.image}
+                />
+              </div>
 
               {/* Trust Badges */}
               <div className="mt-6 flex flex-wrap gap-2">

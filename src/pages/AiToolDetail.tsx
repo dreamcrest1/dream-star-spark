@@ -9,6 +9,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import ProductImage from '@/components/ProductImage';
 import BuyNowButton from '@/components/BuyNowButton';
+import AddToCartButton from '@/components/AddToCartButton';
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@/components/ui/accordion';
@@ -138,6 +139,15 @@ const AiToolDetail = () => {
                   <MessageCircle className="w-5 h-5" />
                   Get Quote on WhatsApp
                 </a>
+              )}
+              {hasPrice && (
+                <AddToCartButton
+                  id={tool.id}
+                  kind="ai-tool"
+                  name={tool.name}
+                  price={priceNum}
+                  image={guessLogo(tool.name, tool.image)}
+                />
               )}
               <a
                 href={WHATSAPP}

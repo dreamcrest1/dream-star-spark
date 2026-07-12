@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { type Product } from '@/data/products';
 import ProductImage from '@/components/ProductImage';
 import BuyNowButton from '@/components/BuyNowButton';
+import AddToCartButton from '@/components/AddToCartButton';
 
 interface ProductCardProps {
   product: Product;
@@ -51,24 +52,34 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
           <motion.div
             initial={{ opacity: 0 }}
             whileHover={{ opacity: 1 }}
-            className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center gap-3"
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-3"
           >
-            <Link
-              to={`/product/${id}`}
-              className="px-4 py-2 bg-neon-cyan/20 border border-neon-cyan rounded-xl font-display font-bold uppercase text-xs flex items-center gap-2 hover:bg-neon-cyan/30 transition-colors text-neon-cyan"
-            >
-              <Eye className="w-4 h-4" />
-              View
-            </Link>
-            <BuyNowButton
-              productId={id}
-              productName={name}
-              amount={displayPrice}
-              className="px-4 py-2 bg-gradient-to-r from-neon-pink to-neon-purple rounded-xl font-display font-bold uppercase text-xs flex items-center gap-2 hover:scale-105 transition-transform text-white"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              Buy Now
-            </BuyNowButton>
+            <div className="flex gap-2 w-full">
+              <Link
+                to={`/product/${id}`}
+                className="flex-1 px-3 py-2 bg-neon-cyan/20 border border-neon-cyan rounded-lg font-display font-bold uppercase text-[10px] flex items-center justify-center gap-1 hover:bg-neon-cyan/30 transition-colors text-neon-cyan"
+              >
+                <Eye className="w-3 h-3" />
+                View
+              </Link>
+              <BuyNowButton
+                productId={id}
+                productName={name}
+                amount={displayPrice}
+                className="flex-1 px-3 py-2 bg-gradient-to-r from-neon-pink to-neon-purple rounded-lg font-display font-bold uppercase text-[10px] flex items-center justify-center gap-1 hover:scale-105 transition-transform text-white"
+              >
+                <ShoppingBag className="w-3 h-3" />
+                Buy
+              </BuyNowButton>
+            </div>
+            <AddToCartButton
+              id={id}
+              kind="product"
+              name={name}
+              price={displayPrice}
+              image={image}
+              className="w-full px-3 py-2 rounded-lg border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan text-[10px] font-display font-bold uppercase tracking-wider hover:bg-neon-cyan/20 transition-colors flex items-center justify-center gap-1"
+            />
           </motion.div>
         </div>
 

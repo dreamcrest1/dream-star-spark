@@ -73,6 +73,31 @@ const Navbar = () => {
               <Lock className="w-4 h-4" />
             </Link>
 
+            {/* Account */}
+            {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-neon-pink/40 bg-neon-pink/10 text-neon-pink text-xs font-display font-bold uppercase tracking-wider hover:bg-neon-pink/20 transition-colors">
+                    <User className="w-3.5 h-3.5" />
+                    Account
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem asChild><Link to="/my-orders"><Package className="w-4 h-4 mr-2" /> My Orders</Link></DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={signOut}><LogOut className="w-4 h-4 mr-2" /> Sign Out</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link to="/auth" title="Login / Sign Up" aria-label="Login" className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-neon-pink/40 bg-neon-pink/10 text-neon-pink text-xs font-display font-bold uppercase tracking-wider hover:bg-neon-pink/20 transition-colors">
+                <User className="w-3.5 h-3.5" /> Login
+              </Link>
+            )}
+            {/* Mobile account icon */}
+            <Link to={user ? "/my-orders" : "/auth"} aria-label="Account" className="sm:hidden p-2 rounded-full border border-neon-pink/40 bg-neon-pink/10 text-neon-pink hover:bg-neon-pink/20 transition-colors">
+              <User className="w-4 h-4" />
+            </Link>
+
             {/* Search */}
             <motion.button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -85,13 +110,15 @@ const Navbar = () => {
 
             {/* Cart */}
             <motion.button
+              onClick={openCart}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
+              aria-label="Open cart"
               className="relative p-2 rounded-full hover:bg-muted transition-colors"
             >
               <ShoppingBag className="w-5 h-5 text-muted-foreground hover:text-neon-pink transition-colors" />
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-neon-pink text-primary-foreground text-xs font-bold rounded-full flex items-center justify-center">
-                0
+              <span className="absolute -top-1 -right-1 min-w-[1.25rem] h-5 px-1 bg-neon-pink text-primary-foreground text-xs font-bold rounded-full flex items-center justify-center">
+                {count}
               </span>
             </motion.button>
 

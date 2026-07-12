@@ -1,6 +1,3 @@
-import InteractiveBackground from '@/components/InteractiveBackground';
-import InteractiveElements from '@/components/InteractiveElements';
-import CursorTrail from '@/components/CursorTrail';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Categories from '@/components/Categories';
@@ -39,27 +36,21 @@ const Index = () => {
       <SEO
         title="Dreamstar Solution – India's Most Trusted OTT & Digital Services Provider"
         description="Premium OTT subscriptions, streaming services, and group buy tools at affordable prices. Netflix, Prime Video, Disney+ Hotstar, and 200+ products. Trusted by 15,000+ customers since 2021."
-        keywords="OTT services India, Netflix India, Prime Video, Disney Hotstar, streaming services, group buy tools, digital services, Dreamstar Solution, affordable OTT, premium subscriptions, Movie Box Pro, IPTV, VPN services"
+        keywords="OTT services India, Netflix India, Prime Video, Disney Hotstar, streaming services, group buy tools, digital services, Dreamstar Solution, affordable OTT, premium subscriptions"
         canonical="https://dreamstarsolution.com/"
         jsonLd={homeJsonLd}
       />
-      <div className="relative min-h-screen">
-        <InteractiveBackground />
-        <InteractiveElements />
-        <CursorTrail />
-
-        <div className="relative z-10">
-          <Navbar />
-          <main>
-            {layout
-              .filter((s) => s.enabled)
-              .map(({ id }) => {
-                const Section = SECTION_COMPONENTS[id];
-                return Section ? <Section key={id} /> : null;
-              })}
-          </main>
-          <Footer />
-        </div>
+      <div className="min-h-screen bg-background text-foreground">
+        <Navbar />
+        <main>
+          {layout
+            .filter((s) => s.enabled)
+            .map(({ id }) => {
+              const Section = SECTION_COMPONENTS[id];
+              return Section ? <Section key={id} /> : null;
+            })}
+        </main>
+        <Footer />
       </div>
     </>
   );

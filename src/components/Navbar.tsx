@@ -1,203 +1,202 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Search, ShoppingBag, Lock, User, LogOut, Package } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Menu, X, ShoppingBag, User, Lock, Package, LogOut, Search } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const { settings } = useSiteSettings();
   const { count, openCart } = useCart();
   const { user, signOut } = useAuth();
+  const location = useLocation();
   const header = settings.header || {};
-  const navLinks = header.navLinks || [];
+  const navLinks: Array<{ name: string; href: string }> = header.navLinks || [];
+
+  useEffect(() => setSheetOpen(false), [location.pathname]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, delay: 0.2 }}
-      className="fixed top-0 left-0 right-0 z-50 px-4 py-4"
+    <header
+      className={[
+        'fixed top-0 left-0 right-0 z-50 transition-colors duration-200',
+        scrolled
+          ? 'bg-background/85 backdrop-blur-md border-b border-border'
+          : 'bg-transparent border-b border-transparent',
+      ].join(' ')}
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="glass-card rounded-2xl px-6 py-4 flex items-center justify-between border border-border/50">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="font-display text-xl md:text-2xl font-bold tracking-wider"
+      <div className="max-w-7xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
+        {/* Brand */}
+        <Link to="/" className="flex items-center gap-2 min-w-0" aria-label="Home">
+          <span className="font-display text-lg font-bold tracking-tight text-foreground">
+            {header.logoTextPink || 'Dream'}
+            <span className="text-primary">{header.logoTextCyan || 'star'}</span>
+          </span>
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.name}
+              to={link.href}
+              end={link.href === '/'}
+              className={({ isActive }) =>
+                [
+                  'relative px-3 py-2 text-sm font-medium rounded-md transition-colors',
+                  isActive
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-foreground',
+                ].join(' ')
+              }
             >
-              <span className="text-neon-pink neon-text">{header.logoTextPink || 'DREAM'}</span>
-              <span className="text-neon-cyan neon-text-cyan">{header.logoTextCyan || 'STAR'}</span>
-            </motion.div>
+              {({ isActive }) => (
+                <>
+                  {link.name}
+                  {isActive && (
+                    <span className="absolute left-3 right-3 -bottom-0.5 h-0.5 bg-primary rounded-full" />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Actions */}
+        <div className="flex items-center gap-1">
+          <Link
+            to="/products"
+            aria-label="Search products"
+            className="hidden sm:inline-flex items-center justify-center min-h-11 min-w-11 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <Search className="w-5 h-5" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                className="relative font-body text-sm font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon-pink to-neon-cyan group-hover:w-full transition-all duration-300" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2 md:gap-3">
-            {/* Admin */}
-            <Link
-              to="/admin"
-              title="Admin Panel"
-              aria-label="Admin Panel"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan text-xs font-display font-bold uppercase tracking-wider hover:bg-neon-cyan/20 hover:border-neon-cyan transition-colors"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              Admin
-            </Link>
-            <Link
-              to="/admin"
-              title="Admin Panel"
-              aria-label="Admin Panel"
-              className="sm:hidden p-2 rounded-full border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan hover:bg-neon-cyan/20 transition-colors"
-            >
-              <Lock className="w-4 h-4" />
-            </Link>
-
-            {/* Account */}
-            {user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-neon-pink/40 bg-neon-pink/10 text-neon-pink text-xs font-display font-bold uppercase tracking-wider hover:bg-neon-pink/20 transition-colors">
-                    <User className="w-3.5 h-3.5" />
-                    Account
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem asChild><Link to="/my-orders"><Package className="w-4 h-4 mr-2" /> My Orders</Link></DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={signOut}><LogOut className="w-4 h-4 mr-2" /> Sign Out</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link to="/auth" title="Login / Sign Up" aria-label="Login" className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-neon-pink/40 bg-neon-pink/10 text-neon-pink text-xs font-display font-bold uppercase tracking-wider hover:bg-neon-pink/20 transition-colors">
-                <User className="w-3.5 h-3.5" /> Login
-              </Link>
-            )}
-            {/* Mobile account icon */}
-            <Link to={user ? "/my-orders" : "/auth"} aria-label="Account" className="sm:hidden p-2 rounded-full border border-neon-pink/40 bg-neon-pink/10 text-neon-pink hover:bg-neon-pink/20 transition-colors">
-              <User className="w-4 h-4" />
-            </Link>
-
-            {/* Search */}
-            <motion.button
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              className="p-2 rounded-full hover:bg-muted transition-colors"
-            >
-              <Search className="w-5 h-5 text-muted-foreground hover:text-neon-cyan transition-colors" />
-            </motion.button>
-
-            {/* Cart */}
-            <motion.button
-              onClick={openCart}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Open cart"
-              className="relative p-2 rounded-full hover:bg-muted transition-colors"
-            >
-              <ShoppingBag className="w-5 h-5 text-muted-foreground hover:text-neon-pink transition-colors" />
-              <span className="absolute -top-1 -right-1 min-w-[1.25rem] h-5 px-1 bg-neon-pink text-primary-foreground text-xs font-bold rounded-full flex items-center justify-center">
+          <button
+            onClick={openCart}
+            aria-label="Open cart"
+            className="relative inline-flex items-center justify-center min-h-11 min-w-11 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            {count > 0 && (
+              <span className="absolute top-1.5 right-1.5 min-w-[1.1rem] h-[1.1rem] px-1 bg-primary text-primary-foreground text-[10px] font-bold rounded-full flex items-center justify-center">
                 {count}
               </span>
-            </motion.button>
+            )}
+          </button>
 
-            {/* Mobile Menu Toggle */}
-            <motion.button
-              onClick={() => setIsOpen(!isOpen)}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              className="md:hidden p-2 rounded-full hover:bg-muted transition-colors"
-            >
-              {isOpen ? (
-                <X className="w-6 h-6 text-neon-pink" />
-              ) : (
-                <Menu className="w-6 h-6 text-foreground" />
-              )}
-            </motion.button>
-          </div>
-        </div>
-
-        {/* Search Bar */}
-        <AnimatePresence>
-          {isSearchOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="mt-4"
-            >
-              <div className="glass-card rounded-xl p-2 flex items-center gap-4 border border-neon-cyan/30">
-                <Search className="w-5 h-5 text-neon-cyan ml-2" />
-                <input
-                  type="text"
-                  placeholder="Search for AI tools, OTT services, software..."
-                  className="flex-1 bg-transparent border-none outline-none text-foreground placeholder:text-muted-foreground font-body"
-                  autoFocus
-                />
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
                 <button
-                  onClick={() => setIsSearchOpen(false)}
-                  className="p-2 hover:bg-muted rounded-lg transition-colors"
+                  aria-label="Account menu"
+                  className="inline-flex items-center justify-center min-h-11 min-w-11 text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  <X className="w-4 h-4 text-muted-foreground" />
+                  <User className="w-5 h-5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-52">
+                <div className="px-2 py-1.5 text-xs text-muted-foreground truncate">
+                  {user.email}
+                </div>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link to="/my-orders"><Package className="w-4 h-4 mr-2" /> My Orders</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={signOut}>
+                  <LogOut className="w-4 h-4 mr-2" /> Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link
+              to="/auth"
+              aria-label="Sign in"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <User className="w-5 h-5" />
+            </Link>
+          )}
+
+          <Link
+            to="/admin"
+            aria-label="Admin"
+            className="hidden lg:inline-flex items-center justify-center min-h-11 min-w-11 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <Lock className="w-4 h-4" />
+          </Link>
+
+          {/* Mobile menu */}
+          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+            <SheetTrigger asChild>
+              <button
+                aria-label="Open menu"
+                className="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 text-foreground"
+              >
+                <Menu className="w-6 h-6" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-full max-w-sm p-0 bg-background border-l border-border">
+              <div className="h-14 px-4 flex items-center justify-between border-b border-border">
+                <span className="font-display text-lg font-bold tracking-tight">
+                  Dream<span className="text-primary">star</span>
+                </span>
+                <button
+                  aria-label="Close menu"
+                  onClick={() => setSheetOpen(false)}
+                  className="inline-flex items-center justify-center min-h-11 min-w-11 text-muted-foreground"
+                >
+                  <X className="w-5 h-5" />
                 </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden mt-4 overflow-hidden"
-            >
-              <div className="glass-card rounded-xl p-6 space-y-4 border border-border/50">
-                {navLinks.map((link, index) => (
-                  <motion.div
+              <nav className="p-4 flex flex-col">
+                {navLinks.map((link) => (
+                  <NavLink
                     key={link.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    to={link.href}
+                    end={link.href === '/'}
+                    className={({ isActive }) =>
+                      [
+                        'px-3 py-3 rounded-md text-base font-medium transition-colors',
+                        isActive
+                          ? 'bg-secondary text-foreground'
+                          : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                      ].join(' ')
+                    }
                   >
-                    <Link
-                      to={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className="block font-display text-lg font-semibold uppercase tracking-wider text-foreground hover:text-neon-pink transition-colors py-2"
-                    >
-                      {link.name}
-                    </Link>
-                  </motion.div>
+                    {link.name}
+                  </NavLink>
                 ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                <div className="my-3 border-t border-border" />
+                <Link to="/my-orders" className="px-3 py-3 rounded-md text-base font-medium text-muted-foreground hover:bg-secondary hover:text-foreground">
+                  My Orders
+                </Link>
+                {!user && (
+                  <Link to="/auth" className="px-3 py-3 rounded-md text-base font-medium text-muted-foreground hover:bg-secondary hover:text-foreground">
+                    Sign in
+                  </Link>
+                )}
+                <Link to="/admin" className="px-3 py-3 rounded-md text-base font-medium text-muted-foreground hover:bg-secondary hover:text-foreground">
+                  Admin
+                </Link>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
-    </motion.nav>
+    </header>
   );
 };
 

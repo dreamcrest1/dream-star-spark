@@ -82,13 +82,25 @@ const ProductShowcase = () => {
     return [...byCategory.entries()]
       .sort((a, b) => b[1].length - a[1].length)
       .slice(0, 5)
-      .map(([category, list], index) => ({
-        category,
-        items: [...list].sort((a, b) => demandScore(b) - demandScore(a)).slice(0, ITEM_COUNTS[index]),
-        diameter: geom.maxD * ringScales[index],
-        duration: DURATIONS[index],
-        direction: DIRECTIONS[index],
-      }));
+      .map(([category, list], index) => {
+        const ranked = [...list].sort((a, b) => demandScore(b) - demandScore(a)).slice(0, ITEM_COUNTS[index]);
+        // Space apart items that share the same resolved brand logo so no two
+        // identical logos sit adjacent on the ring.
+        const spaced: Product[] = [];
+        const pool = [...ranked];
+        while (pool.length) {
+          const prevKey = spaced.length ? (getBrandDomain(spaced[spaced.length - 1].name) ?? `img:${spaced[spaced.length - 1].image}`) : null;
+          const pickIdx = pool.findIndex(p => (getBrandDomain(p.name) ?? `img:${p.image}`) !== prevKey);
+          spaced.push(pool.splice(pickIdx === -1 ? 0 : pickIdx, 1)[0]);
+        }
+        return {
+          category,
+          items: spaced,
+          diameter: geom.maxD * ringScales[index],
+          duration: DURATIONS[index],
+          direction: DIRECTIONS[index],
+        };
+      });
   }, [products, geom.maxD]);
 
   if (!rings.length) return null;

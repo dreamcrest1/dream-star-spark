@@ -10,6 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
+import { useLeadIdentity } from '@/hooks/useLeadIdentity';
 
 interface Props {
   open: boolean;
@@ -20,15 +21,26 @@ interface Props {
 const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
   const { items, subtotal, count } = useCart();
   const { user } = useAuth();
+  const lead = useLeadIdentity();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ firstname: '', email: '', phone: '' });
 
+  // Suppress the lead-capture popup while checkout is open.
+  useEffect(() => {
+    if (open) document.body.dataset.checkoutOpen = '1';
+    else delete document.body.dataset.checkoutOpen;
+    return () => { delete document.body.dataset.checkoutOpen; };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
-    // Prefill from auth user
+    // Soft identity prefill (localStorage). Auth session values take priority below.
+    if (lead.phone && !form.phone) {
+      setForm((f) => ({ ...f, phone: lead.phone as string, firstname: f.firstname || lead.name || '' }));
+    }
     if (user?.email && !form.email) setForm((f) => ({ ...f, email: user.email || '' }));
-    // Prefill from profile
+    // Prefill from profile (authoritative if signed in)
     (async () => {
       if (!user) return;
       const { data } = await supabase.from('profiles').select('full_name, phone').eq('user_id', user.id).maybeSingle();
@@ -36,12 +48,13 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
         setForm((f) => ({
           firstname: f.firstname || data.full_name || '',
           email: f.email || user.email || '',
-          phone: f.phone || data.phone || '',
+          phone: f.phone || f.phone || data.phone || '',
         }));
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, user]);
+  }, [open, user, lead.phone]);
+
 
   const onPay = async (e: React.FormEvent) => {
     e.preventDefault();

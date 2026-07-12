@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useProducts } from '@/hooks/useProducts';
-import { getBrandLogo, PRODUCT_PLACEHOLDER } from '@/lib/brandLogo';
+import { getBrandDomain, getBrandLogo, PRODUCT_PLACEHOLDER } from '@/lib/brandLogo';
 import type { Product } from '@/data/products';
 
 type Ring = {

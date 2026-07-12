@@ -38,6 +38,7 @@ const Tile = ({ p, size }: { p: Product; size: number }) => (
       alt=""
       loading="lazy"
       className="h-full w-full rounded-full object-contain"
+      style={{ filter: 'saturate(1.2)' }}
       onError={(e) => { (e.currentTarget as HTMLImageElement).src = PRODUCT_PLACEHOLDER; }}
     />
   </div>

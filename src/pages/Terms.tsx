@@ -35,7 +35,7 @@ const Terms = () => {
             className="text-center mb-12"
           >
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Terms & <span className="text-primary">Conditions</span>
+              Terms & Conditions
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
               Please read our policies carefully before making a purchase from {company.name}

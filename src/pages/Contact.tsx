@@ -63,7 +63,7 @@ const Contact = () => {
             className="text-center mb-16"
           >
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Contact <span className="text-primary">Us</span>
+              Contact Us
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
               Get in touch with {siteName}. We're here to help you 24/7!
@@ -106,7 +106,7 @@ const Contact = () => {
               className="max-w-4xl mx-auto mb-16"
             >
               <h2 className="font-display text-2xl font-bold text-center text-foreground mb-8">
-                All Support <span className="text-primary">Numbers</span>
+                All Support Numbers
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {phones.map((phone) => (
@@ -131,7 +131,7 @@ const Contact = () => {
             className="max-w-md mx-auto text-center mb-16"
           >
             <h2 className="font-display text-2xl font-bold text-foreground mb-6">
-              Follow <span className="text-primary">Us</span>
+              Follow Us
             </h2>
             <div className="flex justify-center gap-4">
               {social.instagram && (

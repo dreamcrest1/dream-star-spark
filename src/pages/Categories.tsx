@@ -127,7 +127,7 @@ const Categories = () => {
             </motion.div>
             
             <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground mb-4">
-              Explore Our <span className="text-primary">Categories</span>
+              Explore Our Categories
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
               Find exactly what you need from our curated collection of premium digital products across various categories.

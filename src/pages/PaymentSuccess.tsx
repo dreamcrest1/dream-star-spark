@@ -49,7 +49,7 @@ const PaymentSuccess = () => {
               <CheckCircle2 className="w-10 h-10 text-primary" />
             </div>
             <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">
-              Payment <span className="text-primary">Successful</span>
+              Payment Successful
             </h1>
             <p className="text-muted-foreground font-body mb-6">
               Thank you! Your order has been recorded and our team has been notified.

@@ -125,7 +125,7 @@ const MyOrders = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h1 className="font-display text-3xl font-bold">
-                My <span className="text-primary">Orders</span>
+                My Orders
               </h1>
               <p className="text-sm text-muted-foreground mt-1">Signed in as {user.email}</p>
             </div>

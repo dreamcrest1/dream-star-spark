@@ -21,7 +21,7 @@ const PaymentFailure = () => {
             <XCircle className="w-10 h-10 text-primary" />
           </div>
           <h1 className="font-display text-3xl font-bold mb-2">
-            Payment <span className="text-primary">Failed</span>
+            Payment Failed
           </h1>
           <p className="text-muted-foreground font-body mb-6">
             Your payment could not be completed. Your cart is still saved — you can try again.

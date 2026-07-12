@@ -46,8 +46,8 @@ const AiTools = () => {
           className="text-center mb-12"
         >
           <h1 className="font-display text-4xl md:text-6xl font-bold mb-4">
-            <span className="text-primary">AI</span>{' '}
-            <span className="text-primary">TOOLS</span>
+            AI{' '}
+            TOOLS
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto font-body">
             {aiTools.length}+ premium AI tools and SaaS subscriptions at insane prices. Activated on

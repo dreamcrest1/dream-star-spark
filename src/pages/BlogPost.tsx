@@ -179,7 +179,7 @@ const BlogPost = () => {
               className="mt-12"
             >
               <h3 className="font-display text-2xl font-bold mb-6">
-                Related <span className="text-primary">Articles</span>
+                Related Articles
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
                 {relatedPosts.map(post => (

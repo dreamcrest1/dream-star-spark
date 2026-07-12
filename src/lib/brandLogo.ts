@@ -33,13 +33,15 @@ const BRAND_DOMAINS: Array<{ match: RegExp; domain: string }> = [
   { match: /curiosity\s*stream/i, domain: 'curiositystream.com' },
   { match: /discovery\+?/i, domain: 'discoveryplus.com' },
 
-  // AI Tools
+  // AI Tools — order matters: put multi-brand names (e.g. "Mid Journey + ChatGPT")
+  // under the more distinctive brand first so they don't all collapse to ChatGPT.
+  { match: /mid\s*journey|midjourney/i, domain: 'midjourney.com' },
   { match: /chatgpt|openai|gpt[\s-]?4/i, domain: 'openai.com' },
   { match: /claude|anthropic/i, domain: 'anthropic.com' },
-  { match: /midjourney/i, domain: 'midjourney.com' },
   { match: /perplexity/i, domain: 'perplexity.ai' },
   { match: /jasper/i, domain: 'jasper.ai' },
   { match: /copy\.ai|copy\s*ai/i, domain: 'copy.ai' },
+  { match: /copymatic/i, domain: 'copymatic.ai' },
   { match: /writesonic/i, domain: 'writesonic.com' },
   { match: /wordhero/i, domain: 'wordhero.co' },
   { match: /bramework/i, domain: 'bramework.com' },
@@ -56,6 +58,13 @@ const BRAND_DOMAINS: Array<{ match: RegExp; domain: string }> = [
   { match: /descript/i, domain: 'descript.com' },
   { match: /notion\s*ai|notion/i, domain: 'notion.so' },
   { match: /gemini|google\s*bard/i, domain: 'gemini.google.com' },
+  { match: /bolt\.new|bolt\s*new/i, domain: 'bolt.new' },
+  { match: /cursor\s*ai|\bcursor\b/i, domain: 'cursor.com' },
+  { match: /hix\s*ai|\bhix\b/i, domain: 'hix.ai' },
+  { match: /jenni\s*ai|\bjenni\b/i, domain: 'jenni.ai' },
+  { match: /krafton/i, domain: 'krafton.com' },
+  { match: /looka/i, domain: 'looka.com' },
+  { match: /manus/i, domain: 'manus.im' },
 
   // Writing tools
   { match: /grammarly/i, domain: 'grammarly.com' },

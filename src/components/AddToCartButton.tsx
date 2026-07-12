@@ -13,13 +13,15 @@ interface Props {
   planType?: 'subscription' | 'one-time-tool' | 'license-key';
   className?: string;
   compact?: boolean;
+  /** Render just the cart icon (used inside tight product-card layouts). */
+  iconOnly?: boolean;
   onAdded?: () => void;
 }
 
 const AddToCartButton = ({
   id, kind, name, price, image,
   durationValue, durationUnit, planType,
-  className, compact, onAdded,
+  className, compact, iconOnly, onAdded,
 }: Props) => {
   const { addItem } = useCart();
   const { toast } = useToast();
@@ -47,7 +49,7 @@ const AddToCartButton = ({
       aria-label={`Add ${name} to cart`}
     >
       <ShoppingBag className="w-4 h-4" />
-      Add to Cart
+      {!iconOnly && <span>Add to Cart</span>}
     </button>
   );
 };

@@ -67,14 +67,14 @@ const ProductCard = ({ product }: ProductCardProps) => {
           )}
         </div>
 
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-4 flex items-stretch gap-2">
           <BuyNowButton
             productId={id}
             productName={name}
             amount={displayPrice}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors whitespace-nowrap"
           >
-            <ShoppingBag className="w-3.5 h-3.5" />
+            <ShoppingBag className="w-4 h-4" />
             Buy
           </BuyNowButton>
           <AddToCartButton
@@ -86,12 +86,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
             durationValue={product.durationValue}
             durationUnit={product.durationUnit}
             planType={product.planType}
-            className="inline-flex items-center justify-center min-h-10 min-w-10 rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-primary/60 transition-colors"
+            iconOnly
+            className="inline-flex items-center justify-center h-11 w-11 shrink-0 rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-primary/60 transition-colors"
           />
           <Link
             to={`/product/${id}`}
             aria-label="View product details"
-            className="inline-flex items-center justify-center min-h-10 min-w-10 rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-primary/60 transition-colors"
+            className="inline-flex items-center justify-center h-11 w-11 shrink-0 rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-primary/60 transition-colors"
           >
             <Eye className="w-4 h-4" />
           </Link>

@@ -1,6 +1,6 @@
 import { useEffect, useState, FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Lock } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Lock } from 'lucide-react';
 import { loginAdmin, isAdmin } from '@/lib/adminAuth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -58,6 +58,13 @@ const AdminLogin = () => {
           <Button type="submit" className="w-full bg-gradient-to-r from-primary to-primary text-white">
             Sign In
           </Button>
+          <Link
+            to="/"
+            className="mt-2 inline-flex items-center justify-center gap-1.5 w-full text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to site
+          </Link>
         </form>
       </Card>
     </div>
@@ -65,3 +72,4 @@ const AdminLogin = () => {
 };
 
 export default AdminLogin;
+

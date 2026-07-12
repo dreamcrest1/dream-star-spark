@@ -5,7 +5,6 @@ import { ArrowLeft, ExternalLink, Shield, Clock, Zap, Star, CheckCircle } from '
 import { useProducts } from '@/hooks/useProducts';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
@@ -30,7 +29,6 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen relative">
         <SEO title="Product Not Found" description="The product you are looking for does not exist." noindex />
-        <InteractiveBackground />
         <Navbar />
         <main className="relative z-10 pt-24 pb-16 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
@@ -86,7 +84,6 @@ const ProductDetail = () => {
         type="product"
         jsonLd={productJsonLd}
       />
-      <InteractiveBackground />
       <Navbar />
 
       <main className="relative z-10 pt-24 pb-16">

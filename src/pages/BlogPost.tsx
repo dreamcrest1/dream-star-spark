@@ -5,7 +5,6 @@ import { ArrowLeft, Clock, Calendar, User, Share2 } from 'lucide-react';
 import { useBlogsWithFallback } from '@/hooks/useBlogsWithFallback';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
@@ -22,7 +21,6 @@ const BlogPost = () => {
   if (!blog) {
     return (
       <div className="min-h-screen relative">
-        <InteractiveBackground />
         <Navbar />
         <main className="relative z-10 pt-24 pb-16 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
@@ -64,7 +62,6 @@ const BlogPost = () => {
         type="article"
         jsonLd={articleJsonLd}
       />
-      <InteractiveBackground />
       <Navbar />
 
       <main className="relative z-10 pt-24 pb-16">

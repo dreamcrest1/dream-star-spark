@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { Bot, Video, Briefcase, Users, Palette, Tv, Globe, Code, Pencil, Search, ArrowRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SEO from '@/components/SEO';
 
@@ -105,7 +104,6 @@ const Categories = () => {
         description="Explore product categories: AI Tools, Video Editing, Writing Tools, OTT Subscriptions, SEO, Software and more. Premium digital services at the best prices."
         keywords="OTT categories, AI tools category, premium software India, digital product categories"
       />
-      <InteractiveBackground />
       <Navbar />
       
       <main className="relative z-10 pt-24 pb-16">

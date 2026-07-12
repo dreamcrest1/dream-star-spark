@@ -3,7 +3,6 @@ import { Shield, AlertCircle, Clock, CreditCard, Wrench, RefreshCw, HelpCircle }
 import { siteContent } from '@/data/siteContent';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SEO from '@/components/SEO';
 
@@ -25,7 +24,6 @@ const Terms = () => {
         description="Read our terms, refund policy, warranty info and AMC details. Trusted OTT and digital service provider since 2021."
         keywords="dreamstar terms, refund policy, warranty, AMC"
       />
-      <InteractiveBackground />
       <Navbar />
       
       <main className="relative z-10 pt-24 pb-16">

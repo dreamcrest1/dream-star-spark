@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, MessageCircle, Instagram, Youtube } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SEO from '@/components/SEO';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
@@ -54,7 +53,6 @@ const Contact = () => {
         description={`Contact ${siteName} for OTT subscriptions and digital services. Call ${contact.mainPhone || ''} or email ${contact.email || ''}.`}
         keywords="contact dreamstar solution, OTT support India, customer service, WhatsApp support"
       />
-      <InteractiveBackground />
       <Navbar />
 
       <main className="relative z-10 pt-24 pb-16">

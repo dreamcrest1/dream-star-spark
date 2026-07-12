@@ -205,6 +205,9 @@ const ProductDetail = () => {
                   name={product.name}
                   price={product.salePrice ?? product.regularPrice}
                   image={product.image}
+                  durationValue={product.durationValue}
+                  durationUnit={product.durationUnit}
+                  planType={product.planType}
                 />
               </div>
 

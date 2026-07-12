@@ -137,14 +137,17 @@ export type Database = {
           created_at: string
           currency: string
           email: string
+          expires_at: string | null
           full_name: string
           id: string
           items: Json
           order_id: string
           pay_url: string | null
           phone: string
+          plan_snapshot: Json | null
           product_summary: string
           raw_callback: Json | null
+          reminder_sent_at: string | null
           signature_verified: boolean
           status: string
           txn_id: string | null
@@ -156,14 +159,17 @@ export type Database = {
           created_at?: string
           currency?: string
           email: string
+          expires_at?: string | null
           full_name: string
           id?: string
           items: Json
           order_id: string
           pay_url?: string | null
           phone: string
+          plan_snapshot?: Json | null
           product_summary: string
           raw_callback?: Json | null
+          reminder_sent_at?: string | null
           signature_verified?: boolean
           status?: string
           txn_id?: string | null
@@ -175,14 +181,17 @@ export type Database = {
           created_at?: string
           currency?: string
           email?: string
+          expires_at?: string | null
           full_name?: string
           id?: string
           items?: Json
           order_id?: string
           pay_url?: string | null
           phone?: string
+          plan_snapshot?: Json | null
           product_summary?: string
           raw_callback?: Json | null
+          reminder_sent_at?: string | null
           signature_verified?: boolean
           status?: string
           txn_id?: string | null

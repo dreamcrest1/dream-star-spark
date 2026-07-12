@@ -1,38 +1,45 @@
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/card';
-import { Package, Eye, Users, TrendingUp } from 'lucide-react';
+import { Package, Eye, Users, TrendingUp, Clock, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import AdminLayout from './AdminLayout';
 
+const WA = '919991483279';
+
 const AdminDashboard = () => {
-  const [stats, setStats] = useState({
-    products: 0,
-    views7d: 0,
-    visitors7d: 0,
-    viewsToday: 0,
-  });
+  const [stats, setStats] = useState({ products: 0, views7d: 0, visitors7d: 0, viewsToday: 0 });
+  const [expiring, setExpiring] = useState<any[]>([]);
 
   useEffect(() => {
     (async () => {
       const since = new Date(Date.now() - 7 * 86400_000).toISOString();
       const today = new Date(); today.setHours(0,0,0,0);
       const todayIso = today.toISOString();
+      const in7d = new Date(Date.now() + 7 * 86400_000).toISOString();
 
-      const [pc, vc, vall, vt] = await Promise.all([
+      const [pc, vc, vall, vt, exp] = await Promise.all([
         supabase.from('products').select('*', { count: 'exact', head: true }),
         supabase.from('page_views').select('*', { count: 'exact', head: true }).gte('created_at', since),
         supabase.from('page_views').select('visitor_id').gte('created_at', since),
         supabase.from('page_views').select('*', { count: 'exact', head: true }).gte('created_at', todayIso),
+        supabase.from('orders')
+          .select('order_id, full_name, phone, email, product_summary, amount, expires_at')
+          .eq('status', 'success')
+          .not('expires_at', 'is', null)
+          .lte('expires_at', in7d)
+          .gte('expires_at', new Date().toISOString())
+          .order('expires_at', { ascending: true })
+          .limit(20),
       ]);
 
       const uniqueVisitors = new Set((vall.data || []).map((r: { visitor_id: string | null }) => r.visitor_id).filter(Boolean));
-
       setStats({
         products: pc.count || 0,
         views7d: vc.count || 0,
         visitors7d: uniqueVisitors.size,
         viewsToday: vt.count || 0,
       });
+      setExpiring(exp.data || []);
     })();
   }, []);
 
@@ -59,6 +66,48 @@ const AdminDashboard = () => {
           );
         })}
       </div>
+
+      {/* Expiring Soon */}
+      <Card className="p-6 mt-8">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-display text-xl font-bold flex items-center gap-2">
+            <Clock className="w-5 h-5 text-yellow-400" />
+            Expiring in next 7 days
+          </h2>
+          <span className="text-xs px-2 py-1 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/40">
+            {expiring.length} orders
+          </span>
+        </div>
+        {expiring.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No renewals coming up. 🎉</p>
+        ) : (
+          <div className="space-y-2">
+            {expiring.map((o) => {
+              const days = Math.max(0, Math.ceil((new Date(o.expires_at).getTime() - Date.now()) / 86400000));
+              const msg = `Hi ${o.full_name}! ⏰ Your subscription (${o.product_summary}) expires in ${days} day${days === 1 ? '' : 's'}. Renew now to avoid disruption. Order: ${o.order_id}`;
+              return (
+                <div key={o.order_id} className="flex items-center justify-between p-3 rounded-lg border border-border/50 hover:border-yellow-500/40 transition-colors">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold line-clamp-1">{o.product_summary}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {o.full_name} • {o.phone} • Expires {new Date(o.expires_at).toLocaleDateString()} ({days}d)
+                    </div>
+                  </div>
+                  <a
+                    href={`https://wa.me/${o.phone.replace(/\D/g, '').slice(-10) ? '91' + o.phone.replace(/\D/g, '').slice(-10) : WA}?text=${encodeURIComponent(msg)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-green-500/20 border border-green-500/40 text-green-400 text-xs font-display font-bold uppercase hover:bg-green-500/30 transition-colors"
+                  >
+                    <MessageCircle className="w-3 h-3" /> Nudge
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Card>
+
 
       <Card className="p-6 mt-8">
         <h2 className="font-display text-xl font-bold mb-3">CMS Quick Actions</h2>

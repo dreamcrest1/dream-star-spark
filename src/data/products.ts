@@ -6,8 +6,15 @@ export interface Product {
   regularPrice: number;
   category: string;
   image: string;
-  externalUrl: string;
   buttonText: string;
+  /** Plan length. null = one-time / non-subscription. */
+  durationValue: number | null;
+  /** Unit for durationValue. */
+  durationUnit: 'days' | 'months' | 'years' | null;
+  /** Purchase model — used for renewal reminders and UI copy. */
+  planType: 'subscription' | 'one-time-tool' | 'license-key';
+  /** Optional merchandising flag shown on ProductCard. */
+  badge: 'bestseller' | 'limited' | 'new' | null;
 }
 
 export const products: Product[] = [
@@ -19,8 +26,11 @@ export const products: Product[] = [
     regularPrice: 1599,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/139.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1961,
@@ -30,8 +40,11 @@ export const products: Product[] = [
     regularPrice: 1499,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/92-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1962,
@@ -41,8 +54,11 @@ export const products: Product[] = [
     regularPrice: 750,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-23.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1963,
@@ -52,8 +68,11 @@ export const products: Product[] = [
     regularPrice: 1250,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/161-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1964,
@@ -63,8 +82,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/116-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1965,
@@ -74,8 +96,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-16-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1966,
@@ -85,8 +110,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/142-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1967,
@@ -96,8 +124,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/168-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1968,
@@ -107,8 +138,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/91-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1969,
@@ -118,8 +152,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/101-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1970,
@@ -129,8 +166,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-15-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 6,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1971,
@@ -140,8 +180,11 @@ export const products: Product[] = [
     regularPrice: 899,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/79-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1972,
@@ -151,8 +194,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/93-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1973,
@@ -162,8 +208,11 @@ export const products: Product[] = [
     regularPrice: 14000,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-14-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1974,
@@ -173,8 +222,11 @@ export const products: Product[] = [
     regularPrice: 4999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-3-1.png",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1975,
@@ -184,8 +236,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/49-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1976,
@@ -195,8 +250,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/48-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1977,
@@ -206,8 +264,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/156-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1978,
@@ -217,8 +278,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/153-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1979,
@@ -228,8 +292,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/125-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1980,
@@ -239,8 +306,11 @@ export const products: Product[] = [
     regularPrice: 1800,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/32-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1981,
@@ -250,8 +320,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Leads-Gorilla-2.0-AI-Powered-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1982,
@@ -261,8 +334,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/56-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 3,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1983,
@@ -272,8 +348,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-13-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1984,
@@ -283,8 +362,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/140-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1985,
@@ -294,8 +376,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/137-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1986,
@@ -305,8 +390,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/50-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1987,
@@ -316,8 +404,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/26-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1988,
@@ -327,8 +418,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/27-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1989,
@@ -338,8 +432,11 @@ export const products: Product[] = [
     regularPrice: 14999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/175-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1997,
@@ -349,8 +446,11 @@ export const products: Product[] = [
     regularPrice: 899,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/157-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 1998,
@@ -360,8 +460,11 @@ export const products: Product[] = [
     regularPrice: 3500,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/175-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 1999,
@@ -371,8 +474,11 @@ export const products: Product[] = [
     regularPrice: 499,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/144-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2000,
@@ -382,8 +488,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/115-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2001,
@@ -393,8 +502,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/114-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2002,
@@ -404,8 +516,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/97-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2003,
@@ -415,8 +530,11 @@ export const products: Product[] = [
     regularPrice: 1599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/98-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2011,
@@ -426,8 +544,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/99-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2012,
@@ -437,8 +558,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/102-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2013,
@@ -448,8 +572,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/104-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2014,
@@ -459,8 +586,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/107-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2015,
@@ -470,8 +600,11 @@ export const products: Product[] = [
     regularPrice: 3999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-12-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2016,
@@ -481,8 +614,11 @@ export const products: Product[] = [
     regularPrice: 3599,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/28-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: null,
+    durationUnit: null,
+    planType: 'one-time-tool',
+    badge: null,
   },
   {
     id: 2017,
@@ -492,8 +628,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/130-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: null,
+    durationUnit: null,
+    planType: 'one-time-tool',
+    badge: null,
   },
   {
     id: 2018,
@@ -503,8 +642,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/119-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: null,
+    durationUnit: null,
+    planType: 'one-time-tool',
+    badge: null,
   },
   {
     id: 2019,
@@ -514,8 +656,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/108-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2020,
@@ -525,8 +670,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/109-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2021,
@@ -536,8 +684,11 @@ export const products: Product[] = [
     regularPrice: 699,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/110-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2022,
@@ -547,8 +698,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/111-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2023,
@@ -558,8 +712,11 @@ export const products: Product[] = [
     regularPrice: 2999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/112-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2024,
@@ -569,8 +726,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/113-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2026,
@@ -580,8 +740,11 @@ export const products: Product[] = [
     regularPrice: 9600,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-11-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2027,
@@ -591,8 +754,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/29-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2029,
@@ -602,8 +768,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/95-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2030,
@@ -613,8 +782,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/148-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2031,
@@ -624,8 +796,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/154-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2032,
@@ -635,8 +810,11 @@ export const products: Product[] = [
     regularPrice: 4999,
     category: "Lead Generation",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/30-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2041,
@@ -646,8 +824,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/96-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2042,
@@ -657,8 +838,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/134-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2043,
@@ -668,8 +852,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/58-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2044,
@@ -679,8 +866,11 @@ export const products: Product[] = [
     regularPrice: 24999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-10-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: null,
+    durationUnit: null,
+    planType: 'one-time-tool',
+    badge: null,
   },
   {
     id: 2045,
@@ -690,8 +880,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-2-1.png",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2046,
@@ -701,8 +894,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-9-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2054,
@@ -712,8 +908,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-8-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2055,
@@ -723,8 +922,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/109-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2056,
@@ -734,8 +936,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-1.png",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2057,
@@ -745,8 +950,11 @@ export const products: Product[] = [
     regularPrice: 1299,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/69-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2058,
@@ -756,8 +964,11 @@ export const products: Product[] = [
     regularPrice: 450,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-7-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2059,
@@ -767,8 +978,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-6-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2060,
@@ -778,8 +992,11 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/66-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2061,
@@ -789,8 +1006,11 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/65-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2068,
@@ -800,8 +1020,11 @@ export const products: Product[] = [
     regularPrice: 399,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-4.png",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2069,
@@ -811,8 +1034,11 @@ export const products: Product[] = [
     regularPrice: 249,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/77-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2071,
@@ -822,8 +1048,11 @@ export const products: Product[] = [
     regularPrice: 249,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/77-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2072,
@@ -833,8 +1062,11 @@ export const products: Product[] = [
     regularPrice: 399,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/76-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2073,
@@ -844,8 +1076,11 @@ export const products: Product[] = [
     regularPrice: 399,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/75-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2081,
@@ -855,8 +1090,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-5-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2082,
@@ -866,8 +1104,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/85-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2083,
@@ -877,8 +1118,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/82-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2084,
@@ -888,8 +1132,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/72-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2085,
@@ -899,8 +1146,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/80-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2086,
@@ -910,8 +1160,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/83-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2087,
@@ -921,8 +1174,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/84-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2088,
@@ -932,8 +1188,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/87-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 4,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2095,
@@ -943,8 +1202,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Discover-The-Ultimate-eBooks-Bundle-300000-eBooks-500-Genres-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2097,
@@ -954,8 +1216,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-3-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2098,
@@ -965,8 +1230,11 @@ export const products: Product[] = [
     regularPrice: 3999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/163-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2099,
@@ -976,8 +1244,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/52-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2100,
@@ -987,8 +1258,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/28-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2101,
@@ -998,8 +1272,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/47-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2102,
@@ -1009,8 +1286,11 @@ export const products: Product[] = [
     regularPrice: 2999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-4-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2103,
@@ -1020,8 +1300,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/31-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2104,
@@ -1031,8 +1314,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/46-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2105,
@@ -1042,8 +1328,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/45-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2106,
@@ -1053,8 +1342,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/46-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2107,
@@ -1064,8 +1356,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-2-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2108,
@@ -1075,8 +1370,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/44-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2109,
@@ -1086,8 +1384,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/43-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2116,
@@ -1097,8 +1398,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/42-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2117,
@@ -1108,8 +1412,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/41-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2118,
@@ -1119,8 +1426,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/40-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2119,
@@ -1130,8 +1440,11 @@ export const products: Product[] = [
     regularPrice: 250,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-1-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2120,
@@ -1141,8 +1454,11 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "SEO",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-3.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2121,
@@ -1152,8 +1468,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/37-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2128,
@@ -1163,8 +1482,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/34-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2129,
@@ -1174,8 +1496,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/180-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2130,
@@ -1185,8 +1510,11 @@ export const products: Product[] = [
     regularPrice: 1250,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/62-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2131,
@@ -1196,8 +1524,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/71-1-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2132,
@@ -1207,8 +1538,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/162-1-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2133,
@@ -1218,8 +1552,11 @@ export const products: Product[] = [
     regularPrice: 299,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/24-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: null,
+    durationUnit: null,
+    planType: 'one-time-tool',
+    badge: null,
   },
   {
     id: 2134,
@@ -1229,8 +1566,11 @@ export const products: Product[] = [
     regularPrice: 8999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/21-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: null,
+    durationUnit: null,
+    planType: 'one-time-tool',
+    badge: null,
   },
   {
     id: 2135,
@@ -1240,8 +1580,11 @@ export const products: Product[] = [
     regularPrice: 2999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/20-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2142,
@@ -1251,8 +1594,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/19-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2143,
@@ -1262,8 +1608,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/18-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2144,
@@ -1273,8 +1622,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/17-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 12,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2145,
@@ -1284,8 +1636,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/15-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2146,
@@ -1295,8 +1650,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/14-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 2,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2147,
@@ -1306,8 +1664,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/13-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2154,
@@ -1317,8 +1678,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/12-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2155,
@@ -1328,8 +1692,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Software",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/11-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2156,
@@ -1339,8 +1706,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "VPN",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/10-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: null,
+    durationUnit: null,
+    planType: 'one-time-tool',
+    badge: null,
   },
   {
     id: 2157,
@@ -1350,8 +1720,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Video Editing",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/100-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2158,
@@ -1361,8 +1734,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/9-2.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2159,
@@ -1372,8 +1748,11 @@ export const products: Product[] = [
     regularPrice: 799,
     category: "Writing Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-17-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2160,
@@ -1383,8 +1762,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "Cloud Services",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-18-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2166,
@@ -1394,8 +1776,11 @@ export const products: Product[] = [
     regularPrice: 899,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-19-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2167,
@@ -1405,8 +1790,11 @@ export const products: Product[] = [
     regularPrice: 19000,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-20-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2168,
@@ -1416,8 +1804,11 @@ export const products: Product[] = [
     regularPrice: 15000,
     category: "AI Tools",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-21-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2169,
@@ -1427,8 +1818,11 @@ export const products: Product[] = [
     regularPrice: 6500,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-5.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2170,
@@ -1438,8 +1832,11 @@ export const products: Product[] = [
     regularPrice: 15000,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-1-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2177,
@@ -1449,8 +1846,11 @@ export const products: Product[] = [
     regularPrice: 1000,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-2-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2178,
@@ -1460,8 +1860,11 @@ export const products: Product[] = [
     regularPrice: 599,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-3-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2179,
@@ -1471,8 +1874,11 @@ export const products: Product[] = [
     regularPrice: 1200,
     category: "Office & Windows Keys",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Office-Windows-4-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 99,
+    durationUnit: 'years',
+    planType: 'license-key',
+    badge: null,
   },
   {
     id: 2180,
@@ -1482,8 +1888,11 @@ export const products: Product[] = [
     regularPrice: 5000,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-22-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2181,
@@ -1493,8 +1902,11 @@ export const products: Product[] = [
     regularPrice: 3000,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-1-2-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 6,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2182,
@@ -1504,8 +1916,11 @@ export const products: Product[] = [
     regularPrice: 1999,
     category: "International OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/moviebox-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2183,
@@ -1515,8 +1930,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/sonyliv-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2184,
@@ -1526,8 +1944,11 @@ export const products: Product[] = [
     regularPrice: 999,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/jiocinema-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2185,
@@ -1537,8 +1958,11 @@ export const products: Product[] = [
     regularPrice: 1199,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/spotify-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'years',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2186,
@@ -1548,8 +1972,11 @@ export const products: Product[] = [
     regularPrice: 1500,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-3-1-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
   },
   {
     id: 2190,
@@ -1559,22 +1986,10 @@ export const products: Product[] = [
     regularPrice: 1499,
     category: "Indian OTT",
     image: "https://dreamstarsolution.com/wp-content/uploads/2025/04/Website-Poster-2-1-1.jpg",
-    externalUrl: "https://secure.paypur.in/p/be41d9e16f5c9ac1",
-    buttonText: "Buy Now"
-  }
-];
-
-export const categories = [
-  "All",
-  "AI Tools",
-  "Writing Tools",
-  "Video Editing",
-  "Indian OTT",
-  "International OTT",
-  "Cloud Services",
-  "SEO",
-  "Software",
-  "Lead Generation",
-  "VPN",
-  "Office & Windows Keys"
+    buttonText: "Buy Now",
+    durationValue: 1,
+    durationUnit: 'months',
+    planType: 'subscription',
+    badge: null,
+  },
 ];

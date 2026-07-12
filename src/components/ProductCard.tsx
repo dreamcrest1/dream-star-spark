@@ -11,8 +11,19 @@ interface ProductCardProps {
   index?: number;
 }
 
+const BADGE_STYLE: Record<NonNullable<Product['badge']>, string> = {
+  bestseller: 'bg-gradient-to-r from-neon-orange to-neon-pink text-white',
+  limited: 'bg-gradient-to-r from-red-500 to-neon-pink text-white',
+  new: 'bg-gradient-to-r from-neon-cyan to-neon-purple text-white',
+};
+const BADGE_LABEL: Record<NonNullable<Product['badge']>, string> = {
+  bestseller: '★ Bestseller',
+  limited: 'Limited',
+  new: 'New',
+};
+
 const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
-  const { id, name, image, regularPrice, salePrice } = product;
+  const { id, name, image, regularPrice, salePrice, badge } = product;
   const displayPrice = salePrice ?? regularPrice;
   const discount = salePrice ? Math.round(((regularPrice - salePrice) / regularPrice) * 100) : 0;
   return (
@@ -31,6 +42,12 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
         {discount > 0 && (
           <div className="absolute top-3 left-3 z-20 px-3 py-1 bg-gradient-to-r from-neon-pink to-neon-purple rounded-full">
             <span className="text-xs font-display font-bold text-white">{discount}% OFF</span>
+          </div>
+        )}
+        {/* Merchandising Badge */}
+        {badge && (
+          <div className={`absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full ${BADGE_STYLE[badge]}`}>
+            <span className="text-[10px] font-display font-bold uppercase tracking-wider">{BADGE_LABEL[badge]}</span>
           </div>
         )}
 
@@ -78,6 +95,9 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
               name={name}
               price={displayPrice}
               image={image}
+              durationValue={product.durationValue}
+              durationUnit={product.durationUnit}
+              planType={product.planType}
               className="w-full px-3 py-2 rounded-lg border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan text-[10px] font-display font-bold uppercase tracking-wider hover:bg-neon-cyan/20 transition-colors flex items-center justify-center gap-1"
             />
           </motion.div>

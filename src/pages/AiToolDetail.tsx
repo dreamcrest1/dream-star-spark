@@ -17,6 +17,7 @@ import { Badge } from '@/components/ui/badge';
 import { aiTools } from '@/data/aiTools';
 import { guessLogo } from '@/lib/guessLogo';
 import { generateToolContent } from '@/lib/aiToolContent';
+import { parsePlan } from '@/lib/parseDuration';
 
 const WHATSAPP = 'https://wa.me/919991483279';
 
@@ -140,15 +141,21 @@ const AiToolDetail = () => {
                   Get Quote on WhatsApp
                 </a>
               )}
-              {hasPrice && (
-                <AddToCartButton
-                  id={tool.id}
-                  kind="ai-tool"
-                  name={tool.name}
-                  price={priceNum}
-                  image={guessLogo(tool.name, tool.image)}
-                />
-              )}
+              {hasPrice && (() => {
+                const plan = parsePlan(tool.name + ' ' + (tool.validity || ''), content.category);
+                return (
+                  <AddToCartButton
+                    id={tool.id}
+                    kind="ai-tool"
+                    name={tool.name}
+                    price={priceNum}
+                    image={guessLogo(tool.name, tool.image)}
+                    durationValue={plan.durationValue}
+                    durationUnit={plan.durationUnit}
+                    planType={plan.planType}
+                  />
+                );
+              })()}
               <a
                 href={WHATSAPP}
                 target="_blank"

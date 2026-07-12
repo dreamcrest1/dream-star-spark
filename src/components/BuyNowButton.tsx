@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { trackProductClick } from '@/lib/trackClick';
 import { useLeadIdentity } from '@/hooks/useLeadIdentity';
+import { useDiscount } from '@/hooks/useDiscount';
 
 interface BuyNowButtonProps {
   productName: string;
@@ -32,6 +33,9 @@ const BuyNowButton = ({
 }: BuyNowButtonProps) => {
   const { toast } = useToast();
   const lead = useLeadIdentity();
+  const { discount, applyTo } = useDiscount();
+  const numericAmount = typeof amount === 'number' ? amount : Number(amount);
+  const chargedAmount = Number.isFinite(numericAmount) ? applyTo(numericAmount) : numericAmount;
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ firstname: '', email: '', phone: '' });

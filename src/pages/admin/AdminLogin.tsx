@@ -58,6 +58,20 @@ const AdminLogin = () => {
           <Button type="submit" className="w-full bg-gradient-to-r from-primary to-primary text-white">
             Sign In
           </Button>
+          <Link
+            to="/"
+            className="mt-2 inline-flex items-center justify-center gap-1.5 w-full text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to site
+          </Link>
+        </form>
+      </Card>
+    </div>
+  );
+};
+
+export default AdminLogin;
         </form>
       </Card>
     </div>

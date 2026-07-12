@@ -95,6 +95,9 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
               name={name}
               price={displayPrice}
               image={image}
+              durationValue={product.durationValue}
+              durationUnit={product.durationUnit}
+              planType={product.planType}
               className="w-full px-3 py-2 rounded-lg border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan text-[10px] font-display font-bold uppercase tracking-wider hover:bg-neon-cyan/20 transition-colors flex items-center justify-center gap-1"
             />
           </motion.div>

@@ -57,11 +57,33 @@ Deno.serve(async (req) => {
       const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
       const raw: Record<string, string> = {};
       for (const [k, v] of params) raw[k] = v;
+
+      // Compute expires_at on success: take the LONGEST plan in the order.
+      let expires_at: string | null = null;
+      if (isSuccess) {
+        const { data: existing } = await admin.from('orders').select('items').eq('order_id', order_id).maybeSingle();
+        const items = Array.isArray(existing?.items) ? (existing!.items as Array<Record<string, unknown>>) : [];
+        const now = new Date();
+        let bestMs = 0;
+        for (const it of items) {
+          const val = Number(it.durationValue);
+          const unit = String(it.durationUnit || '');
+          if (!val || !Number.isFinite(val) || !unit) continue;
+          const d = new Date(now);
+          if (unit === 'days') d.setDate(d.getDate() + val);
+          else if (unit === 'months') d.setMonth(d.getMonth() + val);
+          else if (unit === 'years') d.setFullYear(d.getFullYear() + val);
+          const ms = d.getTime();
+          if (ms > bestMs) { bestMs = ms; expires_at = d.toISOString(); }
+        }
+      }
+
       await admin.from('orders').update({
         status: isSuccess ? 'success' : (type === 'failure' ? 'failed' : 'cancelled'),
         txn_id: txn_id || null,
         signature_verified: verified,
         raw_callback: raw,
+        ...(expires_at ? { expires_at } : {}),
       }).eq('order_id', order_id);
     } catch (e) {
       console.error('order update failed', e);

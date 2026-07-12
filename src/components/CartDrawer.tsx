@@ -112,10 +112,22 @@ const CartDrawer = () => {
 
           {items.length > 0 && (
             <div className="p-5 border-t border-border/50 space-y-3 bg-card/40">
+              {discount && (
+                <div className="flex items-center gap-2 text-xs text-primary bg-primary/10 border border-primary/20 rounded-lg px-3 py-2">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span className="font-semibold">{discount.pct}% OFF</span>
+                  <span className="text-muted-foreground">applied ({discount.code})</span>
+                </div>
+              )}
               <div className="flex items-baseline justify-between">
                 <span className="font-body text-sm text-muted-foreground">Subtotal</span>
                 <span className="font-display text-2xl text-primary">
-                  ₹{subtotal.toLocaleString()}
+                  ₹{discountedSubtotal.toLocaleString()}
+                  {discount && (
+                    <span className="ml-2 text-sm text-muted-foreground line-through font-normal">
+                      ₹{subtotal.toLocaleString()}
+                    </span>
+                  )}
                 </span>
               </div>
               <Button

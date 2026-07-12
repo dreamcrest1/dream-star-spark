@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Package, BarChart3, LogOut, Home,
   Settings, FileText, BookOpen, Tag, Palette, Image, Search,
-  Layout, Layers,
+  Layout, Layers, Receipt,
 } from 'lucide-react';
 import { isAdmin, logoutAdmin } from '@/lib/adminAuth';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ const links = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/page-builder', label: 'Page Builder', icon: Layout },
   { to: '/admin/products', label: 'Products', icon: Package },
+  { to: '/admin/orders', label: 'Orders', icon: Receipt },
   { to: '/admin/blogs', label: 'Blogs', icon: BookOpen },
   { to: '/admin/pages', label: 'Pages (Hero/About)', icon: FileText },
   { to: '/admin/settings', label: 'Site Settings', icon: Settings },

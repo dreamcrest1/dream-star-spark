@@ -1,37 +1,47 @@
-// Paypur callback — Paypur redirects the buyer here with payment outcome.
-// We verify the signature, then 302 the buyer to WhatsApp with a prefilled message.
+// Paypur callback — verifies signature, updates the order row, then redirects to the frontend.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
 const SALT = Deno.env.get('PAYPUR_SALT')!;
-const WHATSAPP_NUMBER = '919991483279';
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
+const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
 const encoder = new TextEncoder();
 async function hmacHex(message: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
+    'raw', encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
   );
   const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(message));
-  return Array.from(new Uint8Array(sig))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function redirect(url: string) {
-  return new Response(null, { status: 302, headers: { Location: url } });
-}
+const redirect = (url: string) => new Response(null, { status: 302, headers: { Location: url } });
 
 Deno.serve(async (req) => {
+  // Accept BOTH GET (redirect) and POST (webhook) — Paypur may use either.
   const url = new URL(req.url);
-  const p = url.searchParams;
-  const type = p.get('type') || 'success';
-  const order_id = p.get('order_id') || '';
-  const txn_id = p.get('txn_id') || '';
-  const status = p.get('status') || '';
-  const amount = p.get('amount') || '';
-  const signature = p.get('signature') || '';
-  const product = p.get('product') || 'Order';
+  let params: URLSearchParams;
+  if (req.method === 'POST') {
+    const ct = req.headers.get('content-type') || '';
+    if (ct.includes('application/json')) {
+      const b = await req.json().catch(() => ({} as Record<string, unknown>));
+      params = new URLSearchParams(Object.entries(b).map(([k, v]) => [k, String(v)]));
+    } else {
+      const text = await req.text();
+      params = new URLSearchParams(text);
+    }
+    for (const [k, v] of url.searchParams) if (!params.has(k)) params.set(k, v);
+  } else {
+    params = url.searchParams;
+  }
+
+  const type = params.get('type') || 'success';
+  const order_id = params.get('order_id') || '';
+  const txn_id = params.get('txn_id') || '';
+  const status = params.get('status') || '';
+  const amount = params.get('amount') || '';
+  const signature = params.get('signature') || '';
+  const returnBase = params.get('return') || '';
 
   let verified = false;
   if (SALT && txn_id && order_id && status && amount && signature) {
@@ -41,9 +51,33 @@ Deno.serve(async (req) => {
 
   const isSuccess = type === 'success' && verified && /success|paid|completed/i.test(status);
 
-  const msg = isSuccess
-    ? `Hi Dreamstar! ✅ I just completed my payment.%0A%0A*Product:* ${product}%0A*Amount:* ₹${amount}%0A*Order ID:* ${order_id}%0A*Txn ID:* ${txn_id}%0A%0APlease activate my subscription.`
-    : `Hi Dreamstar! ❌ My payment failed/cancelled.%0A%0A*Product:* ${product}%0A*Order ID:* ${order_id || 'N/A'}%0A%0APlease help me complete the order.`;
+  // Update order row (service role bypasses RLS).
+  if (order_id && SUPABASE_URL && SERVICE_ROLE) {
+    try {
+      const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+      const raw: Record<string, string> = {};
+      for (const [k, v] of params) raw[k] = v;
+      await admin.from('orders').update({
+        status: isSuccess ? 'success' : (type === 'failure' ? 'failed' : 'cancelled'),
+        txn_id: txn_id || null,
+        signature_verified: verified,
+        raw_callback: raw,
+      }).eq('order_id', order_id);
+    } catch (e) {
+      console.error('order update failed', e);
+    }
+  }
 
-  return redirect(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`);
+  // For POST webhook calls, respond with a JSON ack instead of redirecting.
+  if (req.method === 'POST') {
+    return new Response(JSON.stringify({ ok: true, verified, status: isSuccess ? 'success' : 'failed' }), {
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  // Redirect the buyer back to the frontend.
+  const base = returnBase || 'https://dreamstarsolution.lovable.app';
+  const path = isSuccess ? '/payment/success' : '/payment/failure';
+  const qs = new URLSearchParams({ order_id, verified: verified ? '1' : '0' });
+  return redirect(`${base}${path}?${qs.toString()}`);
 });

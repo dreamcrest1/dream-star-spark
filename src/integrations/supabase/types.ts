@@ -131,6 +131,66 @@ export type Database = {
         }
         Relationships: []
       }
+      orders: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          email: string
+          full_name: string
+          id: string
+          items: Json
+          order_id: string
+          pay_url: string | null
+          phone: string
+          product_summary: string
+          raw_callback: Json | null
+          signature_verified: boolean
+          status: string
+          txn_id: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          email: string
+          full_name: string
+          id?: string
+          items: Json
+          order_id: string
+          pay_url?: string | null
+          phone: string
+          product_summary: string
+          raw_callback?: Json | null
+          signature_verified?: boolean
+          status?: string
+          txn_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          email?: string
+          full_name?: string
+          id?: string
+          items?: Json
+          order_id?: string
+          pay_url?: string | null
+          phone?: string
+          product_summary?: string
+          raw_callback?: Json | null
+          signature_verified?: boolean
+          status?: string
+          txn_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       page_views: {
         Row: {
           country: string | null
@@ -236,6 +296,33 @@ export type Database = {
           regular_price?: number
           sale_price?: number | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }

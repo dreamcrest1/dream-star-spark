@@ -72,10 +72,4 @@ const AdminLogin = () => {
 };
 
 export default AdminLogin;
-        </form>
-      </Card>
-    </div>
-  );
-};
 
-export default AdminLogin;

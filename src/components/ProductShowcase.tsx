@@ -66,8 +66,8 @@ const ProductShowcase = () => {
   }, []);
 
   const geom = isMobile
-    ? { maxD: 620, tile: 33 }
-    : { maxD: 1280, tile: 48 };
+    ? { maxD: 620, tile: 36 }
+    : { maxD: 1280, tile: 53 };
   const ringScales = [1, 0.78, 0.58, 0.4, 0.24];
 
   const rings = useMemo<Ring[]>(() => {

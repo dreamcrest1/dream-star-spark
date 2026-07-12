@@ -196,6 +196,8 @@ const Navbar = () => {
                 <Link to="/admin" className="px-3 py-3 rounded-md text-base font-medium text-muted-foreground hover:bg-secondary hover:text-foreground">
                   Admin
                 </Link>
+                <div className="my-3 border-t border-border" />
+                <ThemeToggle label className="px-3 justify-start w-full hover:bg-secondary" />
               </nav>
             </SheetContent>
           </Sheet>

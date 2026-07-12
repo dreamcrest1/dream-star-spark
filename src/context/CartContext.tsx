@@ -10,6 +10,10 @@ export interface CartItem {
   price: number;        // unit price
   image?: string;
   qty: number;
+  // Plan metadata — carried so paypur-init can store it and paypur-callback can compute expiry.
+  durationValue?: number | null;
+  durationUnit?: 'days' | 'months' | 'years' | null;
+  planType?: 'subscription' | 'one-time-tool' | 'license-key';
   meta?: Record<string, string>;
 }
 

@@ -8,12 +8,19 @@ interface Props {
   name: string;
   price: number;
   image?: string;
+  durationValue?: number | null;
+  durationUnit?: 'days' | 'months' | 'years' | null;
+  planType?: 'subscription' | 'one-time-tool' | 'license-key';
   className?: string;
   compact?: boolean;
   onAdded?: () => void;
 }
 
-const AddToCartButton = ({ id, kind, name, price, image, className, compact, onAdded }: Props) => {
+const AddToCartButton = ({
+  id, kind, name, price, image,
+  durationValue, durationUnit, planType,
+  className, compact, onAdded,
+}: Props) => {
   const { addItem } = useCart();
   const { toast } = useToast();
 
@@ -27,7 +34,7 @@ const AddToCartButton = ({ id, kind, name, price, image, className, compact, onA
           toast({ title: 'Contact for price', description: 'This item has no listed price — please contact us on WhatsApp.', variant: 'destructive' });
           return;
         }
-        addItem({ id, kind, name, price, image });
+        addItem({ id, kind, name, price, image, durationValue, durationUnit, planType });
         toast({ title: 'Added to cart', description: name });
         onAdded?.();
       }}

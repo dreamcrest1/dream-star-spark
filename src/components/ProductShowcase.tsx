@@ -98,11 +98,11 @@ const ProductShowcase = () => {
       aria-hidden
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       style={{
-        opacity: 0.22,
+        opacity: 0.4,
         maskImage:
-          'radial-gradient(ellipse at center, transparent 0%, transparent 22%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,1) 80%)',
+          'radial-gradient(ellipse at center, transparent 0%, transparent 30%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 55%)',
         WebkitMaskImage:
-          'radial-gradient(ellipse at center, transparent 0%, transparent 22%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,1) 80%)',
+          'radial-gradient(ellipse at center, transparent 0%, transparent 30%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 55%)',
       }}
     >
       {rings.map((ring, ringIndex) => {

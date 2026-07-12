@@ -38,10 +38,11 @@ const DURATIONS = [80, 62, 50, 40, 32]; // seconds, outer -> inner
 const DIRECTIONS: Array<'cw' | 'ccw'> = ['cw', 'ccw', 'cw', 'ccw', 'cw'];
 
 /** Placeholder-aware logo resolver: prefer explicit image, else brand map. */
+/** Prefer clean brand logo; fall back to product image, then placeholder. */
 const logoFor = (p: Product) => {
-  if (p.image && !p.image.includes('placeholder')) return p.image;
   const brand = getBrandLogo(p.name);
-  return brand !== PRODUCT_PLACEHOLDER ? brand : p.image || PRODUCT_PLACEHOLDER;
+  if (brand !== PRODUCT_PLACEHOLDER) return brand;
+  return p.image || PRODUCT_PLACEHOLDER;
 };
 
 const Tile = ({ p, size }: { p: Product; size: number }) => (

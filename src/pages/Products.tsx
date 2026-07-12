@@ -112,18 +112,18 @@ const Products = () => {
       />
       <Navbar />
 
-      <main className="relative z-10 pt-24 pb-16">
+      <main className="relative z-10 pt-24 pb-32 md:pb-24">
         <div className="container mx-auto px-4">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
+            className="text-center mb-10 md:mb-12"
           >
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              All <span className="text-primary">Products</span>
+            <h1 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-3">
+              All Products
             </h1>
-            <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="font-body text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
               Browse our complete collection of {products.length}+ premium digital products
             </p>
           </motion.div>
@@ -136,7 +136,7 @@ const Products = () => {
             className="mb-8"
           >
             {/* Search Bar */}
-            <div className="flex gap-4 mb-4">
+            <div className="flex gap-3 mb-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <Input
@@ -144,22 +144,22 @@ const Products = () => {
                   placeholder="Search products..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 bg-background/50 border-primary/30 focus:border-primary"
+                  className="pl-10 bg-card border-border focus:border-primary"
                 />
               </div>
               <Button
                 variant="outline"
                 onClick={() => setShowFilters(!showFilters)}
-                className="border-primary/30 hover:border-primary md:hidden"
+                className="border-border hover:border-primary md:hidden"
               >
                 <Filter className="w-5 h-5" />
               </Button>
             </div>
 
             {/* Filters Row */}
-            <div className={`flex flex-wrap gap-4 ${showFilters ? 'flex' : 'hidden md:flex'}`}>
+            <div className={`flex flex-wrap gap-3 ${showFilters ? 'flex' : 'hidden md:flex'}`}>
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-full md:w-[200px] bg-background/50 border-primary/30">
+                <SelectTrigger className="w-full md:w-[200px] bg-card border-border">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -173,7 +173,7 @@ const Products = () => {
               </Select>
 
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-full md:w-[200px] bg-background/50 border-primary/30">
+                <SelectTrigger className="w-full md:w-[200px] bg-card border-border">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent>
@@ -191,7 +191,7 @@ const Products = () => {
                     setSearchQuery('');
                     setSelectedCategory('all');
                   }}
-                  className="text-primary hover:text-primary"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   <X className="w-4 h-4 mr-2" />
                   Clear Filters
@@ -210,7 +210,7 @@ const Products = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"
           >
             {filteredProducts.map((product, index) => (
               <motion.div
@@ -237,7 +237,7 @@ const Products = () => {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="bg-primary text-foreground"
+                className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 Clear Filters
               </Button>
@@ -245,6 +245,7 @@ const Products = () => {
           )}
         </div>
       </main>
+
 
       <Footer />
       <WhatsAppButton />

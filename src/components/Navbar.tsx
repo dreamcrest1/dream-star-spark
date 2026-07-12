@@ -1,13 +1,20 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Search, ShoppingBag, Lock } from 'lucide-react';
+import { Menu, X, Search, ShoppingBag, Lock, User, LogOut, Package } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
+import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { settings } = useSiteSettings();
+  const { count, openCart } = useCart();
+  const { user, signOut } = useAuth();
   const header = settings.header || {};
   const navLinks = header.navLinks || [];
 

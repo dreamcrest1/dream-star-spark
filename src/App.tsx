@@ -34,14 +34,24 @@ import AdminThemePresets from "./pages/admin/AdminThemePresets";
 import AdminMedia from "./pages/admin/AdminMedia";
 import AdminSEO from "./pages/admin/AdminSEO";
 import AdminPageBuilder from "./pages/admin/AdminPageBuilder";
+import AdminOrders from "./pages/admin/AdminOrders";
+import Auth from "./pages/Auth";
+import ResetPassword from "./pages/ResetPassword";
+import MyOrders from "./pages/MyOrders";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentFailure from "./pages/PaymentFailure";
 import { usePageTracking } from "./hooks/usePageTracking";
 import ThemeInjector from "./components/ThemeInjector";
+import { CartProvider } from "./context/CartContext";
+import { AuthProvider } from "./context/AuthContext";
+import CartDrawer from "./components/CartDrawer";
 
 const queryClient = new QueryClient();
 
 const AppShell = () => {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
+  const isCheckoutFlow = /^\/payment\/(success|failure)$/.test(location.pathname);
   usePageTracking();
 
   return (
@@ -58,10 +68,18 @@ const AppShell = () => {
         <Route path="/ai-tools/:id" element={<AiToolDetail />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
 
+        {/* Auth + customer */}
+        <Route path="/auth" element={<Auth />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/my-orders" element={<MyOrders />} />
+        <Route path="/payment/success" element={<PaymentSuccess />} />
+        <Route path="/payment/failure" element={<PaymentFailure />} />
+
         {/* Admin */}
         <Route path="/admin" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/products" element={<AdminProducts />} />
+        <Route path="/admin/orders" element={<AdminOrders />} />
         <Route path="/admin/analytics" element={<AdminAnalytics />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
         <Route path="/admin/pages" element={<AdminPages />} />
@@ -79,8 +97,11 @@ const AppShell = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
-      {/* Global Components — hide on admin */}
-      {!isAdminRoute && (
+      {/* Cart drawer available everywhere except admin */}
+      {!isAdminRoute && <CartDrawer />}
+
+      {/* Global playful components — hide on admin AND checkout flow so they don't distract */}
+      {!isAdminRoute && !isCheckoutFlow && (
         <>
           <StickmanMascot />
           <MusicToggle />
@@ -100,8 +121,12 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <ThemeInjector />
-          <AppShell />
+          <AuthProvider>
+            <CartProvider>
+              <ThemeInjector />
+              <AppShell />
+            </CartProvider>
+          </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

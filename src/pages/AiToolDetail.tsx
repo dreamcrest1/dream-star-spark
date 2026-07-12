@@ -10,6 +10,7 @@ import SEO from '@/components/SEO';
 import ProductImage from '@/components/ProductImage';
 import BuyNowButton from '@/components/BuyNowButton';
 import AddToCartButton from '@/components/AddToCartButton';
+import PriceTag from '@/components/PriceTag';
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@/components/ui/accordion';
@@ -93,19 +94,13 @@ const AiToolDetail = () => {
             </h1>
             <p className="text-muted-foreground font-body mb-6">{content.tagline}</p>
 
-            <div className="flex items-baseline gap-3 mb-6">
+            <div className="mb-6">
               {hasPrice ? (
-                <>
-                  <span className="font-display text-4xl font-bold text-primary">
-                    ₹{priceNum.toLocaleString()}
-                  </span>
-                  <span className="text-sm text-muted-foreground line-through">
-                    ₹{Math.round(priceNum * 2.5).toLocaleString()}
-                  </span>
-                  <Badge className="bg-gradient-to-r from-primary to-primary text-white border-0">
-                    60% OFF
-                  </Badge>
-                </>
+                <PriceTag
+                  amount={priceNum}
+                  original={Math.round(priceNum * 2.5)}
+                  size="xl"
+                />
               ) : (
                 <span className="font-display text-2xl font-bold text-primary">
                   Contact for Price

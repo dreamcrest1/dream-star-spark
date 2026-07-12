@@ -1,9 +1,10 @@
-import { Eye, ShoppingBag, Sparkles } from 'lucide-react';
+import { Eye, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { type Product } from '@/data/products';
 import ProductImage from '@/components/ProductImage';
 import BuyNowButton from '@/components/BuyNowButton';
 import AddToCartButton from '@/components/AddToCartButton';
+import PriceTag from '@/components/PriceTag';
 
 interface ProductCardProps {
   product: Product;
@@ -56,15 +57,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
           </h3>
         </Link>
 
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="font-display text-lg font-bold text-foreground">
-            ₹{displayPrice.toLocaleString()}
-          </span>
-          {salePrice && regularPrice > salePrice && (
-            <span className="text-xs text-muted-foreground line-through">
-              ₹{regularPrice.toLocaleString()}
-            </span>
-          )}
+        <div className="mt-3">
+          <PriceTag
+            amount={displayPrice}
+            original={salePrice && regularPrice > salePrice ? regularPrice : undefined}
+            size="md"
+          />
         </div>
 
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.75rem] gap-2">

@@ -76,14 +76,41 @@ Deno.serve(async (req) => {
       items = [{ id: 'legacy', kind: 'product', name: productinfo, price: amount, qty: 1 }];
     }
 
-    const totalNum = items.reduce((n, i) => n + i.price * i.qty, 0);
-    const amount = totalNum.toFixed(2);
+    const grossTotal = items.reduce((n, i) => n + i.price * i.qty, 0);
+
+    // Server-side discount lookup — the source of truth for granted discounts.
+    // Match by phone or the last 10 digits so different stored normalisations
+    // (e.g. "+919991483279" vs "9991483279") still resolve to the same lead.
+    const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+    const digits = phone.replace(/\D/g, '');
+    const last10 = digits.slice(-10);
+    let discountPct = 0;
+    let discountCode: string | null = null;
+    try {
+      const { data: leadRows } = await admin
+        .from('leads')
+        .select('phone, discount_pct, discount_code')
+        .or(`phone.eq.${phone},phone.eq.${digits},phone.eq.${last10},phone.eq.+91${last10}`)
+        .limit(5);
+      const granted = (leadRows || []).find((l) => (l as any).discount_pct && (l as any).discount_pct > 0) as any;
+      if (granted) {
+        discountPct = Math.min(100, Math.max(0, Number(granted.discount_pct) || 0));
+        discountCode = granted.discount_code || null;
+      }
+    } catch (e) {
+      console.warn('discount lookup failed', e);
+    }
+
+    const netTotal = discountPct > 0
+      ? Math.max(0, Math.round((grossTotal * (1 - discountPct / 100)) * 100) / 100)
+      : grossTotal;
+    const amount = netTotal.toFixed(2);
     if (Number(amount) <= 0) return json({ ok: false, error: 'Cart total must be greater than zero' }, 400);
 
     const productSummary = items.length === 1
       ? `${items[0].name}${items[0].qty > 1 ? ` × ${items[0].qty}` : ''}`
       : `${items[0].name} + ${items.length - 1} more`;
-    const productinfo = productSummary.slice(0, 200);
+    const productinfo = (discountCode ? `${productSummary} (${discountCode} -${discountPct}%)` : productSummary).slice(0, 200);
 
     const order_id = 'ds_' + crypto.randomUUID().replace(/-/g, '').slice(0, 16);
 
@@ -101,7 +128,7 @@ Deno.serve(async (req) => {
     const signature = await hmacHex([order_id, amount, surl, furl].join('|'), SALT);
 
     // Insert pending order BEFORE calling PayPur so we have a record even if PayPur errors.
-    const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
+    // (`admin` client already created above for the discount lookup.)
 
     // Best-effort: link to user if the request carried an Authorization JWT.
     let user_id: string | null = null;
@@ -132,6 +159,9 @@ Deno.serve(async (req) => {
             : i.durationUnit === 'years' ? (i.durationValue || 0) * 365 : 0;
           return Math.max(m, days);
         }, 0),
+        gross_amount: grossTotal,
+        discount_code: discountCode,
+        discount_pct: discountPct || null,
       },
     });
     if (insertError) {

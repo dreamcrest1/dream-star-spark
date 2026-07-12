@@ -13,6 +13,7 @@ import ProductImage from '@/components/ProductImage';
 import { trackProductClick } from '@/lib/trackClick';
 import BuyNowButton from '@/components/BuyNowButton';
 import AddToCartButton from '@/components/AddToCartButton';
+import PriceTag from '@/components/PriceTag';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -153,20 +154,12 @@ const ProductDetail = () => {
               </p>
 
               {/* Price */}
-              <div className="flex items-baseline gap-4 mb-8">
-                <span className="font-display text-4xl font-bold text-primary">
-                  ₹{(product.salePrice ?? product.regularPrice).toLocaleString()}
-                </span>
-                {product.salePrice && (
-                  <span className="text-xl text-muted-foreground line-through">
-                    ₹{product.regularPrice.toLocaleString()}
-                  </span>
-                )}
-                {discount > 0 && (
-                  <span className="text-lg font-display text-green-400">
-                    Save ₹{(product.regularPrice - (product.salePrice ?? product.regularPrice)).toLocaleString()}
-                  </span>
-                )}
+              <div className="mb-8">
+                <PriceTag
+                  amount={product.salePrice ?? product.regularPrice}
+                  original={product.salePrice ? product.regularPrice : undefined}
+                  size="xl"
+                />
               </div>
 
               {/* Features */}

@@ -15,6 +15,8 @@ type Lead = {
   first_seen_at: string;
   last_seen_at: string;
   whatsapp_sent_at: string | null;
+  discount_code: string | null;
+  discount_pct: number | null;
 };
 
 type Enriched = Lead & {
@@ -174,6 +176,11 @@ const AdminLeads = () => {
                   <td className="p-3 align-top">
                     <div className="font-mono text-sm text-foreground">+91 {l.phone}</div>
                     {l.name && <div className="text-xs text-muted-foreground">{l.name}</div>}
+                    {l.discount_code && l.discount_pct ? (
+                      <div className="mt-1 inline-flex items-center gap-1 text-[10px] uppercase px-1.5 py-0.5 rounded border border-primary/30 bg-primary/10 text-primary">
+                        {l.discount_code} · {l.discount_pct}% OFF
+                      </div>
+                    ) : null}
                     {l.source_path && (
                       <div className="text-[10px] text-muted-foreground mt-1">from {l.source_path}</div>
                     )}

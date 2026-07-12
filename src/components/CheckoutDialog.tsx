@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { useLeadIdentity } from '@/hooks/useLeadIdentity';
+import { useDiscount } from '@/hooks/useDiscount';
 
 interface Props {
   open: boolean;
@@ -22,6 +23,8 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
   const { items, subtotal, count } = useCart();
   const { user } = useAuth();
   const lead = useLeadIdentity();
+  const { discount, applyTo } = useDiscount();
+  const chargedTotal = applyTo(subtotal);
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ firstname: '', email: '', phone: '' });
@@ -98,7 +101,10 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
             <span className="text-primary">Checkout</span> via UPI
           </DialogTitle>
           <DialogDescription>
-            {count} item{count === 1 ? '' : 's'} • Total ₹{subtotal.toLocaleString()}
+            {count} item{count === 1 ? '' : 's'} • Total ₹{chargedTotal.toLocaleString()}
+            {discount && (
+              <span className="ml-2 text-xs text-muted-foreground line-through">₹{subtotal.toLocaleString()}</span>
+            )}
           </DialogDescription>
         </DialogHeader>
 
@@ -146,12 +152,18 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
             </p>
           )}
 
+          {discount && (
+            <div className="text-xs text-primary bg-primary/10 border border-primary/20 rounded-md px-3 py-2 text-center">
+              🎉 {discount.pct}% OFF ({discount.code}) applied
+            </div>
+          )}
+
           <Button type="submit" disabled={loading}
             className="w-full bg-gradient-to-r from-primary to-primary text-background hover:opacity-90">
             {loading ? (
               <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Starting…</>
             ) : (
-              <>Pay ₹{subtotal.toLocaleString()}</>
+              <>Pay ₹{chargedTotal.toLocaleString()}</>
             )}
           </Button>
 

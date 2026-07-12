@@ -101,6 +101,8 @@ export type Database = {
       leads: {
         Row: {
           created_at: string
+          discount_code: string | null
+          discount_pct: number | null
           first_seen_at: string
           id: string
           last_seen_at: string
@@ -114,6 +116,8 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          discount_code?: string | null
+          discount_pct?: number | null
           first_seen_at?: string
           id?: string
           last_seen_at?: string
@@ -127,6 +131,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          discount_code?: string | null
+          discount_pct?: number | null
           first_seen_at?: string
           id?: string
           last_seen_at?: string

@@ -46,7 +46,7 @@ import ThemeInjector from "./components/ThemeInjector";
 import { CartProvider } from "./context/CartContext";
 import { AuthProvider } from "./context/AuthContext";
 import CartDrawer from "./components/CartDrawer";
-import LeadCapturePopup from "./components/LeadCapturePopup";
+import DiscountPopup from "./components/DiscountPopup";
 
 const queryClient = new QueryClient();
 
@@ -110,7 +110,7 @@ const AppShell = () => {
           <WhatsAppButton />
           <AiConcierge />
           <FunCorner />
-          <LeadCapturePopup />
+          <DiscountPopup />
         </>
       )}
     </>

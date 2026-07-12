@@ -34,6 +34,7 @@ import AdminMedia from "./pages/admin/AdminMedia";
 import AdminSEO from "./pages/admin/AdminSEO";
 import AdminPageBuilder from "./pages/admin/AdminPageBuilder";
 import AdminOrders from "./pages/admin/AdminOrders";
+import AdminLeads from "./pages/admin/AdminLeads";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import MyOrders from "./pages/MyOrders";
@@ -44,6 +45,7 @@ import ThemeInjector from "./components/ThemeInjector";
 import { CartProvider } from "./context/CartContext";
 import { AuthProvider } from "./context/AuthContext";
 import CartDrawer from "./components/CartDrawer";
+import LeadCapturePopup from "./components/LeadCapturePopup";
 
 const queryClient = new QueryClient();
 
@@ -79,6 +81,7 @@ const AppShell = () => {
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/products" element={<AdminProducts />} />
         <Route path="/admin/orders" element={<AdminOrders />} />
+        <Route path="/admin/leads" element={<AdminLeads />} />
         <Route path="/admin/analytics" element={<AdminAnalytics />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
         <Route path="/admin/pages" element={<AdminPages />} />
@@ -106,6 +109,7 @@ const AppShell = () => {
           <WhatsAppButton />
           <AiConcierge />
           <FunCorner />
+          <LeadCapturePopup />
         </>
       )}
     </>

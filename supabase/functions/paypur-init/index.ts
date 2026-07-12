@@ -124,6 +124,15 @@ Deno.serve(async (req) => {
       amount,
       status: 'pending',
       product_summary: productSummary,
+      plan_snapshot: {
+        item_count: items.length,
+        max_duration: items.reduce((m, i) => {
+          const days = i.durationUnit === 'days' ? (i.durationValue || 0)
+            : i.durationUnit === 'months' ? (i.durationValue || 0) * 30
+            : i.durationUnit === 'years' ? (i.durationValue || 0) * 365 : 0;
+          return Math.max(m, days);
+        }, 0),
+      },
     });
     if (insertError) {
       console.error('order insert failed', insertError);

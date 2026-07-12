@@ -104,6 +104,16 @@ const BRAND_DOMAINS: Array<{ match: RegExp; domain: string }> = [
   { match: /capcut/i, domain: 'capcut.com' },
   { match: /filmora/i, domain: 'filmora.wondershare.com' },
   { match: /screen\s*to\s*video|screen2video/i, domain: 'screentovideo.com' },
+  { match: /doodly/i, domain: 'doodly.com' },
+  { match: /doodle\s*maker|doodlemaker/i, domain: 'doodlemaker.com' },
+  { match: /doodle\s*stanza/i, domain: 'doodlestanza.com' },
+  { match: /beautiful\.?ai/i, domain: 'beautiful.ai' },
+  { match: /flex\s*clip|flexclip/i, domain: 'flexclip.com' },
+  { match: /create\s*studio|createstudio/i, domain: 'createstudio.com' },
+  { match: /avatar\s*builder/i, domain: 'avatarbuilder.com' },
+  { match: /flutter\s*flow|flutterflow/i, domain: 'flutterflow.io' },
+  { match: /make\.com|\bmake\b/i, domain: 'make.com' },
+  { match: /masterclass/i, domain: 'masterclass.com' },
 
   // Software / Utilities
   { match: /winrar/i, domain: 'win-rar.com' },

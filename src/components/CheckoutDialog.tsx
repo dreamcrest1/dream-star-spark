@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { useLeadIdentity } from '@/hooks/useLeadIdentity';
+import { useDiscount } from '@/hooks/useDiscount';
 
 interface Props {
   open: boolean;
@@ -22,6 +23,8 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
   const { items, subtotal, count } = useCart();
   const { user } = useAuth();
   const lead = useLeadIdentity();
+  const { discount, applyTo } = useDiscount();
+  const chargedTotal = applyTo(subtotal);
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ firstname: '', email: '', phone: '' });

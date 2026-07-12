@@ -102,18 +102,19 @@ const DiscountPopup = () => {
     try {
       const visitor_id = getVisitorId();
       const now = new Date().toISOString();
-      const { error } = await supabase.from('leads').upsert(
-        {
-          phone: normalized,
-          visitor_id,
-          source_path: location.pathname,
-          last_seen_at: now,
-          discount_code: CODE,
-          discount_pct: PCT,
-        },
-        { onConflict: 'phone' },
-      );
-      if (error) throw error;
+      // Use INSERT (not upsert) — anon has INSERT policy on leads but not UPDATE,
+      // so ON CONFLICT DO UPDATE would fail RLS. If phone already exists, we treat
+      // the unique-violation as "already granted" and continue silently.
+      const { error } = await supabase.from('leads').insert({
+        phone: normalized,
+        visitor_id,
+        source_path: location.pathname,
+        last_seen_at: now,
+        discount_code: CODE,
+        discount_pct: PCT,
+      });
+      // 23505 = unique_violation — phone already captured earlier, that's fine.
+      if (error && (error as any).code !== '23505') throw error;
 
       grantDiscount({ code: CODE, phone: normalized, pct: PCT });
       try {

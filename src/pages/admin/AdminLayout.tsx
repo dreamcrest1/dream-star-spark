@@ -8,6 +8,7 @@ import {
 import { isAdmin, logoutAdmin } from '@/lib/adminAuth';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const links = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -85,7 +86,10 @@ const AdminLayout = ({ children, title }: { children: ReactNode; title: string }
       </aside>
       <main className="flex-1 overflow-auto">
         <div className="p-8 max-w-7xl mx-auto">
-          <h1 className="font-display text-3xl font-bold mb-8">{title}</h1>
+          <div className="flex items-center justify-between mb-8 gap-4">
+            <h1 className="font-display text-3xl font-bold">{title}</h1>
+            <ThemeToggle />
+          </div>
           {children}
         </div>
       </main>

@@ -20,14 +20,11 @@ const Hero = () => {
 
   return (
     <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-4">
-      {/* very subtle radial vignette — the only background flourish */}
+      {/* very subtle radial vignette — tuned per theme via --hero-vignette */}
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none -z-10"
-        style={{
-          background:
-            'radial-gradient(ellipse 60% 40% at 50% 0%, hsl(var(--primary) / 0.10), transparent 70%)',
-        }}
+        style={{ background: 'var(--hero-vignette)' }}
       />
 
       <div className="max-w-6xl mx-auto">

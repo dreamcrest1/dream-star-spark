@@ -81,9 +81,9 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        subtle: "0 1px 2px hsl(0 0% 0% / 0.4)",
-        soft: "0 4px 16px hsl(0 0% 0% / 0.35)",
-        "glow-primary": "0 0 24px hsl(var(--primary) / 0.35)",
+        subtle: "var(--shadow-subtle)",
+        soft: "var(--shadow-soft)",
+        "glow-primary": "var(--glow-primary)",
       },
       keyframes: {
         "accordion-down": {

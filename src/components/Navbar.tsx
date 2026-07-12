@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
+import ThemeToggle from '@/components/ThemeToggle';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -82,6 +83,10 @@ const Navbar = () => {
           >
             <Search className="w-5 h-5" />
           </Link>
+
+          <ThemeToggle />
+
+
 
           <button
             onClick={openCart}
@@ -191,6 +196,8 @@ const Navbar = () => {
                 <Link to="/admin" className="px-3 py-3 rounded-md text-base font-medium text-muted-foreground hover:bg-secondary hover:text-foreground">
                   Admin
                 </Link>
+                <div className="my-3 border-t border-border" />
+                <ThemeToggle label className="px-3 justify-start w-full hover:bg-secondary" />
               </nav>
             </SheetContent>
           </Sheet>

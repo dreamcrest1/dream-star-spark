@@ -112,7 +112,10 @@ const BuyNowButton = ({
               <span className="text-primary">Checkout</span> via UPI
             </DialogTitle>
             <DialogDescription>
-              {productName} — ₹{typeof amount === 'number' ? amount.toLocaleString() : amount}
+              {productName} — ₹{chargedAmount.toLocaleString?.() ?? chargedAmount}
+              {discount && Number.isFinite(numericAmount) && numericAmount !== chargedAmount && (
+                <span className="ml-2 text-xs text-muted-foreground line-through">₹{numericAmount.toLocaleString()}</span>
+              )}
             </DialogDescription>
           </DialogHeader>
 
@@ -156,11 +159,16 @@ const BuyNowButton = ({
             <p className="text-xs text-muted-foreground">
               Secure UPI payment via Paypur. After payment you'll be redirected to WhatsApp to receive your activation.
             </p>
+            {discount && (
+              <div className="text-xs text-primary bg-primary/10 border border-primary/20 rounded-md px-3 py-2 text-center">
+                🎉 {discount.pct}% OFF ({discount.code}) applied
+              </div>
+            )}
             <Button type="submit" disabled={loading} className="w-full bg-gradient-to-r from-primary to-primary text-background hover:opacity-90">
               {loading ? (
                 <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Starting…</>
               ) : (
-                <>Pay ₹{typeof amount === 'number' ? amount.toLocaleString() : amount}</>
+                <>Pay ₹{chargedAmount.toLocaleString?.() ?? chargedAmount}</>
               )}
             </Button>
           </form>

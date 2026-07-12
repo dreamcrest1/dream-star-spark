@@ -142,14 +142,17 @@ const FALLBACK = '/placeholder.svg';
  * Uses Google's S2 favicon service at high resolution which is
  * available for any domain and has excellent uptime.
  */
-export function getBrandLogo(name: string | null | undefined): string {
-  if (!name) return FALLBACK;
+export function getBrandDomain(name: string | null | undefined): string | null {
+  if (!name) return null;
   for (const { match, domain } of BRAND_DOMAINS) {
-    if (match.test(name)) {
-      return `https://www.google.com/s2/favicons?domain=${domain}&sz=256`;
-    }
+    if (match.test(name)) return domain;
   }
-  return FALLBACK;
+  return null;
+}
+
+export function getBrandLogo(name: string | null | undefined): string {
+  const domain = getBrandDomain(name);
+  return domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=256` : FALLBACK;
 }
 
 export const PRODUCT_PLACEHOLDER = FALLBACK;

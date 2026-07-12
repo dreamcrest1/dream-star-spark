@@ -15,11 +15,10 @@ import AiTools from "./pages/AiTools";
 import AiToolDetail from "./pages/AiToolDetail";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
-import StickmanMascot from "./components/StickmanMascot";
-import MusicToggle from "./components/MusicToggle";
 import WhatsAppButton from "./components/WhatsAppButton";
-import FloatingGame from "./components/FloatingGame";
 import AiConcierge from "./components/AiConcierge";
+import CursorTrail from "./components/CursorTrail";
+import FunCorner from "./components/FunCorner";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProducts from "./pages/admin/AdminProducts";
@@ -93,21 +92,20 @@ const AppShell = () => {
         <Route path="/admin/seo" element={<AdminSEO />} />
         <Route path="/admin/page-builder" element={<AdminPageBuilder />} />
 
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
 
-      {/* Cart drawer available everywhere except admin */}
+      {/* Cart drawer + subtle cursor trail available everywhere except admin */}
       {!isAdminRoute && <CartDrawer />}
+      {!isAdminRoute && !isCheckoutFlow && <CursorTrail />}
 
-      {/* Global playful components — hide on admin AND checkout flow so they don't distract */}
+      {/* Persistent utilities — WhatsApp is a business necessity, AiConcierge is the assistant.
+          Mascot / Music / Games are now folded into FunCorner as a single easter-egg FAB. */}
       {!isAdminRoute && !isCheckoutFlow && (
         <>
-          <StickmanMascot />
-          <MusicToggle />
           <WhatsAppButton />
-          <FloatingGame />
           <AiConcierge />
+          <FunCorner />
         </>
       )}
     </>

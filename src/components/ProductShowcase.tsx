@@ -111,7 +111,7 @@ const ProductShowcase = () => {
       aria-hidden
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       style={{
-        opacity: 0.4,
+        opacity: 0.44,
         maskImage:
           'radial-gradient(ellipse at center, transparent 0%, transparent 35%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 52%)',
         WebkitMaskImage:

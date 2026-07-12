@@ -100,9 +100,9 @@ const ProductShowcase = () => {
       style={{
         opacity: 0.4,
         maskImage:
-          'radial-gradient(ellipse at center, transparent 0%, transparent 30%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 55%)',
+          'radial-gradient(ellipse at center, transparent 0%, transparent 35%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 52%)',
         WebkitMaskImage:
-          'radial-gradient(ellipse at center, transparent 0%, transparent 30%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 55%)',
+          'radial-gradient(ellipse at center, transparent 0%, transparent 35%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 52%)',
       }}
     >
       {rings.map((ring, ringIndex) => {

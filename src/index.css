@@ -1,68 +1,75 @@
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Minimal Professional Dark Theme
+ * Single-accent (electric blue) over a near-black neutral palette.
+ * Legacy synthwave/neon utilities are intentionally kept as tasteful no-ops
+ * so unmigrated components render coherently until they're touched.
+ */
+
 @layer base {
   :root {
-    /* Synthwave Color Palette */
-    --background: 270 50% 6%;
-    --foreground: 300 100% 95%;
+    /* Core neutral palette (dark-mode first) */
+    --background: 220 15% 7%;
+    --foreground: 210 15% 92%;
 
-    --card: 270 40% 10%;
-    --card-foreground: 300 100% 95%;
+    --card: 220 14% 10%;
+    --card-foreground: 210 15% 92%;
 
-    --popover: 270 40% 8%;
-    --popover-foreground: 300 100% 95%;
+    --popover: 220 14% 9%;
+    --popover-foreground: 210 15% 92%;
 
-    --primary: 320 100% 60%;
-    --primary-foreground: 270 50% 6%;
+    /* Single accent — refined electric blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 15% 7%;
 
-    --secondary: 180 100% 50%;
-    --secondary-foreground: 270 50% 6%;
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 210 15% 92%;
 
-    --muted: 270 30% 15%;
-    --muted-foreground: 280 20% 65%;
+    --muted: 220 12% 14%;
+    --muted-foreground: 215 15% 62%;
 
-    --accent: 280 100% 65%;
-    --accent-foreground: 270 50% 6%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 220 15% 7%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 280 50% 25%;
-    --input: 270 40% 15%;
-    --ring: 320 100% 60%;
+    --success: 152 55% 45%;
+    --warning: 38 92% 55%;
 
-    --radius: 0.75rem;
+    --border: 220 12% 18%;
+    --input: 220 12% 16%;
+    --ring: 217 91% 60%;
 
-    /* Custom Synthwave Variables */
-    --neon-pink: 320 100% 60%;
-    --neon-cyan: 180 100% 50%;
-    --neon-purple: 280 100% 65%;
-    --neon-orange: 25 100% 55%;
-    --deep-purple: 270 50% 12%;
-    --grid-color: 180 100% 50%;
-    
-    /* Gradients */
-    --gradient-sunset: linear-gradient(180deg, hsl(280 60% 20%) 0%, hsl(320 70% 30%) 50%, hsl(25 80% 50%) 100%);
-    --gradient-neon: linear-gradient(135deg, hsl(320 100% 60%) 0%, hsl(280 100% 65%) 50%, hsl(180 100% 50%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(270 40% 12%) 0%, hsl(280 50% 8%) 100%);
-    
-    /* Shadows */
-    --glow-pink: 0 0 20px hsl(320 100% 60% / 0.5), 0 0 40px hsl(320 100% 60% / 0.3);
-    --glow-cyan: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 40px hsl(180 100% 50% / 0.3);
-    --glow-purple: 0 0 20px hsl(280 100% 65% / 0.5), 0 0 40px hsl(280 100% 65% / 0.3);
+    --radius: 0.6rem;
 
-    --sidebar-background: 270 50% 8%;
-    --sidebar-foreground: 300 100% 95%;
-    --sidebar-primary: 320 100% 60%;
-    --sidebar-primary-foreground: 270 50% 6%;
-    --sidebar-accent: 280 100% 65%;
-    --sidebar-accent-foreground: 270 50% 6%;
-    --sidebar-border: 280 50% 25%;
-    --sidebar-ring: 320 100% 60%;
+    /* Legacy neon tokens — remapped into the new palette so old classes
+       (text-neon-pink, bg-neon-cyan, etc.) still look tasteful. */
+    --neon-pink: 217 91% 60%;    /* → accent blue */
+    --neon-cyan: 215 15% 62%;    /* → muted foreground */
+    --neon-purple: 217 91% 60%;  /* → accent blue */
+    --neon-orange: 38 92% 55%;   /* → warning amber */
+    --deep-purple: 220 14% 10%;
+    --grid-color: 217 91% 60%;
+
+    /* Subtle signature shadows */
+    --shadow-subtle: 0 1px 2px hsl(0 0% 0% / 0.4);
+    --shadow-soft: 0 4px 16px hsl(0 0% 0% / 0.35);
+    --glow-primary: 0 0 24px hsl(var(--primary) / 0.35);
+
+    --sidebar-background: 220 15% 8%;
+    --sidebar-foreground: 210 15% 88%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 220 15% 7%;
+    --sidebar-accent: 220 12% 14%;
+    --sidebar-accent-foreground: 210 15% 92%;
+    --sidebar-border: 220 12% 18%;
+    --sidebar-ring: 217 91% 60%;
   }
 }
 
@@ -73,192 +80,133 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Exo 2', 'Rajdhani', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Prevent iOS zoom on input focus */
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px; }
   }
 
   ::selection {
-    background: hsl(320 100% 60% / 0.4);
-    color: hsl(300 100% 95%);
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: hsl(270 50% 6%);
-  }
-
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, hsl(320 100% 60%), hsl(180 100% 50%));
+    background: hsl(var(--border));
     border-radius: 4px;
   }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.4); }
 }
 
 @layer components {
-  .neon-text {
-    text-shadow: 
-      0 0 10px hsl(320 100% 60% / 0.8),
-      0 0 20px hsl(320 100% 60% / 0.6),
-      0 0 40px hsl(320 100% 60% / 0.4);
-  }
+  /* Legacy: was heavy neon text-shadow — now a subtle color tint only */
+  .neon-text,
+  .neon-text-cyan { text-shadow: none; }
 
-  .neon-text-cyan {
-    text-shadow: 
-      0 0 10px hsl(180 100% 50% / 0.8),
-      0 0 20px hsl(180 100% 50% / 0.6),
-      0 0 40px hsl(180 100% 50% / 0.4);
-  }
-
-  .neon-border {
-    box-shadow: 
-      0 0 5px hsl(320 100% 60% / 0.5),
-      0 0 15px hsl(320 100% 60% / 0.3),
-      inset 0 0 5px hsl(320 100% 60% / 0.1);
-  }
-
+  .neon-border,
   .neon-border-cyan {
-    box-shadow: 
-      0 0 5px hsl(180 100% 50% / 0.5),
-      0 0 15px hsl(180 100% 50% / 0.3),
-      inset 0 0 5px hsl(180 100% 50% / 0.1);
+    box-shadow: var(--shadow-subtle);
   }
 
+  /* Redefined: clean glass card, no rainbow gradient */
   .glass-card {
-    background: linear-gradient(145deg, hsl(270 40% 12% / 0.8) 0%, hsl(280 50% 8% / 0.9) 100%);
-    backdrop-filter: blur(10px);
-    border: 1px solid hsl(280 50% 25% / 0.5);
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
   }
 
+  /* Signature very-subtle grid — used sparingly (e.g. footer) */
   .grid-bg {
-    background-image: 
-      linear-gradient(hsl(180 100% 50% / 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(180 100% 50% / 0.1) 1px, transparent 1px);
-    background-size: 50px 50px;
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 
-  .scanlines {
-    position: relative;
-  }
-
-  .scanlines::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      hsl(0 0% 0% / 0.03) 2px,
-      hsl(0 0% 0% / 0.03) 4px
-    );
-    pointer-events: none;
-  }
+  .scanlines { position: relative; }
+  .scanlines::after { content: none; }
 
   .chrome-text {
-    background: linear-gradient(180deg, #fff 0%, #b0b0b0 50%, #fff 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: hsl(var(--foreground));
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
 
-  .gradient-border {
-    position: relative;
-    background: hsl(270 50% 8%);
-  }
+  .gradient-border { position: relative; background: hsl(var(--card)); }
+  .gradient-border::before { content: none; }
 
-  .gradient-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 2px;
-    background: linear-gradient(135deg, hsl(320 100% 60%), hsl(180 100% 50%));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-
-  .hover-glow {
-    transition: all 0.3s ease;
-  }
-
+  .hover-glow { transition: all 0.2s ease; }
   .hover-glow:hover {
-    box-shadow: 
-      0 0 20px hsl(320 100% 60% / 0.5),
-      0 0 40px hsl(320 100% 60% / 0.3),
-      0 0 60px hsl(320 100% 60% / 0.2);
-    transform: translateY(-2px);
+    box-shadow: var(--glow-primary);
+    transform: translateY(-1px);
+  }
+
+  /* Utility: consistent primary CTA */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg
+           bg-primary text-primary-foreground font-semibold text-sm
+           hover:bg-primary/90 transition-colors;
+    box-shadow: var(--glow-primary);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg
+           border border-border text-foreground font-semibold text-sm
+           hover:bg-secondary transition-colors;
   }
 }
 
 @layer utilities {
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  .animate-glitch {
-    animation: glitch 0.3s ease-in-out infinite;
-  }
-
-  .animate-grid-scroll {
-    animation: grid-scroll 20s linear infinite;
-  }
-
-  .animate-neon-flicker {
-    animation: neon-flicker 3s ease-in-out infinite;
-  }
+  .animate-float { animation: float 4s ease-in-out infinite; }
+  .animate-pulse-glow { animation: pulse-soft 2.4s ease-in-out infinite; }
+  .animate-glitch { animation: none; }
+  .animate-grid-scroll { animation: none; }
+  .animate-neon-flicker { animation: none; }
+  .animate-marquee { animation: marquee 40s linear infinite; }
+  .animate-orbit { animation: orbit 60s linear infinite; }
+  .animate-orbit-counter { animation: orbit-counter 60s linear infinite; }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { 
-    box-shadow: 0 0 20px hsl(320 100% 60% / 0.5), 0 0 40px hsl(320 100% 60% / 0.3);
-  }
-  50% { 
-    box-shadow: 0 0 30px hsl(320 100% 60% / 0.8), 0 0 60px hsl(320 100% 60% / 0.5);
-  }
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 hsl(var(--primary) / 0); }
+  50% { box-shadow: 0 0 24px hsl(var(--primary) / 0.35); }
 }
 
-@keyframes glitch {
-  0% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
-  100% { transform: translate(0); }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-@keyframes grid-scroll {
-  0% { background-position: 0 0; }
-  100% { background-position: 50px 50px; }
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-@keyframes neon-flicker {
-  0%, 100% { opacity: 1; }
-  92% { opacity: 1; }
-  93% { opacity: 0.8; }
-  94% { opacity: 1; }
-  96% { opacity: 0.9; }
-  97% { opacity: 1; }
+@keyframes orbit-counter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
 
 @keyframes preloader-bar {
@@ -269,4 +217,13 @@
 @keyframes cursor-trail-fade {
   0% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

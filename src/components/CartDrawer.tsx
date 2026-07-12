@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Minus, Plus, ShoppingBag, Trash2, X, CreditCard } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
@@ -8,6 +8,12 @@ import CheckoutDialog from '@/components/CheckoutDialog';
 const CartDrawer = () => {
   const { items, isOpen, closeCart, removeItem, setQty, subtotal, count } = useCart();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+
+  // Signal to LeadCapturePopup to hold off while the cart drawer is open.
+  useEffect(() => {
+    if (isOpen) document.body.dataset.checkoutOpen = '1';
+    else if (!checkoutOpen) delete document.body.dataset.checkoutOpen;
+  }, [isOpen, checkoutOpen]);
 
   return (
     <>

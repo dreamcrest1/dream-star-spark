@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Loader2, ShoppingBag, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -13,6 +13,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { trackProductClick } from '@/lib/trackClick';
+import { useLeadIdentity } from '@/hooks/useLeadIdentity';
 
 interface BuyNowButtonProps {
   productName: string;
@@ -30,9 +31,23 @@ const BuyNowButton = ({
   children,
 }: BuyNowButtonProps) => {
   const { toast } = useToast();
+  const lead = useLeadIdentity();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ firstname: '', email: '', phone: '' });
+
+  // Prefill from soft identity when dialog opens.
+  useEffect(() => {
+    if (!open) return;
+    if (lead.phone && !form.phone) {
+      setForm((f) => ({ ...f, phone: lead.phone as string, firstname: f.firstname || lead.name || '' }));
+    }
+    // Suppress lead-capture popup while this dialog is open.
+    document.body.dataset.checkoutOpen = '1';
+    return () => { delete document.body.dataset.checkoutOpen; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, lead.phone]);
+
 
   const onPay = async (e: React.FormEvent) => {
     e.preventDefault();

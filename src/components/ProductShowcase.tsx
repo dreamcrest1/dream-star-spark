@@ -38,6 +38,7 @@ const Tile = ({ p, size }: { p: Product; size: number }) => (
       alt=""
       loading="lazy"
       className="h-full w-full rounded-full object-contain"
+      style={{ filter: 'saturate(1.2)' }}
       onError={(e) => { (e.currentTarget as HTMLImageElement).src = PRODUCT_PLACEHOLDER; }}
     />
   </div>
@@ -66,8 +67,8 @@ const ProductShowcase = () => {
   }, []);
 
   const geom = isMobile
-    ? { maxD: 620, tile: 33 }
-    : { maxD: 1280, tile: 48 };
+    ? { maxD: 620, tile: 36 }
+    : { maxD: 1280, tile: 53 };
   const ringScales = [1, 0.78, 0.58, 0.4, 0.24];
 
   const rings = useMemo<Ring[]>(() => {
@@ -110,7 +111,7 @@ const ProductShowcase = () => {
       aria-hidden
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       style={{
-        opacity: 0.4,
+        opacity: 0.44,
         maskImage:
           'radial-gradient(ellipse at center, transparent 0%, transparent 35%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 52%)',
         WebkitMaskImage:

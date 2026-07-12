@@ -42,7 +42,11 @@ Deno.serve(async (req) => {
     }
 
     // Normalize items — always compute total server-side.
-    let items: Array<{ id: string | number; kind: string; name: string; price: number; qty: number; image?: string }> = [];
+    let items: Array<{
+      id: string | number; kind: string; name: string; price: number; qty: number;
+      image?: string;
+      durationValue?: number | null; durationUnit?: string | null; planType?: string;
+    }> = [];
 
     if (Array.isArray(body.items) && body.items.length > 0) {
       for (const it of body.items) {
@@ -59,6 +63,9 @@ Deno.serve(async (req) => {
           price,
           qty,
           image: typeof it.image === 'string' ? it.image.slice(0, 500) : undefined,
+          durationValue: it.durationValue == null ? null : Number(it.durationValue),
+          durationUnit: it.durationUnit ? String(it.durationUnit).slice(0, 10) : null,
+          planType: it.planType ? String(it.planType).slice(0, 30) : undefined,
         });
       }
     } else {

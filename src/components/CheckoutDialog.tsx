@@ -57,7 +57,9 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
     try {
       const { data, error } = await supabase.functions.invoke('paypur-init', {
         body: {
-          items: items.map(({ id, kind, name, price, qty, image }) => ({ id, kind, name, price, qty, image })),
+          items: items.map(({ id, kind, name, price, qty, image, durationValue, durationUnit, planType }) => ({
+            id, kind, name, price, qty, image, durationValue, durationUnit, planType,
+          })),
           firstname: form.firstname.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),

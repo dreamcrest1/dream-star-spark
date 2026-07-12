@@ -98,6 +98,48 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          created_at: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          name: string | null
+          notes: string | null
+          phone: string
+          source_path: string | null
+          updated_at: string
+          visitor_id: string | null
+          whatsapp_sent_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          name?: string | null
+          notes?: string | null
+          phone: string
+          source_path?: string | null
+          updated_at?: string
+          visitor_id?: string | null
+          whatsapp_sent_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          name?: string | null
+          notes?: string | null
+          phone?: string
+          source_path?: string | null
+          updated_at?: string
+          visitor_id?: string | null
+          whatsapp_sent_at?: string | null
+        }
+        Relationships: []
+      }
       media: {
         Row: {
           alt_text: string | null

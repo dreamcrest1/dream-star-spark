@@ -5,7 +5,6 @@ import ProductImage from '@/components/ProductImage';
 import BuyNowButton from '@/components/BuyNowButton';
 import AddToCartButton from '@/components/AddToCartButton';
 import PriceTag from '@/components/PriceTag';
-import { useDiscount } from '@/hooks/useDiscount';
 
 interface ProductCardProps {
   product: Product;
@@ -27,8 +26,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const { id, name, image, regularPrice, salePrice, badge } = product;
   const displayPrice = salePrice ?? regularPrice;
   const discount = salePrice ? Math.round(((regularPrice - salePrice) / regularPrice) * 100) : 0;
-  const { applyTo, discount: promo } = useDiscount();
-  const chargedPrice = applyTo(displayPrice);
 
   return (
     <div className="group relative rounded-xl overflow-hidden bg-card border border-border hover:border-primary/40 hover:shadow-soft transition-all duration-200">
@@ -60,7 +57,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
           </h3>
         </Link>
 
-        <div className="mt-3 flex items-baseline gap-2">
         <div className="mt-3">
           <PriceTag
             amount={displayPrice}

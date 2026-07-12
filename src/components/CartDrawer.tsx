@@ -49,11 +49,11 @@ const CartDrawer = () => {
                         onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-lg bg-neon-pink/10 border border-neon-pink/30 flex-shrink-0" />
+                      <div className="w-16 h-16 rounded-lg bg-primary/10 border border-primary/30 flex-shrink-0" />
                     )}
                     <div className="flex-1 min-w-0">
                       <p className="font-accent text-sm line-clamp-2 mb-1">{item.name}</p>
-                      <p className="text-neon-pink font-display text-sm font-bold">
+                      <p className="text-primary font-display text-sm font-bold">
                         ₹{item.price.toLocaleString()}
                       </p>
                       <div className="mt-2 flex items-center justify-between">
@@ -79,7 +79,7 @@ const CartDrawer = () => {
                         <button
                           type="button"
                           onClick={() => removeItem(item.key)}
-                          className="p-1.5 rounded-md text-muted-foreground hover:text-neon-pink hover:bg-neon-pink/10 transition-colors"
+                          className="p-1.5 rounded-md text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                           aria-label="Remove item"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -96,13 +96,13 @@ const CartDrawer = () => {
             <div className="p-5 border-t border-border/50 space-y-3 bg-card/40">
               <div className="flex items-baseline justify-between">
                 <span className="font-body text-sm text-muted-foreground">Subtotal</span>
-                <span className="font-display text-2xl text-neon-pink">
+                <span className="font-display text-2xl text-primary">
                   ₹{subtotal.toLocaleString()}
                 </span>
               </div>
               <Button
                 onClick={() => setCheckoutOpen(true)}
-                className="w-full bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan text-white font-display uppercase tracking-wider hover:opacity-90"
+                className="w-full bg-gradient-to-r from-primary via-primary to-primary text-white font-display uppercase tracking-wider hover:opacity-90"
               >
                 <CreditCard className="w-4 h-4 mr-2" />
                 Checkout via UPI

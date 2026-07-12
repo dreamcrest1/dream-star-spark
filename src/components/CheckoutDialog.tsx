@@ -82,7 +82,7 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="font-display">
-            <span className="text-neon-pink">Checkout</span> via UPI
+            <span className="text-primary">Checkout</span> via UPI
           </DialogTitle>
           <DialogDescription>
             {count} item{count === 1 ? '' : 's'} • Total ₹{subtotal.toLocaleString()}
@@ -128,13 +128,13 @@ const CheckoutDialog = ({ open, onOpenChange, onStarted }: Props) => {
           {!user && (
             <p className="text-xs text-muted-foreground">
               Buying as a guest.{' '}
-              <a href="/auth" className="text-neon-cyan hover:underline">Create an account</a>{' '}
+              <a href="/auth" className="text-primary hover:underline">Create an account</a>{' '}
               after payment to track your orders.
             </p>
           )}
 
           <Button type="submit" disabled={loading}
-            className="w-full bg-gradient-to-r from-neon-pink to-neon-cyan text-background hover:opacity-90">
+            className="w-full bg-gradient-to-r from-primary to-primary text-background hover:opacity-90">
             {loading ? (
               <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Starting…</>
             ) : (

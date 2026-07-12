@@ -46,8 +46,8 @@ const AiTools = () => {
           className="text-center mb-12"
         >
           <h1 className="font-display text-4xl md:text-6xl font-bold mb-4">
-            <span className="text-neon-pink neon-text">AI</span>{' '}
-            <span className="text-neon-cyan neon-text-cyan">TOOLS</span>
+            <span className="text-primary">AI</span>{' '}
+            <span className="text-primary">TOOLS</span>
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto font-body">
             {aiTools.length}+ premium AI tools and SaaS subscriptions at insane prices. Activated on
@@ -90,7 +90,7 @@ const AiTools = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(i * 0.02, 0.4) }}
               whileHover={{ y: -4 }}
-              className="glass-card rounded-2xl overflow-hidden border border-border/50 hover:border-neon-pink/60 transition-all group flex flex-col"
+              className="glass-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/60 transition-all group flex flex-col"
             >
               <Link to={`/ai-tools/${tool.id}`} className="block">
                 <div className="aspect-square bg-deep-purple/40 relative overflow-hidden">
@@ -100,7 +100,7 @@ const AiTools = () => {
                     className="w-full h-full transition-transform group-hover:scale-105"
                   />
                   {tool.validity && (
-                    <Badge className="absolute top-2 right-2 bg-neon-cyan/90 text-background border-0">
+                    <Badge className="absolute top-2 right-2 bg-primary/90 text-background border-0">
                       <Clock className="w-3 h-3 mr-1" />
                       {tool.validity}
                     </Badge>
@@ -109,16 +109,16 @@ const AiTools = () => {
               </Link>
               <div className="p-4 flex flex-col flex-1">
                 <Link to={`/ai-tools/${tool.id}`}>
-                  <h3 className="font-display font-bold text-sm mb-2 line-clamp-2 min-h-[2.5rem] hover:text-neon-cyan transition-colors">
+                  <h3 className="font-display font-bold text-sm mb-2 line-clamp-2 min-h-[2.5rem] hover:text-primary transition-colors">
                     {tool.name}
                   </h3>
                 </Link>
                 <div className="flex items-center gap-1 text-xs text-muted-foreground mb-3">
-                  <Zap className="w-3 h-3 text-neon-pink" />
+                  <Zap className="w-3 h-3 text-primary" />
                   <span className="line-clamp-1">{tool.activation}</span>
                 </div>
                 <div className="mt-auto flex items-center justify-between gap-2">
-                  <div className="font-display font-bold text-lg text-neon-pink">
+                  <div className="font-display font-bold text-lg text-primary">
                     {tool.price ? `₹${tool.price}` : 'Contact'}
                   </div>
                   {tool.price ? (
@@ -126,7 +126,7 @@ const AiTools = () => {
                       productId={tool.id}
                       productName={tool.name}
                       amount={Number(tool.price)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-neon-pink to-neon-cyan text-background text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-primary to-primary text-background text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
                     >
                       Buy
                       <ExternalLink className="w-3 h-3" />
@@ -136,7 +136,7 @@ const AiTools = () => {
                       href="https://wa.me/919991483279"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-neon-cyan/50 text-neon-cyan text-xs font-bold uppercase tracking-wider hover:bg-neon-cyan/10 transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-primary/50 text-primary text-xs font-bold uppercase tracking-wider hover:bg-primary/10 transition-colors"
                     >
                       Enquire
                     </a>

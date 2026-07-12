@@ -120,16 +120,16 @@ const Categories = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: 'spring' }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-neon-cyan/30 mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-primary/30 mb-6"
             >
-              <Palette className="w-4 h-4 text-neon-cyan" />
-              <span className="text-sm font-body font-semibold text-neon-cyan uppercase tracking-wider">
+              <Palette className="w-4 h-4 text-primary" />
+              <span className="text-sm font-body font-semibold text-primary uppercase tracking-wider">
                 Browse Categories
               </span>
             </motion.div>
             
             <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground mb-4">
-              Explore Our <span className="text-neon-pink neon-text">Categories</span>
+              Explore Our <span className="text-primary">Categories</span>
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
               Find exactly what you need from our curated collection of premium digital products across various categories.
@@ -148,7 +148,7 @@ const Categories = () => {
                 <Link to={`/products?category=${category.slug}`}>
                   <motion.div
                     whileHover={{ y: -8, scale: 1.02 }}
-                    className="group relative glass-card rounded-2xl p-6 border border-border/50 hover:border-neon-pink/50 transition-all duration-300 overflow-hidden h-full"
+                    className="group relative glass-card rounded-2xl p-6 border border-border/50 hover:border-primary/50 transition-all duration-300 overflow-hidden h-full"
                   >
                     {/* Gradient Background on Hover */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${category.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
@@ -160,7 +160,7 @@ const Categories = () => {
                     
                     {/* Content */}
                     <div className="relative z-10">
-                      <h3 className="font-display text-xl font-bold mb-2 group-hover:text-neon-cyan transition-colors">
+                      <h3 className="font-display text-xl font-bold mb-2 group-hover:text-primary transition-colors">
                         {category.name}
                       </h3>
                       <p className="text-sm text-muted-foreground font-body mb-4">
@@ -168,11 +168,11 @@ const Categories = () => {
                       </p>
                       
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-body text-neon-pink font-semibold">
+                        <span className="text-xs font-body text-primary font-semibold">
                           {category.productCount}+ Products
                         </span>
                         <motion.div
-                          className="flex items-center gap-1 text-neon-cyan text-sm font-body"
+                          className="flex items-center gap-1 text-primary text-sm font-body"
                           whileHover={{ x: 5 }}
                         >
                           Explore
@@ -208,7 +208,7 @@ const Categories = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="group relative px-8 py-4 bg-gradient-to-r from-neon-pink to-neon-purple rounded-xl font-display font-bold uppercase tracking-wider text-sm overflow-hidden"
+                className="group relative px-8 py-4 bg-gradient-to-r from-primary to-primary rounded-xl font-display font-bold uppercase tracking-wider text-sm overflow-hidden"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   View All Products

@@ -65,7 +65,7 @@ const Contact = () => {
             className="text-center mb-16"
           >
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Contact <span className="text-neon-pink">Us</span>
+              Contact <span className="text-primary">Us</span>
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
               Get in touch with {siteName}. We're here to help you 24/7!
@@ -91,7 +91,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">{item.label}</p>
-                    <p className="font-body text-lg text-foreground group-hover:text-neon-cyan transition-colors break-words">
+                    <p className="font-body text-lg text-foreground group-hover:text-primary transition-colors break-words">
                       {item.value}
                     </p>
                   </div>
@@ -108,7 +108,7 @@ const Contact = () => {
               className="max-w-4xl mx-auto mb-16"
             >
               <h2 className="font-display text-2xl font-bold text-center text-foreground mb-8">
-                All Support <span className="text-neon-cyan">Numbers</span>
+                All Support <span className="text-primary">Numbers</span>
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {phones.map((phone) => (
@@ -116,9 +116,9 @@ const Contact = () => {
                     key={phone}
                     href={`tel:${phone.replace(/\s/g, '')}`}
                     whileHover={{ scale: 1.05 }}
-                    className="p-4 rounded-lg bg-background/50 border border-neon-pink/20 hover:border-neon-cyan text-center transition-all"
+                    className="p-4 rounded-lg bg-background/50 border border-primary/20 hover:border-primary text-center transition-all"
                   >
-                    <Phone className="w-5 h-5 text-neon-pink mx-auto mb-2" />
+                    <Phone className="w-5 h-5 text-primary mx-auto mb-2" />
                     <p className="font-body text-sm text-foreground">{phone}</p>
                   </motion.a>
                 ))}
@@ -133,7 +133,7 @@ const Contact = () => {
             className="max-w-md mx-auto text-center mb-16"
           >
             <h2 className="font-display text-2xl font-bold text-foreground mb-6">
-              Follow <span className="text-neon-purple">Us</span>
+              Follow <span className="text-primary">Us</span>
             </h2>
             <div className="flex justify-center gap-4">
               {social.instagram && (

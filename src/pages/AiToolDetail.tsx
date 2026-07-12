@@ -47,7 +47,7 @@ const AiToolDetail = () => {
       <main className="pt-28 pb-20 px-4 max-w-7xl mx-auto">
         <Link
           to="/ai-tools"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-neon-cyan transition-colors mb-6 text-sm"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6 text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to AI Tools
@@ -78,11 +78,11 @@ const AiToolDetail = () => {
             className="flex flex-col"
           >
             <div className="flex flex-wrap gap-2 mb-3">
-              <Badge className="bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/40">
+              <Badge className="bg-primary/20 text-primary border border-primary/40">
                 <Tag className="w-3 h-3 mr-1" /> {content.category}
               </Badge>
               {tool.validity && (
-                <Badge className="bg-neon-pink/20 text-neon-pink border border-neon-pink/40">
+                <Badge className="bg-primary/20 text-primary border border-primary/40">
                   <Clock className="w-3 h-3 mr-1" /> {tool.validity}
                 </Badge>
               )}
@@ -96,25 +96,25 @@ const AiToolDetail = () => {
             <div className="flex items-baseline gap-3 mb-6">
               {hasPrice ? (
                 <>
-                  <span className="font-display text-4xl font-bold text-neon-pink">
+                  <span className="font-display text-4xl font-bold text-primary">
                     ₹{priceNum.toLocaleString()}
                   </span>
                   <span className="text-sm text-muted-foreground line-through">
                     ₹{Math.round(priceNum * 2.5).toLocaleString()}
                   </span>
-                  <Badge className="bg-gradient-to-r from-neon-pink to-neon-purple text-white border-0">
+                  <Badge className="bg-gradient-to-r from-primary to-primary text-white border-0">
                     60% OFF
                   </Badge>
                 </>
               ) : (
-                <span className="font-display text-2xl font-bold text-neon-cyan">
+                <span className="font-display text-2xl font-bold text-primary">
                   Contact for Price
                 </span>
               )}
             </div>
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-              <Zap className="w-4 h-4 text-neon-pink" />
+              <Zap className="w-4 h-4 text-primary" />
               <span>{tool.activation}</span>
             </div>
 
@@ -125,7 +125,7 @@ const AiToolDetail = () => {
                   productId={tool.id}
                   productName={tool.name}
                   amount={priceNum}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan rounded-xl font-display font-bold text-base uppercase tracking-wider text-white shadow-lg shadow-neon-pink/30 hover:shadow-xl hover:shadow-neon-pink/40 transition-shadow"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-primary via-primary to-primary rounded-xl font-display font-bold text-base uppercase tracking-wider text-white shadow-lg shadow-neon-pink/30 hover:shadow-xl hover:shadow-neon-pink/40 transition-shadow"
                 >
                   <Sparkles className="w-5 h-5" />
                   Buy Now — ₹{priceNum.toLocaleString()}
@@ -135,7 +135,7 @@ const AiToolDetail = () => {
                   href={WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-neon-cyan to-neon-pink rounded-xl font-display font-bold text-base uppercase tracking-wider text-background"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-primary to-primary rounded-xl font-display font-bold text-base uppercase tracking-wider text-background"
                 >
                   <MessageCircle className="w-5 h-5" />
                   Get Quote on WhatsApp
@@ -160,7 +160,7 @@ const AiToolDetail = () => {
                 href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan font-display font-bold uppercase tracking-wider text-sm hover:bg-neon-cyan/20 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-primary/40 bg-primary/10 text-primary font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/20 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 Ask Question
@@ -179,7 +179,7 @@ const AiToolDetail = () => {
                   key={label}
                   className="flex items-center gap-2 p-3 rounded-xl bg-card/50 border border-border/50"
                 >
-                  <Icon className="w-4 h-4 text-neon-cyan" />
+                  <Icon className="w-4 h-4 text-primary" />
                   <span className="text-xs font-body">{label}</span>
                 </div>
               ))}
@@ -190,7 +190,7 @@ const AiToolDetail = () => {
         {/* Features */}
         <section className="mb-16">
           <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-            What's <span className="text-neon-pink neon-text">Included</span>
+            What's <span className="text-primary">Included</span>
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {content.features.map((f, i) => (
@@ -202,7 +202,7 @@ const AiToolDetail = () => {
                 transition={{ delay: i * 0.05 }}
                 className="flex items-start gap-3 p-4 rounded-xl glass-card border border-border/50"
               >
-                <CheckCircle className="w-5 h-5 text-neon-cyan flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <span className="text-sm font-body">{f}</span>
               </motion.div>
             ))}
@@ -213,12 +213,12 @@ const AiToolDetail = () => {
         <div className="grid md:grid-cols-2 gap-8 mb-16">
           <section>
             <h2 className="font-display text-2xl font-bold mb-5">
-              How It <span className="text-neon-cyan neon-text-cyan">Works</span>
+              How It <span className="text-primary">Works</span>
             </h2>
             <ol className="space-y-4">
               {content.howItWorks.map((step, i) => (
                 <li key={i} className="flex gap-4">
-                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-neon-pink to-neon-purple text-white font-display font-bold text-sm flex items-center justify-center">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary text-white font-display font-bold text-sm flex items-center justify-center">
                     {i + 1}
                   </span>
                   <p className="text-sm font-body text-muted-foreground pt-1">{step}</p>
@@ -229,7 +229,7 @@ const AiToolDetail = () => {
 
           <section>
             <h2 className="font-display text-2xl font-bold mb-5">
-              What You <span className="text-neon-pink neon-text">Get</span>
+              What You <span className="text-primary">Get</span>
             </h2>
             <ul className="space-y-3">
               {content.whatYouGet.map((item) => (
@@ -237,7 +237,7 @@ const AiToolDetail = () => {
                   key={item}
                   className="flex items-start gap-3 p-3 rounded-lg bg-card/30 border border-border/30"
                 >
-                  <Sparkles className="w-4 h-4 text-neon-cyan flex-shrink-0 mt-0.5" />
+                  <Sparkles className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
                   <span className="text-sm font-body">{item}</span>
                 </li>
               ))}
@@ -248,7 +248,7 @@ const AiToolDetail = () => {
         {/* FAQs */}
         <section className="mb-16">
           <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
-            Frequently Asked <span className="text-neon-cyan neon-text-cyan">Questions</span>
+            Frequently Asked <span className="text-primary">Questions</span>
           </h2>
           <Accordion type="single" collapsible className="glass-card rounded-2xl border border-border/50 px-6">
             {content.faqs.map((faq, i) => (
@@ -268,14 +268,14 @@ const AiToolDetail = () => {
         {related.length > 0 && (
           <section>
             <h2 className="font-display text-2xl font-bold mb-6">
-              Related <span className="text-neon-pink neon-text">Plans</span>
+              Related <span className="text-primary">Plans</span>
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {related.map((r) => (
                 <Link
                   key={r.id}
                   to={`/ai-tools/${r.id}`}
-                  className="glass-card rounded-xl overflow-hidden border border-border/50 hover:border-neon-pink/60 transition-colors group"
+                  className="glass-card rounded-xl overflow-hidden border border-border/50 hover:border-primary/60 transition-colors group"
                 >
                   <div className="aspect-square bg-deep-purple/40">
                     <ProductImage
@@ -288,7 +288,7 @@ const AiToolDetail = () => {
                     <h3 className="font-display text-xs font-bold line-clamp-2 mb-1">{r.name}</h3>
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-muted-foreground">{r.validity}</span>
-                      <span className="text-neon-pink font-bold">
+                      <span className="text-primary font-bold">
                         {r.price ? `₹${r.price}` : '—'}
                       </span>
                     </div>

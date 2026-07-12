@@ -16,12 +16,12 @@ const PaymentFailure = () => {
       <SEO title="Payment Failed" description="Payment was not completed." noindex />
       <Navbar />
       <main className="relative z-10 pt-28 pb-16 px-4">
-        <div className="max-w-lg mx-auto glass-card rounded-3xl border border-neon-pink/40 p-8 md:p-10 text-center shadow-[0_0_60px_-15px_hsl(var(--neon-pink)/0.4)]">
-          <div className="w-20 h-20 mx-auto rounded-full bg-neon-pink/15 border border-neon-pink/50 flex items-center justify-center mb-5">
-            <XCircle className="w-10 h-10 text-neon-pink" />
+        <div className="max-w-lg mx-auto glass-card rounded-3xl border border-primary/40 p-8 md:p-10 text-center shadow-[0_0_60px_-15px_hsl(var(--neon-pink)/0.4)]">
+          <div className="w-20 h-20 mx-auto rounded-full bg-primary/15 border border-primary/50 flex items-center justify-center mb-5">
+            <XCircle className="w-10 h-10 text-primary" />
           </div>
           <h1 className="font-display text-3xl font-bold mb-2">
-            Payment <span className="text-neon-pink neon-text">Failed</span>
+            Payment <span className="text-primary">Failed</span>
           </h1>
           <p className="text-muted-foreground font-body mb-6">
             Your payment could not be completed. Your cart is still saved — you can try again.
@@ -32,11 +32,11 @@ const PaymentFailure = () => {
             </p>
           )}
           <div className="flex flex-col sm:flex-row gap-3">
-            <Link to="/" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan font-display font-bold uppercase tracking-wider text-sm hover:bg-neon-cyan/20 transition-colors">
+            <Link to="/" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary/40 bg-primary/10 text-primary font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/20 transition-colors">
               <RotateCcw className="w-4 h-4" />
               Try Again
             </Link>
-            <a href={`https://wa.me/${WHATSAPP}?text=${msg}`} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-neon-pink to-neon-cyan text-background font-display font-bold uppercase tracking-wider text-sm">
+            <a href={`https://wa.me/${WHATSAPP}?text=${msg}`} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-primary text-background font-display font-bold uppercase tracking-wider text-sm">
               <MessageCircle className="w-4 h-4" />
               Get Help
             </a>

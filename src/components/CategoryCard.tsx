@@ -13,28 +13,28 @@ interface CategoryCardProps {
 
 const colorClasses = {
   pink: {
-    border: 'hover:border-neon-pink/70',
-    text: 'text-neon-pink',
+    border: 'hover:border-primary/70',
+    text: 'text-primary',
     glow: 'group-hover:shadow-[0_0_30px_hsl(320_100%_60%_/_0.3)]',
-    bg: 'bg-neon-pink/10',
+    bg: 'bg-primary/10',
   },
   cyan: {
-    border: 'hover:border-neon-cyan/70',
-    text: 'text-neon-cyan',
+    border: 'hover:border-primary/70',
+    text: 'text-primary',
     glow: 'group-hover:shadow-[0_0_30px_hsl(180_100%_50%_/_0.3)]',
-    bg: 'bg-neon-cyan/10',
+    bg: 'bg-primary/10',
   },
   purple: {
-    border: 'hover:border-neon-purple/70',
-    text: 'text-neon-purple',
+    border: 'hover:border-primary/70',
+    text: 'text-primary',
     glow: 'group-hover:shadow-[0_0_30px_hsl(280_100%_65%_/_0.3)]',
-    bg: 'bg-neon-purple/10',
+    bg: 'bg-primary/10',
   },
   orange: {
-    border: 'hover:border-neon-orange/70',
-    text: 'text-neon-orange',
+    border: 'hover:border-primary/70',
+    text: 'text-primary',
     glow: 'group-hover:shadow-[0_0_30px_hsl(25_100%_55%_/_0.3)]',
-    bg: 'bg-neon-orange/10',
+    bg: 'bg-primary/10',
   },
 };
 

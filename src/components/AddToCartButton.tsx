@@ -41,8 +41,8 @@ const AddToCartButton = ({
       className={
         className ??
         (compact
-          ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan text-xs font-display font-bold uppercase tracking-wider hover:bg-neon-cyan/20 transition-colors'
-          : 'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-neon-cyan/40 bg-neon-cyan/10 text-neon-cyan font-display font-bold uppercase tracking-wider text-sm hover:bg-neon-cyan/20 transition-colors')
+          ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-primary/40 bg-primary/10 text-primary text-xs font-display font-bold uppercase tracking-wider hover:bg-primary/20 transition-colors'
+          : 'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary/40 bg-primary/10 text-primary font-display font-bold uppercase tracking-wider text-sm hover:bg-primary/20 transition-colors')
       }
       aria-label={`Add ${name} to cart`}
     >

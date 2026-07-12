@@ -28,7 +28,7 @@ const BlogPost = () => {
           <div className="text-center">
             <h1 className="font-display text-4xl font-bold text-foreground mb-4">Article Not Found</h1>
             <Link to="/blog">
-              <Button className="bg-gradient-neon">Back to Blog</Button>
+              <Button className="bg-primary">Back to Blog</Button>
             </Link>
           </div>
         </main>
@@ -77,7 +77,7 @@ const BlogPost = () => {
           >
             <Link 
               to="/blog" 
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-neon-purple transition-colors font-body"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-body"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Blog
@@ -105,7 +105,7 @@ const BlogPost = () => {
             transition={{ delay: 0.1 }}
             className="flex flex-wrap items-center gap-4 mb-6"
           >
-            <span className="px-3 py-1 bg-neon-cyan/20 text-neon-cyan rounded-full text-sm font-display">
+            <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-display">
               {blog.category}
             </span>
             <span className="flex items-center gap-1 text-sm text-muted-foreground">
@@ -147,9 +147,9 @@ const BlogPost = () => {
               {blog.content.split('\n').map((paragraph, index) => (
                 <p key={index} className="mb-4">
                   {paragraph.startsWith('**') && paragraph.endsWith('**') 
-                    ? <strong className="text-neon-cyan font-display">{paragraph.slice(2, -2)}</strong>
+                    ? <strong className="text-primary font-display">{paragraph.slice(2, -2)}</strong>
                     : paragraph.startsWith('- ') 
-                      ? <span className="block pl-4 border-l-2 border-neon-pink/50">{paragraph.slice(2)}</span>
+                      ? <span className="block pl-4 border-l-2 border-primary/50">{paragraph.slice(2)}</span>
                       : paragraph
                   }
                 </p>
@@ -167,9 +167,9 @@ const BlogPost = () => {
             <span className="text-muted-foreground font-body">Share this article:</span>
             <button 
               onClick={() => navigator.share?.({ title: blog.title, url: window.location.href })}
-              className="p-2 rounded-full bg-neon-purple/20 hover:bg-neon-purple/30 transition-colors"
+              className="p-2 rounded-full bg-primary/20 hover:bg-primary/30 transition-colors"
             >
-              <Share2 className="w-4 h-4 text-neon-purple" />
+              <Share2 className="w-4 h-4 text-primary" />
             </button>
           </motion.div>
 
@@ -182,14 +182,14 @@ const BlogPost = () => {
               className="mt-12"
             >
               <h3 className="font-display text-2xl font-bold mb-6">
-                Related <span className="text-neon-purple">Articles</span>
+                Related <span className="text-primary">Articles</span>
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
                 {relatedPosts.map(post => (
                   <Link key={post.id} to={`/blog/${post.slug}`}>
                     <motion.div
                       whileHover={{ y: -5 }}
-                      className="glass-card rounded-xl p-4 border border-border/50 hover:border-neon-purple/50 transition-all flex gap-4"
+                      className="glass-card rounded-xl p-4 border border-border/50 hover:border-primary/50 transition-all flex gap-4"
                     >
                       <img 
                         src={post.image} 

@@ -123,7 +123,7 @@ const Products = () => {
             className="text-center mb-12"
           >
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              All <span className="text-neon-cyan">Products</span>
+              All <span className="text-primary">Products</span>
             </h1>
             <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
               Browse our complete collection of {products.length}+ premium digital products
@@ -146,13 +146,13 @@ const Products = () => {
                   placeholder="Search products..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 bg-background/50 border-neon-pink/30 focus:border-neon-cyan"
+                  className="pl-10 bg-background/50 border-primary/30 focus:border-primary"
                 />
               </div>
               <Button
                 variant="outline"
                 onClick={() => setShowFilters(!showFilters)}
-                className="border-neon-pink/30 hover:border-neon-cyan md:hidden"
+                className="border-primary/30 hover:border-primary md:hidden"
               >
                 <Filter className="w-5 h-5" />
               </Button>
@@ -161,7 +161,7 @@ const Products = () => {
             {/* Filters Row */}
             <div className={`flex flex-wrap gap-4 ${showFilters ? 'flex' : 'hidden md:flex'}`}>
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-full md:w-[200px] bg-background/50 border-neon-pink/30">
+                <SelectTrigger className="w-full md:w-[200px] bg-background/50 border-primary/30">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -175,7 +175,7 @@ const Products = () => {
               </Select>
 
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-full md:w-[200px] bg-background/50 border-neon-pink/30">
+                <SelectTrigger className="w-full md:w-[200px] bg-background/50 border-primary/30">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent>
@@ -193,7 +193,7 @@ const Products = () => {
                     setSearchQuery('');
                     setSelectedCategory('all');
                   }}
-                  className="text-neon-pink hover:text-neon-cyan"
+                  className="text-primary hover:text-primary"
                 >
                   <X className="w-4 h-4 mr-2" />
                   Clear Filters
@@ -239,7 +239,7 @@ const Products = () => {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="bg-gradient-neon text-foreground"
+                className="bg-primary text-foreground"
               >
                 Clear Filters
               </Button>

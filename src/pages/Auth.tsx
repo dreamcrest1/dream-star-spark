@@ -74,10 +74,10 @@ const Auth = () => {
       <SEO title="Sign In or Create Account" description="Access your Dreamstar Solution account." noindex />
       <Navbar />
       <main className="relative z-10 pt-28 pb-16 px-4">
-        <div className="max-w-md mx-auto glass-card rounded-3xl border border-neon-cyan/30 p-8">
+        <div className="max-w-md mx-auto glass-card rounded-3xl border border-primary/30 p-8">
           <h1 className="font-display text-3xl font-bold mb-6 text-center">
-            <span className="text-neon-pink neon-text">Dream</span>
-            <span className="text-neon-cyan neon-text-cyan">Star</span> Account
+            <span className="text-primary">Dream</span>
+            <span className="text-primary">Star</span> Account
           </h1>
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as 'login' | 'signup')}>
@@ -96,10 +96,10 @@ const Auth = () => {
                   <Label htmlFor="li-pw">Password</Label>
                   <Input id="li-pw" type="password" value={login.password} onChange={(e) => setLogin((f) => ({ ...f, password: e.target.value }))} required />
                 </div>
-                <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-neon-pink to-neon-cyan text-background">
+                <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-primary to-primary text-background">
                   {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null} Log In
                 </Button>
-                <button type="button" onClick={onForgot} className="text-xs text-neon-cyan hover:underline block mx-auto">
+                <button type="button" onClick={onForgot} className="text-xs text-primary hover:underline block mx-auto">
                   Forgot password?
                 </button>
               </form>
@@ -123,7 +123,7 @@ const Auth = () => {
                   <Label htmlFor="su-pw">Password (min 6 chars)</Label>
                   <Input id="su-pw" type="password" value={signup.password} onChange={(e) => setSignup((f) => ({ ...f, password: e.target.value }))} required />
                 </div>
-                <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-neon-pink to-neon-cyan text-background">
+                <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-primary to-primary text-background">
                   {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null} Create Account
                 </Button>
               </form>
@@ -131,7 +131,7 @@ const Auth = () => {
           </Tabs>
 
           <p className="text-center text-xs text-muted-foreground mt-6">
-            <Link to="/" className="hover:text-neon-pink">← Back to home</Link>
+            <Link to="/" className="hover:text-primary">← Back to home</Link>
           </p>
         </div>
       </main>

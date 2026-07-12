@@ -28,7 +28,7 @@ const Blog = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-16"
           >
-            <span className="inline-block px-4 py-2 rounded-full bg-neon-purple/20 text-neon-purple text-sm font-display font-semibold mb-4">
+            <span className="inline-block px-4 py-2 rounded-full bg-primary/20 text-primary text-sm font-display font-semibold mb-4">
               📚 Blog
             </span>
             <h1 className="font-display text-4xl md:text-6xl font-bold mb-4">
@@ -52,7 +52,7 @@ const Blog = () => {
                 <Link to={`/blog/${blog.slug}`}>
                   <motion.div
                     whileHover={{ y: -8 }}
-                    className="glass-card rounded-2xl overflow-hidden border border-border/50 hover:border-neon-purple/50 transition-all duration-300 h-full"
+                    className="glass-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/50 transition-all duration-300 h-full"
                   >
                     {/* Image */}
                     <div className="relative aspect-video overflow-hidden">
@@ -64,7 +64,7 @@ const Blog = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
                       <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 bg-neon-cyan/20 backdrop-blur-sm text-neon-cyan rounded-full text-xs font-display">
+                        <span className="px-3 py-1 bg-primary/20 backdrop-blur-sm text-primary rounded-full text-xs font-display">
                           {blog.category}
                         </span>
                       </div>
@@ -72,7 +72,7 @@ const Blog = () => {
 
                     {/* Content */}
                     <div className="p-6">
-                      <h2 className="font-display text-xl font-bold mb-3 group-hover:text-neon-purple transition-colors line-clamp-2">
+                      <h2 className="font-display text-xl font-bold mb-3 group-hover:text-primary transition-colors line-clamp-2">
                         {blog.title}
                       </h2>
                       <p className="text-muted-foreground text-sm font-body mb-4 line-clamp-3">
@@ -96,7 +96,7 @@ const Blog = () => {
                           </span>
                         </div>
                         <motion.span
-                          className="text-neon-purple flex items-center gap-1"
+                          className="text-primary flex items-center gap-1"
                           whileHover={{ x: 5 }}
                         >
                           Read

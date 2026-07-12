@@ -119,7 +119,7 @@ const AiConcierge = () => {
       {/* Floating Trigger */}
       <motion.button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center shadow-[0_0_25px_hsl(180_100%_50%/0.6)] border border-neon-cyan/50"
+        className="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center shadow-[0_0_25px_hsl(180_100%_50%/0.6)] border border-primary/50"
         whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.95 }}
         animate={{
@@ -135,7 +135,7 @@ const AiConcierge = () => {
         {open ? <X className="w-6 h-6 text-background" /> : <Bot className="w-6 h-6 text-background" />}
         {!open && (
           <motion.span
-            className="absolute -top-1 -right-1 w-3 h-3 bg-neon-pink rounded-full"
+            className="absolute -top-1 -right-1 w-3 h-3 bg-primary rounded-full"
             animate={{ scale: [1, 1.4, 1] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           />
@@ -149,19 +149,19 @@ const AiConcierge = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ type: 'spring', damping: 20, stiffness: 250 }}
-            className="fixed bottom-24 left-6 z-50 w-[calc(100vw-3rem)] sm:w-96 h-[32rem] max-h-[calc(100vh-8rem)] bg-card/95 backdrop-blur-xl border border-neon-cyan/40 rounded-2xl shadow-[0_0_40px_hsl(280_100%_65%/0.3)] flex flex-col overflow-hidden"
+            className="fixed bottom-24 left-6 z-50 w-[calc(100vw-3rem)] sm:w-96 h-[32rem] max-h-[calc(100vh-8rem)] bg-card/95 backdrop-blur-xl border border-primary/40 rounded-2xl shadow-[0_0_40px_hsl(280_100%_65%/0.3)] flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="px-4 py-3 border-b border-border/50 flex items-center gap-3 bg-gradient-to-r from-neon-purple/20 to-neon-cyan/10">
+            <div className="px-4 py-3 border-b border-border/50 flex items-center gap-3 bg-gradient-to-r from-primary/20 to-primary/10">
               <div className="relative">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primary flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-background" />
                 </div>
                 <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border-2 border-card" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-bold text-sm tracking-wide text-foreground">NOVA</div>
-                <div className="text-[10px] uppercase tracking-widest text-neon-cyan">AI Concierge · Online</div>
+                <div className="text-[10px] uppercase tracking-widest text-primary">AI Concierge · Online</div>
               </div>
               <button
                 onClick={() => setOpen(false)}
@@ -184,12 +184,12 @@ const AiConcierge = () => {
                   <div
                     className={`max-w-[85%] px-3 py-2 rounded-2xl text-sm leading-relaxed ${
                       m.role === 'user'
-                        ? 'bg-gradient-to-br from-neon-pink to-neon-purple text-white rounded-br-sm'
+                        ? 'bg-gradient-to-br from-primary to-primary text-white rounded-br-sm'
                         : 'bg-muted/60 border border-border/50 text-foreground rounded-bl-sm'
                     }`}
                   >
                     {m.role === 'assistant' ? (
-                      <div className="prose prose-sm prose-invert max-w-none prose-p:my-1 prose-ul:my-1 prose-li:my-0 prose-a:text-neon-cyan prose-strong:text-neon-pink">
+                      <div className="prose prose-sm prose-invert max-w-none prose-p:my-1 prose-ul:my-1 prose-li:my-0 prose-a:text-primary prose-strong:text-primary">
                         <ReactMarkdown
                           components={{
                             a: ({ href, children }) => (
@@ -197,7 +197,7 @@ const AiConcierge = () => {
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-neon-cyan underline hover:text-neon-pink"
+                                className="text-primary underline hover:text-primary"
                               >
                                 {children}
                               </a>
@@ -215,7 +215,7 @@ const AiConcierge = () => {
               ))}
               {loading && (
                 <div className="flex items-center gap-2 text-muted-foreground text-xs px-2">
-                  <Loader2 className="w-3 h-3 animate-spin text-neon-cyan" />
+                  <Loader2 className="w-3 h-3 animate-spin text-primary" />
                   <span>NOVA is thinking…</span>
                 </div>
               )}
@@ -226,7 +226,7 @@ const AiConcierge = () => {
                     <button
                       key={s}
                       onClick={() => send(s)}
-                      className="text-xs px-3 py-1.5 rounded-full border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan/10 transition-colors"
+                      className="text-xs px-3 py-1.5 rounded-full border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
                     >
                       {s}
                     </button>
@@ -247,13 +247,13 @@ const AiConcierge = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask NOVA anything…"
-                className="flex-1 bg-muted/50 border border-border rounded-xl px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-neon-cyan"
+                className="flex-1 bg-muted/50 border border-border rounded-xl px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
                 disabled={loading}
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center disabled:opacity-50 hover:scale-105 transition-transform"
+                className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary flex items-center justify-center disabled:opacity-50 hover:scale-105 transition-transform"
                 aria-label="Send"
               >
                 <Send className="w-4 h-4 text-background" />

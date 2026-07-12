@@ -135,9 +135,9 @@ const StickmanMascot = () => {
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'trivia': return 'text-neon-cyan';
-      case 'joke': return 'text-neon-pink';
-      case 'quote': return 'text-neon-purple';
+      case 'trivia': return 'text-primary';
+      case 'joke': return 'text-primary';
+      case 'quote': return 'text-primary';
       default: return 'text-foreground';
     }
   };
@@ -160,7 +160,7 @@ const StickmanMascot = () => {
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="absolute bottom-36 left-0 w-72 md:w-80 glass-card rounded-2xl p-4 border border-neon-pink/30"
+            className="absolute bottom-36 left-0 w-72 md:w-80 glass-card rounded-2xl p-4 border border-primary/30"
           >
             <div className="flex items-center justify-between mb-2">
               <span className={`text-xs font-display ${getTypeColor(currentFact.type)}`}>
@@ -168,10 +168,10 @@ const StickmanMascot = () => {
               </span>
               <div className="flex gap-1">
                 <button onClick={getRandomFact} className="p-1 hover:bg-muted rounded-full transition-colors">
-                  <RefreshCw className="w-4 h-4 text-muted-foreground hover:text-neon-cyan" />
+                  <RefreshCw className="w-4 h-4 text-muted-foreground hover:text-primary" />
                 </button>
                 <button onClick={handleClose} className="p-1 hover:bg-muted rounded-full transition-colors">
-                  <X className="w-4 h-4 text-muted-foreground hover:text-neon-pink" />
+                  <X className="w-4 h-4 text-muted-foreground hover:text-primary" />
                 </button>
               </div>
             </div>
@@ -181,11 +181,11 @@ const StickmanMascot = () => {
                 <motion.span 
                   animate={{ opacity: [1, 0] }} 
                   transition={{ duration: 0.5, repeat: Infinity }} 
-                  className="text-neon-pink"
+                  className="text-primary"
                 >|</motion.span>
               )}
             </p>
-            <div className="absolute -bottom-2 left-16 w-4 h-4 glass-card border-r border-b border-neon-pink/30 transform rotate-45" />
+            <div className="absolute -bottom-2 left-16 w-4 h-4 glass-card border-r border-b border-primary/30 transform rotate-45" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -199,7 +199,7 @@ const StickmanMascot = () => {
       >
         {/* Glow effect */}
         <motion.div
-          className="absolute inset-0 rounded-full bg-gradient-to-r from-neon-pink/30 to-neon-cyan/30 blur-2xl"
+          className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/30 to-primary/30 blur-2xl"
           animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0.6, 0.3] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -508,14 +508,14 @@ const StickmanMascot = () => {
               delay: i * 0.4,
             }}
           >
-            <Sparkles className="w-3 h-3 text-neon-cyan" />
+            <Sparkles className="w-3 h-3 text-primary" />
           </motion.div>
         ))}
 
         {/* Notification badge */}
         {!isOpen && (
           <motion.div
-            className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-r from-neon-pink to-neon-purple rounded-full flex items-center justify-center shadow-lg"
+            className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-r from-primary to-primary rounded-full flex items-center justify-center shadow-lg"
             animate={{ scale: [1, 1.2, 1] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           >

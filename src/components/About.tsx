@@ -23,8 +23,8 @@ const About = () => {
   return (
     <section className="relative py-20 px-4">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-neon-pink/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-neon-cyan/10 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-primary/10 rounded-full blur-[100px]" />
       </div>
 
       <div className="relative max-w-7xl mx-auto">
@@ -34,11 +34,11 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-sm font-display uppercase tracking-wider text-neon-purple mb-3">
+            <p className="text-sm font-display uppercase tracking-wider text-primary mb-3">
               {a.eyebrow || 'About Us'}
             </p>
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-              <span className="text-neon-pink neon-text">{a.titlePink || 'Dreamcrest'}</span>
+              <span className="text-primary">{a.titlePink || 'Dreamcrest'}</span>
               {a.titleRest || ' Solutions'}
             </h2>
             <p className="text-muted-foreground font-body text-lg leading-relaxed mb-8">
@@ -56,7 +56,7 @@ const About = () => {
                   transition={{ delay: index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <CheckCircle className="w-5 h-5 text-neon-cyan flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
                   <span className="font-body">{feature}</span>
                 </motion.li>
               ))}
@@ -66,7 +66,7 @@ const About = () => {
               href="/contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-block px-8 py-4 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-xl font-display font-bold uppercase tracking-wider text-sm"
+              className="inline-block px-8 py-4 bg-gradient-to-r from-primary to-primary rounded-xl font-display font-bold uppercase tracking-wider text-sm"
             >
               Contact Us
             </motion.a>
@@ -86,14 +86,14 @@ const About = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.15 }}
                 whileHover={{ scale: 1.02 }}
-                className="glass-card rounded-2xl p-6 border border-border/50 hover:border-neon-cyan/50 transition-all group"
+                className="glass-card rounded-2xl p-6 border border-border/50 hover:border-primary/50 transition-all group"
               >
                 <div className="flex items-center gap-6">
-                  <div className="w-16 h-16 rounded-xl bg-neon-cyan/10 flex items-center justify-center group-hover:bg-neon-cyan/20 transition-colors">
-                    <stat.icon className="w-8 h-8 text-neon-cyan" />
+                  <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <stat.icon className="w-8 h-8 text-primary" />
                   </div>
                   <div>
-                    <p className="text-3xl md:text-4xl font-display font-bold text-neon-pink neon-text">
+                    <p className="text-3xl md:text-4xl font-display font-bold text-primary">
                       {stat.value}
                     </p>
                     <p className="text-muted-foreground font-body">{stat.label}</p>
@@ -107,10 +107,10 @@ const About = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 }}
-              className="glass-card rounded-2xl p-6 border border-neon-pink/30 text-center"
+              className="glass-card rounded-2xl p-6 border border-primary/30 text-center"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-neon-pink/10 rounded-full mb-4">
-                <span className="text-neon-pink font-display font-bold text-sm uppercase">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-4">
+                <span className="text-primary font-display font-bold text-sm uppercase">
                   100% Quality Guaranteed
                 </span>
               </div>

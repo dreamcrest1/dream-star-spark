@@ -60,7 +60,6 @@ const DiscountPopup = () => {
     if (!open) return;
     setRemaining(AUTO_DISMISS_MS);
     let last = performance.now();
-    console.log('[DiscountPopup] countdown effect start, paused=', paused);
     const id = window.setInterval(() => {
       const now = performance.now();
       const delta = now - last;
@@ -68,7 +67,6 @@ const DiscountPopup = () => {
       if (paused) return;
       setRemaining((prev) => {
         const next = prev - delta;
-        console.log('[DiscountPopup] tick prev=', prev.toFixed(0), 'next=', next.toFixed(0));
         if (next <= 0) {
           window.clearInterval(id);
           setOpen(false);
@@ -77,10 +75,7 @@ const DiscountPopup = () => {
         return next;
       });
     }, 100);
-    return () => {
-      console.log('[DiscountPopup] countdown cleanup');
-      window.clearInterval(id);
-    };
+    return () => window.clearInterval(id);
   }, [open, paused]);
 
   const onSubmit = async (e: React.FormEvent) => {

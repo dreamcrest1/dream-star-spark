@@ -159,6 +159,9 @@ Deno.serve(async (req) => {
             : i.durationUnit === 'years' ? (i.durationValue || 0) * 365 : 0;
           return Math.max(m, days);
         }, 0),
+        gross_amount: grossTotal,
+        discount_code: discountCode,
+        discount_pct: discountPct || null,
       },
     });
     if (insertError) {

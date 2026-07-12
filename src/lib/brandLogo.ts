@@ -32,6 +32,9 @@ const BRAND_DOMAINS: Array<{ match: RegExp; domain: string }> = [
   { match: /mubi/i, domain: 'mubi.com' },
   { match: /curiosity\s*stream/i, domain: 'curiositystream.com' },
   { match: /discovery\+?/i, domain: 'discoveryplus.com' },
+  { match: /disney\+?\s*international|disney\s*plus/i, domain: 'disneyplus.com' },
+  { match: /espn\+?/i, domain: 'espn.com' },
+  { match: /iptv/i, domain: 'iptvsmarters.com' },
 
   // AI Tools — order matters: put multi-brand names (e.g. "Mid Journey + ChatGPT")
   // under the more distinctive brand first so they don't all collapse to ChatGPT.

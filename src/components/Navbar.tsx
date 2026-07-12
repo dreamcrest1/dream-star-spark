@@ -84,6 +84,10 @@ const Navbar = () => {
             <Search className="w-5 h-5" />
           </Link>
 
+          <ThemeToggle />
+
+
+
           <button
             onClick={openCart}
             aria-label="Open cart"

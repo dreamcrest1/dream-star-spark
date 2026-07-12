@@ -66,8 +66,8 @@ const ProductShowcase = () => {
   }, []);
 
   const geom = isMobile
-    ? { maxD: 620, tile: 30 }
-    : { maxD: 1280, tile: 44 };
+    ? { maxD: 620, tile: 33 }
+    : { maxD: 1280, tile: 48 };
   const ringScales = [1, 0.78, 0.58, 0.4, 0.24];
 
   const rings = useMemo<Ring[]>(() => {
@@ -98,11 +98,11 @@ const ProductShowcase = () => {
       aria-hidden
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       style={{
-        opacity: 0.22,
+        opacity: 0.4,
         maskImage:
-          'radial-gradient(ellipse at center, transparent 0%, transparent 22%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,1) 80%)',
+          'radial-gradient(ellipse at center, transparent 0%, transparent 35%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 52%)',
         WebkitMaskImage:
-          'radial-gradient(ellipse at center, transparent 0%, transparent 22%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,1) 80%)',
+          'radial-gradient(ellipse at center, transparent 0%, transparent 35%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0.85) 48%, rgba(0,0,0,1) 52%)',
       }}
     >
       {rings.map((ring, ringIndex) => {

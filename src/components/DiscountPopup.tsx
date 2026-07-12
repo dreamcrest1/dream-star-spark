@@ -186,8 +186,7 @@ const DiscountPopup = () => {
               // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              onFocus={() => setPaused(true)}
+              onChange={(e) => { setPhone(e.target.value); setPaused(true); }}
               onKeyDown={() => setPaused(true)}
               placeholder="WhatsApp number"
               aria-label="WhatsApp number"

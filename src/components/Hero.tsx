@@ -19,15 +19,13 @@ const Hero = () => {
     'Access top-tier AI tools, OTT subscriptions, and premium software — delivered instantly.';
 
   return (
-    <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-4">
-      {/* very subtle radial vignette — tuned per theme via --hero-vignette */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none -z-10"
-        style={{ background: 'var(--hero-vignette)' }}
-      />
+    <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-4 overflow-hidden">
+      {/* Decorative rotating rings as full-bleed background art */}
+      <Suspense fallback={null}>
+        <ProductShowcase />
+      </Suspense>
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/60 text-xs font-medium text-muted-foreground mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-success" />
@@ -63,13 +61,6 @@ const Hero = () => {
             <span className="inline-flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-primary" /> 100% genuine</span>
             <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-primary" /> 24/7 support</span>
           </div>
-        </div>
-
-        {/* Interactive product showcase */}
-        <div className="mt-12 md:mt-16">
-          <Suspense fallback={<div className="h-48 md:h-80" />}>
-            <ProductShowcase />
-          </Suspense>
         </div>
       </div>
     </section>

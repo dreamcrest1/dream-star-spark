@@ -129,17 +129,19 @@ const ProductShowcase = () => {
                 style={{ animation: ringAnimation, animationPlayState: 'running' }}
                 data-ring={ringIndex}
               >
-                <div
-                  className="absolute left-1/2 top-1/2 z-10 pointer-events-auto"
-                  style={{ transform: `rotate(0deg) translate(${Math.max(radius - 10, 0)}px) rotate(0deg)` }}
-                >
+                {!isMobile && (
                   <div
-                    className="-translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-background/90 px-2.5 py-1 text-[10px] font-medium text-foreground shadow-subtle backdrop-blur-sm whitespace-nowrap"
-                    style={{ animation: counterAnimation, animationPlayState: 'running' }}
+                    className="absolute left-1/2 top-1/2 z-10 pointer-events-auto"
+                    style={{ transform: `rotate(0deg) translate(${Math.max(radius - 10, 0)}px) rotate(0deg)` }}
                   >
-                    {ring.category}
+                    <div
+                      className="-translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-background/90 px-2.5 py-1 text-[10px] font-medium text-foreground shadow-subtle backdrop-blur-sm whitespace-nowrap"
+                      style={{ animation: counterAnimation, animationPlayState: 'running' }}
+                    >
+                      {ring.category}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {ring.items.map((product, itemIndex) => {
                   const angle = (itemIndex / ring.items.length) * 360;

@@ -12,13 +12,13 @@ const CartDrawer = () => {
   return (
     <>
       <Sheet open={isOpen} onOpenChange={(v) => (v ? null : closeCart())}>
-        <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-background border-l border-neon-pink/30">
-          <SheetHeader className="p-5 border-b border-border/50">
-            <SheetTitle className="font-display text-xl flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-neon-pink" />
-              Your <span className="text-neon-cyan">Cart</span>
+        <SheetContent className="w-full sm:max-w-md h-dvh flex flex-col p-0 bg-background border-l border-border">
+          <SheetHeader className="p-5 border-b border-border">
+            <SheetTitle className="font-display text-lg flex items-center gap-2 text-foreground">
+              <ShoppingBag className="w-5 h-5 text-primary" />
+              Your cart
               {count > 0 && (
-                <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-neon-pink/20 text-neon-pink border border-neon-pink/40">
+                <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
                   {count} item{count === 1 ? '' : 's'}
                 </span>
               )}

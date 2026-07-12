@@ -62,13 +62,6 @@ const Hero = () => {
             <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-primary" /> 24/7 support</span>
           </div>
         </div>
-
-        {/* Interactive product showcase */}
-        <div className="mt-12 md:mt-16">
-          <Suspense fallback={<div className="h-48 md:h-80" />}>
-            <ProductShowcase />
-          </Suspense>
-        </div>
       </div>
     </section>
   );

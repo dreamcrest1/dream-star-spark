@@ -1,38 +1,45 @@
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/card';
-import { Package, Eye, Users, TrendingUp } from 'lucide-react';
+import { Package, Eye, Users, TrendingUp, Clock, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import AdminLayout from './AdminLayout';
 
+const WA = '919991483279';
+
 const AdminDashboard = () => {
-  const [stats, setStats] = useState({
-    products: 0,
-    views7d: 0,
-    visitors7d: 0,
-    viewsToday: 0,
-  });
+  const [stats, setStats] = useState({ products: 0, views7d: 0, visitors7d: 0, viewsToday: 0 });
+  const [expiring, setExpiring] = useState<any[]>([]);
 
   useEffect(() => {
     (async () => {
       const since = new Date(Date.now() - 7 * 86400_000).toISOString();
       const today = new Date(); today.setHours(0,0,0,0);
       const todayIso = today.toISOString();
+      const in7d = new Date(Date.now() + 7 * 86400_000).toISOString();
 
-      const [pc, vc, vall, vt] = await Promise.all([
+      const [pc, vc, vall, vt, exp] = await Promise.all([
         supabase.from('products').select('*', { count: 'exact', head: true }),
         supabase.from('page_views').select('*', { count: 'exact', head: true }).gte('created_at', since),
         supabase.from('page_views').select('visitor_id').gte('created_at', since),
         supabase.from('page_views').select('*', { count: 'exact', head: true }).gte('created_at', todayIso),
+        supabase.from('orders')
+          .select('order_id, full_name, phone, email, product_summary, amount, expires_at')
+          .eq('status', 'success')
+          .not('expires_at', 'is', null)
+          .lte('expires_at', in7d)
+          .gte('expires_at', new Date().toISOString())
+          .order('expires_at', { ascending: true })
+          .limit(20),
       ]);
 
       const uniqueVisitors = new Set((vall.data || []).map((r: { visitor_id: string | null }) => r.visitor_id).filter(Boolean));
-
       setStats({
         products: pc.count || 0,
         views7d: vc.count || 0,
         visitors7d: uniqueVisitors.size,
         viewsToday: vt.count || 0,
       });
+      setExpiring(exp.data || []);
     })();
   }, []);
 

@@ -15,7 +15,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
   return (
     <footer ref={ref} className="relative mt-20 border-t border-border">
       {/* subtle signature grid — used only here */}
-      <div aria-hidden className="absolute inset-0 grid-bg opacity-[0.15] pointer-events-none" />
+      <div aria-hidden className="absolute inset-0 grid-bg-subtle opacity-[0.15] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">

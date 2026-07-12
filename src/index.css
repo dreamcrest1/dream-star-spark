@@ -132,8 +132,10 @@
     border: 1px solid hsl(var(--border));
   }
 
-  /* Signature very-subtle grid — used sparingly (e.g. footer) */
-  .grid-bg {
+  /* Legacy: was a full-page cyan grid overlay — neutralized.
+     If you need the grid signature, opt in via `.grid-bg-subtle` in one place. */
+  .grid-bg { background-image: none; }
+  .grid-bg-subtle {
     background-image:
       linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
       linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);

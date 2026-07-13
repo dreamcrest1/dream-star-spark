@@ -3,9 +3,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Package, BarChart3, LogOut, Home,
   Settings, FileText, BookOpen, Tag, Palette, Image, Search,
-  Layout, Layers, Receipt, MessageCircle,
+  Layout, Layers, Receipt, MessageCircle, Loader2,
 } from 'lucide-react';
-import { isAdmin, logoutAdmin } from '@/lib/adminAuth';
+import { adminSignOut, useAdminSession } from '@/lib/adminAuth';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -30,15 +30,26 @@ const links = [
 const AdminLayout = ({ children, title }: { children: ReactNode; title: string }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { loading, session, isAdmin } = useAdminSession();
 
   useEffect(() => {
-    if (!isAdmin()) navigate('/admin', { replace: true });
-  }, [navigate]);
+    if (loading) return;
+    if (!session || !isAdmin) navigate('/admin', { replace: true });
+  }, [loading, session, isAdmin, navigate]);
 
-  const onLogout = () => {
-    logoutAdmin();
+  const onLogout = async () => {
+    await adminSignOut();
     navigate('/admin', { replace: true });
   };
+
+  if (loading || !session || !isAdmin) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-6 h-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+
 
   return (
     <div className="min-h-screen bg-background flex">

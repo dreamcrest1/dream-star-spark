@@ -16,6 +16,7 @@ const links = [
   { to: '/admin/products', label: 'Products', icon: Package },
   { to: '/admin/orders', label: 'Orders', icon: Receipt },
   { to: '/admin/leads', label: 'Leads', icon: MessageCircle },
+  { to: '/admin/popup-numbers', label: 'Popup Numbers', icon: Phone },
   { to: '/admin/blogs', label: 'Blogs', icon: BookOpen },
   { to: '/admin/pages', label: 'Pages (Hero/About)', icon: FileText },
   { to: '/admin/settings', label: 'Site Settings', icon: Settings },

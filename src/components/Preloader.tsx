@@ -78,8 +78,8 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
               }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              <span className="text-primary">DREAM</span>
-              <span className="text-primary">STAR</span>
+              <span className="text-foreground">Dream</span>
+              <span style={{ color: '#F97316' }}>Star</span>
             </motion.h1>
             
             {/* Glitch Effect */}
@@ -95,8 +95,8 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
                 repeatDelay: 3,
               }}
             >
-              <span className="text-primary">DREAM</span>
-              <span className="text-primary">STAR</span>
+              <span className="text-foreground">Dream</span>
+              <span style={{ color: '#F97316' }}>Star</span>
             </motion.div>
           </motion.div>
 

@@ -76,8 +76,8 @@ const Auth = () => {
       <main className="relative z-10 pt-28 pb-16 px-4">
         <div className="max-w-md mx-auto glass-card rounded-3xl border border-primary/30 p-8">
           <h1 className="font-display text-3xl font-bold mb-6 text-center">
-            <span className="text-primary">Dream</span>
-            <span className="text-primary">Star</span> Account
+            <span className="text-foreground">Dream</span>
+            <span style={{ color: '#F97316' }}>Star</span> Account
           </h1>
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as 'login' | 'signup')}>

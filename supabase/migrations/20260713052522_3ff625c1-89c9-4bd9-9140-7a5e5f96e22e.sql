@@ -1,0 +1,1 @@
+UPDATE public.site_settings SET value = jsonb_set(jsonb_set(value::jsonb, '{logoTextPink}', '"Dream"'), '{logoTextCyan}', '"Star"') WHERE key = 'header';

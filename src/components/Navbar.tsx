@@ -40,9 +40,11 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
         {/* Brand */}
         <Link to="/" className="flex items-center gap-2 min-w-0" aria-label="Home">
-          <span className="font-display text-lg font-bold tracking-tight text-foreground">
-            {header.logoTextPink || 'Dream'}
-            <span className="text-primary">{header.logoTextCyan || 'star'}</span>
+          {/* Logo icon placeholder */}
+          <span className="inline-flex items-center justify-center w-6 h-6" aria-hidden="true" />
+          <span className="font-display text-lg font-bold tracking-tight">
+            <span className="text-foreground">{header.logoTextPink || 'Dream'}</span>
+            <span style={{ color: '#F97316' }}>{header.logoTextCyan || 'Star'}</span>
           </span>
         </Link>
 
@@ -155,8 +157,10 @@ const Navbar = () => {
             </SheetTrigger>
             <SheetContent side="right" className="w-full max-w-sm p-0 bg-background border-l border-border">
               <div className="h-14 px-4 flex items-center justify-between border-b border-border">
-                <span className="font-display text-lg font-bold tracking-tight">
-                  Dream<span className="text-primary">star</span>
+                <span className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+                  <span className="inline-flex items-center justify-center w-6 h-6" aria-hidden="true" />
+                  <span className="text-foreground">Dream</span>
+                  <span style={{ color: '#F97316' }}>Star</span>
                 </span>
                 <button
                   aria-label="Close menu"

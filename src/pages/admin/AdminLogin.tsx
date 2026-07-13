@@ -10,19 +10,17 @@ import { Card } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import SEO from '@/components/SEO';
 
-type Mode = 'signin' | 'signup';
+// Fixed internal identity — the admin never types or sees an email.
+const ADMIN_EMAIL = 'admin@dreamstarsolutions.app';
 
 const AdminLogin = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { session, isAdmin, loading, refresh } = useAdminSession();
 
-  const [mode, setMode] = useState<Mode>('signin');
-  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Once we detect an admin session, jump to dashboard.
   useEffect(() => {
     if (!loading && session && isAdmin) {
       navigate('/admin/dashboard', { replace: true });
@@ -31,26 +29,35 @@ const AdminLogin = () => {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!password) return;
     setSubmitting(true);
     try {
-      if (mode === 'signup') {
-        const redirectUrl = `${window.location.origin}/admin`;
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: redirectUrl },
-        });
-        if (error) throw error;
-        toast({
-          title: 'Account created',
-          description: 'You are signed in. Claiming admin access…',
-        });
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-      }
+      // Try sign-in first.
+      let { error } = await supabase.auth.signInWithPassword({
+        email: ADMIN_EMAIL,
+        password,
+      });
 
-      // Try to become the first admin (no-op if an admin already exists).
+      // If the admin account doesn't exist yet, create it with this password.
+      if (error && /invalid login credentials/i.test(error.message)) {
+        const { error: signUpErr } = await supabase.auth.signUp({
+          email: ADMIN_EMAIL,
+          password,
+          options: { emailRedirectTo: `${window.location.origin}/admin` },
+        });
+        if (signUpErr) throw signUpErr;
+
+        // In case email confirmation is required, sign in again explicitly.
+        const { error: siErr } = await supabase.auth.signInWithPassword({
+          email: ADMIN_EMAIL,
+          password,
+        });
+        if (siErr) throw siErr;
+        error = null;
+      }
+      if (error) throw error;
+
+      // Claim admin role for the first account.
       await promoteFirstAdmin();
       await refresh();
 
@@ -70,15 +77,14 @@ const AdminLogin = () => {
         navigate('/admin/dashboard', { replace: true });
       } else {
         toast({
-          title: 'Signed in, but not an admin',
-          description:
-            'An admin already exists. Ask an existing admin to grant you access.',
+          title: 'Not authorised',
+          description: 'This password is not associated with an admin account.',
           variant: 'destructive',
         });
       }
     } catch (err) {
       toast({
-        title: mode === 'signup' ? 'Sign-up failed' : 'Sign-in failed',
+        title: 'Sign-in failed',
         description: (err as Error).message,
         variant: 'destructive',
       });
@@ -104,14 +110,14 @@ const AdminLogin = () => {
         </div>
         <h1 className="font-display text-2xl font-bold text-center mb-2">Admin Panel</h1>
         <p className="text-center text-muted-foreground mb-6 text-sm">
-          {mode === 'signup' ? 'Create the admin account' : 'Sign in with your admin email'}
+          Enter the admin password to continue
         </p>
 
         {session && !isAdmin && !loading && (
           <div className="mb-4 rounded-lg border border-yellow-500/40 bg-yellow-500/10 p-3 text-xs text-yellow-500 flex items-start gap-2">
             <ShieldCheck className="w-4 h-4 mt-0.5" />
             <div>
-              You are signed in as <span className="font-mono">{session.user.email}</span> but do not have admin access.{' '}
+              Signed in without admin access.{' '}
               <button type="button" onClick={onSignOut} className="underline">Sign out</button>
             </div>
           </div>
@@ -119,25 +125,14 @@ const AdminLogin = () => {
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="email"
-              autoFocus
-              required
-            />
-          </div>
-          <div>
             <Label htmlFor="pwd">Password</Label>
             <Input
               id="pwd"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              autoComplete="current-password"
+              autoFocus
               minLength={6}
               required
             />
@@ -145,21 +140,11 @@ const AdminLogin = () => {
           <Button
             type="submit"
             className="w-full bg-gradient-to-r from-primary to-primary text-white"
-            disabled={submitting}
+            disabled={submitting || !password}
           >
             {submitting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-            {mode === 'signup' ? 'Create admin account' : 'Sign in'}
+            Sign in
           </Button>
-
-          <button
-            type="button"
-            onClick={() => setMode(mode === 'signin' ? 'signup' : 'signin')}
-            className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {mode === 'signin'
-              ? "First time here? Create the admin account →"
-              : '← I already have an account'}
-          </button>
 
           <Link
             to="/"
@@ -171,7 +156,7 @@ const AdminLogin = () => {
         </form>
 
         <p className="mt-4 text-[11px] text-center text-muted-foreground">
-          The first account to sign in becomes the admin. All later sign-ups are regular users.
+          First time? The password you enter now becomes the permanent admin password.
         </p>
       </Card>
     </div>

@@ -84,6 +84,7 @@ const AppShell = () => {
         <Route path="/admin/products" element={<AdminProducts />} />
         <Route path="/admin/orders" element={<AdminOrders />} />
         <Route path="/admin/leads" element={<AdminLeads />} />
+        <Route path="/admin/popup-numbers" element={<AdminPopupNumbers />} />
         <Route path="/admin/analytics" element={<AdminAnalytics />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
         <Route path="/admin/pages" element={<AdminPages />} />

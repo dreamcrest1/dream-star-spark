@@ -11,7 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import SEO from '@/components/SEO';
 
 // Fixed internal identity — the admin never types or sees an email.
-const ADMIN_EMAIL = 'admin@dreamstarsolutions.local';
+const ADMIN_EMAIL = 'admin@dreamstarsolutions.app';
 
 const AdminLogin = () => {
   const navigate = useNavigate();

@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { aiTools } from '@/data/aiTools';
 import { guessLogo } from '@/lib/guessLogo';
 import BuyNowButton from '@/components/BuyNowButton';
+import PriceTag from '@/components/PriceTag';
 
 const AiTools = () => {
   const [q, setQ] = useState('');

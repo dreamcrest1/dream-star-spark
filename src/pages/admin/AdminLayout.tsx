@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Package, BarChart3, LogOut, Home,
   Settings, FileText, BookOpen, Tag, Palette, Image, Search,
-  Layout, Layers, Receipt, MessageCircle, Loader2,
+  Layout, Layers, Receipt, MessageCircle, Loader2, Phone,
 } from 'lucide-react';
 import { adminSignOut, useAdminSession } from '@/lib/adminAuth';
 import { Button } from '@/components/ui/button';

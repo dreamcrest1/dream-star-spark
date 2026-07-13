@@ -9,19 +9,21 @@ import ProductImage from '@/components/ProductImage';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { aiTools } from '@/data/aiTools';
+import { aiTools as _staticAiTools } from '@/data/aiTools';
 import { guessLogo } from '@/lib/guessLogo';
 import BuyNowButton from '@/components/BuyNowButton';
 import PriceTag from '@/components/PriceTag';
+import { useAiToolsLive } from '@/hooks/useAiToolsLive';
 
 const AiTools = () => {
   const [q, setQ] = useState('');
   const [validity, setValidity] = useState<string>('all');
+  const { tools: aiTools } = useAiToolsLive();
 
   const validityOptions = useMemo(() => {
     const set = new Set(aiTools.map((t) => t.validity).filter(Boolean));
     return ['all', ...Array.from(set)];
-  }, []);
+  }, [aiTools]);
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -30,7 +32,7 @@ const AiTools = () => {
       const matchV = validity === 'all' || t.validity === validity;
       return matchQ && matchV;
     });
-  }, [q, validity]);
+  }, [q, validity, aiTools]);
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">

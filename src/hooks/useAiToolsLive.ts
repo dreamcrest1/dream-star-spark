@@ -13,7 +13,7 @@ import { aiTools as fallbackTools, type AiTool } from '@/data/aiTools';
  */
 
 const SHEET_CSV_URL =
-  'https://docs.google.com/spreadsheets/d/e/2PACX-1vRDvURG_Eu2-ecumNbY-FOKyhweInykVs25janeK4MJn8uGw7WLFVyyhFU_nEMbIMjKAF9aGh_-Au3e/pub?output=csv';
+  'https://docs.google.com/spreadsheets/d/1HoVlT4BrymVBVMOlnjXodld4yLFlnUa7vfgF5IIqXRA/gviz/tq?tqx=out:csv&gid=0';
 
 const CACHE_KEY = 'dss_ai_tools_cache_v1';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes

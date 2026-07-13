@@ -36,6 +36,7 @@ import AdminSEO from "./pages/admin/AdminSEO";
 import AdminPageBuilder from "./pages/admin/AdminPageBuilder";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminLeads from "./pages/admin/AdminLeads";
+import AdminPopupNumbers from "./pages/admin/AdminPopupNumbers";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import MyOrders from "./pages/MyOrders";

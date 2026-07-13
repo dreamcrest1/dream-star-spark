@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { aiTools } from '@/data/aiTools';
 import { guessLogo } from '@/lib/guessLogo';
 import BuyNowButton from '@/components/BuyNowButton';
+import PriceTag from '@/components/PriceTag';
 
 const AiTools = () => {
   const [q, setQ] = useState('');
@@ -119,7 +120,9 @@ const AiTools = () => {
                 </div>
                 <div className="mt-auto flex items-center justify-between gap-2">
                   <div className="font-display font-bold text-lg text-primary">
-                    {tool.price ? `₹${tool.price}` : 'Contact'}
+                    {tool.price ? (
+                      <PriceTag amount={Number(tool.price)} size="md" />
+                    ) : 'Contact'}
                   </div>
                   {tool.price ? (
                     <BuyNowButton

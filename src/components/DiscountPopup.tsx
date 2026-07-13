@@ -14,7 +14,7 @@ import {
 import { LEAD_PHONE_KEY } from '@/lib/leadIdentity';
 
 const SHOW_DELAY_MS = 3500;
-const AUTO_DISMISS_MS = 5000;
+const AUTO_DISMISS_MS = 20000;
 const CODE = 'WELCOME10';
 const PCT = 10;
 

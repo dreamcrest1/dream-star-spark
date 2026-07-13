@@ -120,8 +120,9 @@ const AiTools = () => {
                 </div>
                 <div className="mt-auto flex items-center justify-between gap-2">
                   <div className="font-display font-bold text-lg text-primary">
-                    {tool.price ? `₹${tool.price}` : 'Contact'}
-                  </div>
+                    {tool.price ? (
+                      <PriceTag amount={Number(tool.price)} size="md" />
+                    ) : 'Contact'}
                   {tool.price ? (
                     <BuyNowButton
                       productId={tool.id}

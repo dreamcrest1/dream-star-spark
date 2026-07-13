@@ -44,6 +44,7 @@ const DiscountPopup = () => {
   useEffect(() => {
     if (suppressed || shownThisMountRef.current) return;
     try {
+      if (sessionStorage.getItem(SESSION_SHOWN_KEY) === '1') return;
       if (localStorage.getItem(DISCOUNT_SEEN_KEY) === '1') return;
       if (localStorage.getItem(DISCOUNT_KEY)) return;
     } catch { /* ignore */ }
@@ -51,6 +52,7 @@ const DiscountPopup = () => {
     const t = window.setTimeout(() => {
       if (document.body.dataset.checkoutOpen === '1') return;
       shownThisMountRef.current = true;
+      try { sessionStorage.setItem(SESSION_SHOWN_KEY, '1'); } catch { /* ignore */ }
       setOpen(true);
     }, SHOW_DELAY_MS);
     return () => window.clearTimeout(t);

@@ -21,10 +21,11 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
-            <Link to="/" className="inline-block mb-4">
+            <Link to="/" className="inline-flex items-center gap-2 mb-4">
+              <span className="inline-flex items-center justify-center w-7 h-7" aria-hidden="true" />
               <span className="font-display text-xl font-bold tracking-tight">
-                {header.logoTextPink || 'Dream'}
-                <span className="text-primary">{header.logoTextCyan || 'star'}</span>
+                <span className="text-foreground">{header.logoTextPink || 'Dream'}</span>
+                <span style={{ color: '#F97316' }}>{header.logoTextCyan || 'Star'}</span>
               </span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-xs">

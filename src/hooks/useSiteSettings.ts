@@ -4,8 +4,8 @@ import { supabase } from '@/integrations/supabase/client';
 // Defaults that match what we seeded — used as fallback if DB unreachable
 export const DEFAULT_SETTINGS: Record<string, any> = {
   header: {
-    logoTextPink: 'DREAM',
-    logoTextCyan: 'STAR',
+    logoTextPink: 'Dream',
+    logoTextCyan: 'Star',
     navLinks: [
       { name: 'Home', href: '/' },
       { name: 'Products', href: '/products' },

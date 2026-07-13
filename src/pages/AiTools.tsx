@@ -123,6 +123,7 @@ const AiTools = () => {
                     {tool.price ? (
                       <PriceTag amount={Number(tool.price)} size="md" />
                     ) : 'Contact'}
+                  </div>
                   {tool.price ? (
                     <BuyNowButton
                       productId={tool.id}

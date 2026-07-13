@@ -15,16 +15,18 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
-import { aiTools } from '@/data/aiTools';
+import { aiTools as _staticAiTools } from '@/data/aiTools';
 import { guessLogo } from '@/lib/guessLogo';
 import { generateToolContent } from '@/lib/aiToolContent';
 import { parsePlan } from '@/lib/parseDuration';
+import { useAiToolsLive } from '@/hooks/useAiToolsLive';
 
 const WHATSAPP = 'https://wa.me/919991483279';
 
 const AiToolDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const tool = useMemo(() => aiTools.find((t) => String(t.id) === id), [id]);
+  const { tools: aiTools } = useAiToolsLive();
+  const tool = useMemo(() => aiTools.find((t) => String(t.id) === id), [id, aiTools]);
 
   if (!tool) return <Navigate to="/ai-tools" replace />;
 

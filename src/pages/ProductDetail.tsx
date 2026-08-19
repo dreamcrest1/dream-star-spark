@@ -14,6 +14,7 @@ import { trackProductClick } from '@/lib/trackClick';
 import BuyNowButton from '@/components/BuyNowButton';
 import AddToCartButton from '@/components/AddToCartButton';
 import PriceTag from '@/components/PriceTag';
+import { SITE_URL } from '@/lib/siteUrl';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -59,6 +60,19 @@ const ProductDetail = () => {
     { icon: Star, text: '15K+ Happy Customers', color: 'neon-orange' },
   ];
 
+  const productUrl = `${SITE_URL}/product/${product.id}`;
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+      { '@type': 'ListItem', position: 3, name: product.category, item: `${SITE_URL}/products?category=${encodeURIComponent(product.category)}` },
+      { '@type': 'ListItem', position: 4, name: product.name, item: productUrl },
+    ],
+  };
+
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -66,12 +80,14 @@ const ProductDetail = () => {
     description: product.description,
     image: product.image,
     category: product.category,
+    url: productUrl,
     brand: { '@type': 'Brand', name: 'Dreamstar Solution' },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',
       price: product.salePrice ?? product.regularPrice,
       availability: 'https://schema.org/InStock',
+      url: productUrl,
     },
   };
 
@@ -83,7 +99,8 @@ const ProductDetail = () => {
         keywords={`${product.name}, ${product.category}, buy ${product.name} India`}
         image={product.image}
         type="product"
-        jsonLd={productJsonLd}
+        canonical={productUrl}
+        jsonLd={[productJsonLd, breadcrumbJsonLd]}
       />
       <Navbar />
 

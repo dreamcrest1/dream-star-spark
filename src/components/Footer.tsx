@@ -1,7 +1,8 @@
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Instagram, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Instagram, Youtube } from 'lucide-react';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
+import { seoCategories } from '@/lib/seoCategories';
 
 const Footer = forwardRef<HTMLElement>((_, ref) => {
   const { settings } = useSiteSettings();
@@ -18,7 +19,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
       <div aria-hidden className="absolute inset-0 grid-bg-subtle opacity-[0.15] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-2 mb-4">
@@ -70,6 +71,19 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
           </div>
 
           <div>
+            <h4 className="font-display font-semibold text-sm text-foreground mb-4">Categories</h4>
+            <ul className="space-y-2.5">
+              {seoCategories.map((c) => (
+                <li key={c.slug}>
+                  <Link to={`/${c.slug}`} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <h4 className="font-display font-semibold text-sm text-foreground mb-4">Support</h4>
             <ul className="space-y-2.5">
               <li><Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact</Link></li>
@@ -104,6 +118,10 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
                   <span className="text-sm text-muted-foreground">{contact.fullAddress}</span>
                 </li>
               )}
+              <li className="flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-muted-foreground">Support hours: Mon–Sun, 9:00 AM – 9:00 PM IST</span>
+              </li>
             </ul>
           </div>
         </div>

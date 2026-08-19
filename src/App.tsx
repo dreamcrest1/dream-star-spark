@@ -17,6 +17,9 @@ import AiToolDetail from "./pages/AiToolDetail";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 import CategoryLanding from "./pages/CategoryLanding";
+import GroupBuyTools from "./pages/GroupBuyTools";
+import AlternativePage from "./pages/AlternativePage";
+import { altPages } from "./lib/altPages";
 import { seoCategories } from "./lib/seoCategories";
 import WhatsAppButton from "./components/WhatsAppButton";
 import AiConcierge from "./components/AiConcierge";
@@ -72,6 +75,11 @@ const AppShell = () => {
         <Route path="/ai-tools" element={<AiTools />} />
         <Route path="/ai-tools/:id" element={<AiToolDetail />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+
+        <Route path="/group-buy-tools" element={<GroupBuyTools />} />
+        {altPages.map((p) => (
+          <Route key={p.slug} path={`/${p.slug}`} element={<AlternativePage slugProp={p.slug} />} />
+        ))}
 
         {/* SEO category landing pages */}
         {seoCategories.map((c) => (

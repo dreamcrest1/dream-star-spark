@@ -86,6 +86,7 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
           <div>
             <h4 className="font-display font-semibold text-sm text-foreground mb-4">Support</h4>
             <ul className="space-y-2.5">
+              <li><Link to="/group-buy-tools" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Group buy tools</Link></li>
               <li><Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact</Link></li>
               <li><Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Terms</Link></li>
               <li><Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</Link></li>

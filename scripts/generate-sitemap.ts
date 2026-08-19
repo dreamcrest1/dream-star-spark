@@ -25,6 +25,14 @@ const staticEntries: SitemapEntry[] = [
 ]
 
 // SEO category landing pages (keep in sync with src/lib/seoCategories.ts)
+const extraSlugs = [
+  "group-buy-tools",
+  "toolsurf-alternative",
+  "flikover-alternative",
+  "toolszap-alternative",
+  "seotooladda-alternative",
+]
+
 const categorySlugs = [
   "ott-subscriptions",
   "international-ott",
@@ -74,7 +82,7 @@ function generateSitemap(entries: SitemapEntry[]) {
 async function main() {
   const entries: SitemapEntry[] = [
     ...staticEntries,
-    ...categorySlugs.map((s) => ({
+    ...[...categorySlugs, ...extraSlugs].map((s) => ({
       path: `/${s}`,
       changefreq: "weekly" as const,
       priority: "0.8",

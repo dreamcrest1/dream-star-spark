@@ -4,6 +4,7 @@ import { type Product } from '@/data/products';
 import ProductImage from '@/components/ProductImage';
 import BuyNowButton from '@/components/BuyNowButton';
 import AddToCartButton from '@/components/AddToCartButton';
+import { productPath } from '@/lib/productSlug';
 import PriceTag from '@/components/PriceTag';
 
 interface ProductCardProps {
@@ -30,7 +31,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <div className="group relative rounded-xl overflow-hidden bg-card border border-border hover:border-primary/40 hover:shadow-soft transition-all duration-200">
       {/* Image */}
-      <Link to={`/product/${id}`} className="block relative aspect-square overflow-hidden bg-secondary">
+      <Link to={productPath(product)} className="block relative aspect-square overflow-hidden bg-secondary">
         <ProductImage
           src={image}
           name={name}
@@ -51,7 +52,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
       {/* Content */}
       <div className="p-4">
-        <Link to={`/product/${id}`}>
+        <Link to={productPath(product)}>
           <h3 className="font-display text-sm font-semibold text-foreground line-clamp-2 min-h-[2.5rem] group-hover:text-primary transition-colors">
             {name}
           </h3>
@@ -88,7 +89,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md border border-border px-2 text-sm font-semibold text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
           />
           <Link
-            to={`/product/${id}`}
+            to={productPath(product)}
             aria-label="View product details"
             className="inline-flex min-h-11 w-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
           >

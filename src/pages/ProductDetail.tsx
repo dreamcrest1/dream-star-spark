@@ -16,11 +16,13 @@ import AddToCartButton from '@/components/AddToCartButton';
 import PriceTag from '@/components/PriceTag';
 import { SITE_URL } from '@/lib/siteUrl';
 import { buildProductSeo, categoryLandingPath, brandOf } from '@/lib/productSeo';
+import { productPath, findProductByParam } from '@/lib/productSlug';
+import { getEditorial, fillTokens } from '@/lib/productEditorial';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { products } = useProducts();
-  const product = products.find(p => p.id === Number(id));
+  const product = findProductByParam(products, id);
 
 
   // Scroll to top when component mounts or id changes
@@ -50,20 +52,51 @@ const ProductDetail = () => {
     ? Math.round(((product.regularPrice - product.salePrice) / product.regularPrice) * 100) 
     : 0;
 
-  const relatedProducts = products
-    .filter(p => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
+  const editorial = getEditorial(product.id);
+  const curatedRelated = (editorial?.related || [])
+    .map((rid) => products.find((p) => p.id === rid))
+    .filter((p): p is typeof product => !!p && p.id !== product.id);
+  const relatedProducts = [
+    ...curatedRelated,
+    ...products.filter(
+      (p) => p.category === product.category && p.id !== product.id && !curatedRelated.some((c) => c.id === p.id),
+    ),
+  ].slice(0, 4);
 
   const features = [
-    { icon: Shield, text: '1 Year Warranty', color: 'neon-cyan' },
-    { icon: Clock, text: 'Instant Delivery', color: 'neon-pink' },
-    { icon: Zap, text: 'Premium Quality', color: 'neon-purple' },
-    { icon: Star, text: '15K+ Happy Customers', color: 'neon-orange' },
+    { icon: Shield, text: 'Replacement support' },
+    { icon: Clock, text: 'Delivery in ~10 min' },
+    { icon: Zap, text: 'Genuine paid access' },
+    { icon: Star, text: 'WhatsApp help 9AM-9PM' },
   ];
 
-  const productUrl = `${SITE_URL}/product/${product.id}`;
-  const seo = buildProductSeo(product);
+
+  const productUrl = `${SITE_URL}${productPath(product)}`;
+  const generated = buildProductSeo(product);
   const landing = categoryLandingPath(product.category);
+
+  const seo = {
+    title: editorial ? fillTokens(editorial.title, product) : generated.title,
+    description: editorial ? fillTokens(editorial.meta, product) : generated.description,
+    keywords: editorial ? editorial.keywords : generated.keywords,
+    h1: editorial ? editorial.h1 : generated.h1,
+    subheading: editorial ? editorial.card : generated.subheading,
+    faqs: editorial ? editorial.faqs : generated.faqs,
+  };
+  const bodyParagraphs = editorial
+    ? editorial.body.map((t) => fillTokens(t, product))
+    : [product.description];
+  const highlightFeatures = editorial?.features ?? [];
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: seo.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -80,7 +113,7 @@ const ProductDetail = () => {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    description: product.description,
+    description: editorial ? fillTokens(editorial.meta, product) : product.description,
     image: product.image,
     category: product.category,
     url: productUrl,
@@ -103,7 +136,7 @@ const ProductDetail = () => {
         image={product.image}
         type="product"
         canonical={productUrl}
-        jsonLd={[productJsonLd, breadcrumbJsonLd]}
+        jsonLd={[productJsonLd, breadcrumbJsonLd, faqJsonLd]}
       />
       <Navbar />
 
@@ -174,9 +207,13 @@ const ProductDetail = () => {
 
               <p className="font-body text-sm text-muted-foreground mb-4">{seo.subheading}</p>
               
-              <p className="text-muted-foreground font-body text-lg leading-relaxed mb-6">
-                {product.description}
-              </p>
+              <div className="mb-6 space-y-4">
+                {bodyParagraphs.map((para, i) => (
+                  <p key={i} className="text-muted-foreground font-body text-base md:text-lg leading-relaxed">
+                    {para}
+                  </p>
+                ))}
+              </div>
 
               {/* Price */}
               <div className="mb-8">
@@ -195,13 +232,25 @@ const ProductDetail = () => {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 + index * 0.1 }}
-                    className={`flex items-center gap-3 p-3 rounded-xl bg-card/50 border border-${feature.color}/30`}
+                    className="flex items-center gap-3 p-3 rounded-xl bg-card/50 border border-border"
                   >
-                    <feature.icon className={`w-5 h-5 text-${feature.color}`} />
+                    <feature.icon className="w-5 h-5 text-primary" />
                     <span className="text-sm font-body text-foreground">{feature.text}</span>
                   </motion.div>
                 ))}
               </div>
+
+              {highlightFeatures.length > 0 && (
+                <ul className="mb-8 grid gap-2 sm:grid-cols-2">
+                  {highlightFeatures.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-sm font-body text-muted-foreground">
+                      <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
 
               {/* Buy Button */}
               <div className="flex flex-col sm:flex-row gap-3">
@@ -228,7 +277,7 @@ const ProductDetail = () => {
 
               {/* Trust Badges */}
               <div className="mt-6 flex flex-wrap gap-2">
-                {['Secure Payment', 'Trusted Seller', 'Money Back Guarantee'].map((badge) => (
+                {['Secure UPI payment', 'Delivery in ~10 minutes', 'Replacement support'].map((badge) => (
                   <span key={badge} className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                     <CheckCircle className="w-3 h-3 text-green-400" />
                     {badge}
@@ -255,9 +304,18 @@ const ProductDetail = () => {
               ))}
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              Still unsure? <Link to="/contact" className="text-primary hover:underline">Ask us before you pay</Link> — or
-              browse more <Link to={landing} className="text-primary hover:underline">{product.category} plans</Link>.
+              Still unsure? <Link to="/contact" className="text-primary hover:underline">Ask us before you pay</Link> — read our{' '}
+              <Link to="/terms" className="text-primary hover:underline">refund &amp; replacement policy</Link>, or browse more{' '}
+              <Link to={landing} className="text-primary hover:underline">{product.category} plans</Link>.
             </p>
+            <a
+              href={`https://wa.me/919991483279?text=${encodeURIComponent(`Hi, I have a question about ${product.name}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+            >
+              Ask on WhatsApp before you buy
+            </a>
           </section>
 
           {/* Related Products */}

@@ -15,6 +15,7 @@ import BuyNowButton from '@/components/BuyNowButton';
 import AddToCartButton from '@/components/AddToCartButton';
 import PriceTag from '@/components/PriceTag';
 import { SITE_URL } from '@/lib/siteUrl';
+import { buildProductSeo, categoryLandingPath, brandOf } from '@/lib/productSeo';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -61,6 +62,8 @@ const ProductDetail = () => {
   ];
 
   const productUrl = `${SITE_URL}/product/${product.id}`;
+  const seo = buildProductSeo(product);
+  const landing = categoryLandingPath(product.category);
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -68,7 +71,7 @@ const ProductDetail = () => {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
-      { '@type': 'ListItem', position: 3, name: product.category, item: `${SITE_URL}/products?category=${encodeURIComponent(product.category)}` },
+      { '@type': 'ListItem', position: 3, name: product.category, item: `${SITE_URL}${landing}` },
       { '@type': 'ListItem', position: 4, name: product.name, item: productUrl },
     ],
   };
@@ -94,9 +97,9 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen relative">
       <SEO
-        title={`${product.name} – Buy at ₹${(product.salePrice ?? product.regularPrice).toLocaleString()}`}
-        description={product.description.slice(0, 155)}
-        keywords={`${product.name}, ${product.category}, buy ${product.name} India`}
+        title={seo.title}
+        description={seo.description}
+        keywords={seo.keywords}
         image={product.image}
         type="product"
         canonical={productUrl}
@@ -158,13 +161,18 @@ const ProductDetail = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <span className="inline-block px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-display mb-4">
+              <Link
+                to={landing}
+                className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-display mb-4 hover:bg-primary/20 transition-colors"
+              >
                 {product.category}
-              </span>
-              
-              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-                {product.name}
+              </Link>
+
+              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
+                {seo.h1}
               </h1>
+
+              <p className="font-body text-sm text-muted-foreground mb-4">{seo.subheading}</p>
               
               <p className="text-muted-foreground font-body text-lg leading-relaxed mb-6">
                 {product.description}
@@ -229,6 +237,28 @@ const ProductDetail = () => {
               </div>
             </motion.div>
           </div>
+
+          {/* Buyer FAQ — targets research-intent long-tail queries */}
+          <section className="mb-16 max-w-3xl" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" className="font-display text-2xl font-bold text-foreground mb-6">
+              {brandOf(product.name)} in India — common questions
+            </h2>
+            <div className="divide-y divide-border rounded-xl border border-border bg-card">
+              {seo.faqs.map((f) => (
+                <details key={f.q} className="group p-4">
+                  <summary className="cursor-pointer list-none font-display text-sm md:text-base font-semibold text-foreground flex items-center justify-between gap-4">
+                    {f.q}
+                    <span aria-hidden className="text-muted-foreground group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p className="mt-3 font-body text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Still unsure? <Link to="/contact" className="text-primary hover:underline">Ask us before you pay</Link> — or
+              browse more <Link to={landing} className="text-primary hover:underline">{product.category} plans</Link>.
+            </p>
+          </section>
 
           {/* Related Products */}
           {relatedProducts.length > 0 && (

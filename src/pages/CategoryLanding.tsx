@@ -11,8 +11,9 @@ import { useProducts } from '@/hooks/useProducts';
 import { seoCategories, findSeoCategory } from '@/lib/seoCategories';
 import { SITE_URL } from '@/lib/siteUrl';
 
-const CategoryLanding = () => {
-  const { slug } = useParams<{ slug: string }>();
+const CategoryLanding = ({ slugProp }: { slugProp?: string }) => {
+  const params = useParams<{ slug: string }>();
+  const slug = slugProp || params.slug;
   const cat = findSeoCategory(slug);
   const { products } = useProducts();
 

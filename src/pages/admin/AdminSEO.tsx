@@ -3,6 +3,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, AlertTriangle, XCircle, RefreshCw, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { productPath } from '@/lib/productSlug';
 import { supabase } from '@/integrations/supabase/client';
 import AdminLayout from './AdminLayout';
 
@@ -38,7 +39,7 @@ async function discoverRoutes(): Promise<{ path: string; label: string }[]> {
   const { data: blogs } = await supabase.from('blogs').select('slug,title').eq('published', true).limit(50);
   for (const b of blogs || []) base.push({ path: `/blog/${(b as any).slug}`, label: `Blog: ${(b as any).title}` });
   const { data: prods } = await supabase.from('products').select('id,name').limit(20);
-  for (const p of prods || []) base.push({ path: `/product/${(p as any).id}`, label: `Product: ${(p as any).name}` });
+  for (const p of prods || []) base.push({ path: productPath(p as any), label: `Product: ${(p as any).name}` });
   return base;
 }
 

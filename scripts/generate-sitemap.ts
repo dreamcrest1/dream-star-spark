@@ -3,6 +3,8 @@
 import { writeFileSync } from "fs"
 import { resolve } from "path"
 
+import { productPath } from "../src/lib/productSlug"
+
 const BASE_URL = "https://dreamstarsolution.com"
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL
@@ -89,9 +91,9 @@ async function main() {
     })),
   ]
 
-  const products = await fetchRows("products", "id")
+  const products = await fetchRows("products", "id,name")
   for (const p of products) {
-    entries.push({ path: `/product/${p.id}`, changefreq: "weekly", priority: "0.7" })
+    entries.push({ path: productPath(p), changefreq: "weekly", priority: "0.7" })
   }
 
   const blogs = await fetchRows("blogs", "slug", "&published=eq.true")

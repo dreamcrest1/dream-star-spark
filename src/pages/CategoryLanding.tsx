@@ -9,6 +9,7 @@ import SEO from '@/components/SEO';
 import ProductCard from '@/components/ProductCard';
 import { useProducts } from '@/hooks/useProducts';
 import { seoCategories, findSeoCategory } from '@/lib/seoCategories';
+import { productPath } from '@/lib/productSlug';
 import { SITE_URL } from '@/lib/siteUrl';
 
 const CategoryLanding = ({ slugProp }: { slugProp?: string }) => {
@@ -49,7 +50,7 @@ const CategoryLanding = ({ slugProp }: { slugProp?: string }) => {
         '@type': 'ListItem',
         position: i + 1,
         name: p.name,
-        url: `${SITE_URL}/product/${p.id}`,
+        url: `${SITE_URL}${productPath(p)}`,
       })),
     },
   ];

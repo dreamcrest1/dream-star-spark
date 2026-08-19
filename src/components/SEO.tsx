@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
+import { SITE_URL } from '@/lib/siteUrl';
 
 interface SEOProps {
   title?: string;
@@ -26,7 +27,7 @@ const SEO = ({
   const seo = settings.seo || {};
 
   const siteName: string = seo.siteName || 'Dreamstar Solution';
-  const siteUrl: string = seo.siteUrl || 'https://dreamstarsolution.com';
+  const siteUrl: string = seo.siteUrl || SITE_URL;
   const defaultImage: string = seo.ogImage || `${siteUrl}/og-image.jpg`;
 
   const finalTitle = title || seo.defaultTitle || siteName;

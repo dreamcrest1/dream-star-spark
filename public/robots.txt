@@ -1,7 +1,6 @@
 # Dreamstar Solution - robots.txt
 # https://dreamstarsolution.com
 
-# Allow major search engines
 User-agent: Googlebot
 Allow: /
 
@@ -24,12 +23,15 @@ Allow: /
 User-agent: *
 Allow: /
 
-# Disallow unnecessary paths
-Disallow: /assets/
-Disallow: /*.json$
-Disallow: /api/
+# Private / non-indexable areas only.
+# Note: /assets/ must stay crawlable — blocking it prevents Google from
+# rendering the app's CSS and JS.
 Disallow: /admin
 Disallow: /admin/
+Disallow: /my-orders
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /payment/
 
 # Crawl-delay for aggressive bots
 User-agent: AhrefsBot

@@ -1,16 +1,55 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  
+
   # Redirect to HTTPS (uncomment if SSL is enabled)
   # RewriteCond %{HTTPS} off
   # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-  
+
+  # ---- Legacy WordPress URL migration (301) ----
+  # Old WP query-string permalinks -> homepage
+  RewriteCond %{QUERY_STRING} (^|&)p=\d+($|&) [OR]
+  RewriteCond %{QUERY_STRING} (^|&)page_id=\d+($|&)
+  RewriteRule ^$ /? [R=301,L]
+
+  # WooCommerce shop + product archives
+  RewriteRule ^shop/?$ /products [R=301,L]
+  RewriteRule ^product/page/[0-9]+/?$ /products [R=301,L]
+  RewriteRule ^products/page/[0-9]+/?$ /products [R=301,L]
+
+  # WooCommerce product-category -> SEO category landings
+  RewriteRule ^product-category/(indian-)?ott(-subscriptions)?/?$ /ott-subscriptions [R=301,L]
+  RewriteRule ^product-category/international-ott/?$ /international-ott [R=301,L]
+  RewriteRule ^product-category/(ai|ai-tools)/?$ /ai-tools [R=301,L]
+  RewriteRule ^product-category/(writing|writing-tools)/?$ /writing-tools [R=301,L]
+  RewriteRule ^product-category/(software|windows|office).*$ /software-keys [R=301,L]
+  RewriteRule ^product-category/(cloud|cloud-services|storage).*$ /cloud-services [R=301,L]
+  RewriteRule ^product-category/(video|video-editing).*$ /video-editing [R=301,L]
+  RewriteRule ^product-category/(seo|seo-tools).*$ /seo-tools [R=301,L]
+  RewriteRule ^product-category/(lead|lead-generation).*$ /lead-generation [R=301,L]
+  RewriteRule ^product-category/.*$ /categories [R=301,L]
+
+  # WP taxonomy / pagination / feeds
+  RewriteRule ^(category|tag)/.*$ /blog [R=301,L]
+  RewriteRule ^(.*/)?feed/?$ /blog [R=301,L]
+  RewriteRule ^wp-content/.*$ / [R=301,L]
+  RewriteRule ^wp-includes/.*$ / [R=301,L]
+  RewriteRule ^index\.php$ / [R=301,L]
+
+  # Legacy static pages
+  RewriteRule ^about-us/?$ / [R=301,L]
+  RewriteRule ^contact-us/?$ /contact [R=301,L]
+  RewriteRule ^(terms-and-conditions|refund-policy|privacy-policy)/?$ /terms [R=301,L]
+  RewriteRule ^cart/?$ /products [R=301,L]
+  RewriteRule ^checkout/?$ /products [R=301,L]
+  RewriteRule ^my-account/?$ /my-orders [R=301,L]
+
   # SPA Routing - serve index.html for all non-file requests
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [QSA,L]
 </IfModule>
+
 
 # Enable GZIP compression for better performance
 <IfModule mod_deflate.c>

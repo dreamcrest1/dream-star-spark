@@ -1,8 +1,9 @@
 // Mirrors the Dreamcrest catalog (products + AI tools) into this project's tables.
 // Source of truth = Dreamcrest. Items missing from the export are archived, never deleted.
 //
-// Auth (either one):
-//  - header `x-sync-key: <DREAMCREST_SYNC_KEY>`   (used by the hourly cron job)
+// Auth (any one of):
+//  - header `x-cron-token: <db sync_secrets.cron_token>` (hourly pg_cron job)
+//  - header `x-sync-key: <DREAMCREST_SYNC_KEY>`          (external callers)
 //  - Authorization: Bearer <user jwt> of a user with the `admin` role (Sync now button)
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -10,7 +11,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-sync-key",
+    "authorization, x-client-info, apikey, content-type, x-sync-key, x-cron-token",
 };
 
 const json = (body: unknown, status = 200) =>
@@ -105,8 +106,24 @@ Deno.serve(async (req) => {
 
   // ---------- authorize ----------
   let trigger = "cron";
+  let authorized = false;
+
+  // 1. Internal hourly cron: token lives only in the database.
+  const cronToken = req.headers.get("x-cron-token") ?? "";
+  if (cronToken) {
+    const { data: tokenRow } = await db
+      .from("sync_secrets")
+      .select("value")
+      .eq("key", "cron_token")
+      .maybeSingle();
+    authorized = !!tokenRow?.value && tokenRow.value === cronToken;
+    if (!authorized) return json({ error: "Unauthorized" }, 401);
+  }
+
+  // 2. Shared key (external callers), 3. admin session (Sync now button).
   const providedKey = req.headers.get("x-sync-key") ?? "";
-  if (!SYNC_KEY || providedKey !== SYNC_KEY) {
+  if (!authorized && SYNC_KEY && providedKey === SYNC_KEY) authorized = true;
+  if (!authorized) {
     const authHeader = req.headers.get("Authorization") ?? "";
     const token = authHeader.replace(/^Bearer\s+/i, "");
     if (!token) return json({ error: "Unauthorized" }, 401);

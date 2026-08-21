@@ -254,9 +254,11 @@ Deno.serve(async (req) => {
     const productRows: Record<string, unknown>[] = [];
 
     for (const p of products.values()) {
+      // Match on external id first; fall back to name only for rows never synced before,
+      // so existing product ids (and their SEO slugs) survive the first sync.
+      const nameMatch = byName.get(normKey(p.name));
       const match =
-        byExternal.get(p.external_id) ??
-        (byName.get(normKey(p.name))?.external_id ? undefined : byName.get(normKey(p.name)));
+        byExternal.get(p.external_id) ?? (nameMatch && !nameMatch.external_id ? nameMatch : undefined);
       const id = match?.id ?? nextId++;
       if (match) productsUpdated++;
       else productsAdded++;
@@ -340,7 +342,6 @@ Deno.serve(async (req) => {
     if (archToolErr) return await fail(`AI tool archive failed: ${archToolErr.message}`, 500);
 
     const summary = {
-      run_id: runId,
       products_added: productsAdded,
       products_updated: productsUpdated,
       products_archived: archivedProducts?.length ?? 0,
@@ -351,10 +352,10 @@ Deno.serve(async (req) => {
 
     await db
       .from("sync_runs")
-      .update({ ...summary, run_id: undefined, status: "success", finished_at: new Date().toISOString() })
+      .update({ ...summary, status: "success", finished_at: new Date().toISOString() })
       .eq("id", runId);
 
-    return json({ ok: true, ...summary });
+    return json({ ok: true, run_id: runId, ...summary });
   } catch (e) {
     return await fail(e instanceof Error ? e.message : String(e), 500);
   }

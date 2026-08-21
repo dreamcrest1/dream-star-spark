@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 import { aiTools as fallbackTools, type AiTool } from '@/data/aiTools';
 
 /**
@@ -118,6 +119,40 @@ export function useAiToolsLive() {
     if (fresh) return;
     let cancelled = false;
     setLoading(true);
+
+    // Preferred source: the `ai_tools` table, mirrored from Dreamcrest by the
+    // catalog sync. Falls back to the legacy Google Sheet when it's still empty.
+    const loadFromDb = async () => {
+      const { data, error } = await supabase
+        .from('ai_tools')
+        .select('id, name, validity, price, activation, image, description')
+        .eq('active', true)
+        .order('sort_order', { ascending: true })
+        .order('id', { ascending: true });
+      if (error || !data || data.length === 0) return false;
+      const rows: AiTool[] = data.map((t) => ({
+        id: t.id as number,
+        name: t.name ?? '',
+        validity: t.validity ?? '',
+        price: t.price ?? '',
+        activation: t.activation ?? '',
+        image: t.image ?? '',
+        description: t.description ?? '',
+      }));
+      if (cancelled) return true;
+      setTools(rows);
+      writeCache(rows);
+      setError(null);
+      return true;
+    };
+
+    loadFromDb().then((done) => {
+      if (cancelled) return;
+      if (done) { setLoading(false); return; }
+      fetchSheet();
+    });
+
+    const fetchSheet = () =>
     // Cache-bust so the CDN edge serves the latest sheet publish.
     fetch(`${SHEET_CSV_URL}&_=${Date.now()}`, { cache: 'no-store' })
       .then((r) => {
@@ -133,6 +168,7 @@ export function useAiToolsLive() {
       })
       .catch((e) => { if (!cancelled) setError((e as Error).message); })
       .finally(() => { if (!cancelled) setLoading(false); });
+
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

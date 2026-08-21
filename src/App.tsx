@@ -42,6 +42,7 @@ import AdminPageBuilder from "./pages/admin/AdminPageBuilder";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminLeads from "./pages/admin/AdminLeads";
 import AdminPopupNumbers from "./pages/admin/AdminPopupNumbers";
+import AdminCatalogSync from "./pages/admin/AdminCatalogSync";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import MyOrders from "./pages/MyOrders";
@@ -100,6 +101,7 @@ const AppShell = () => {
         <Route path="/admin/orders" element={<AdminOrders />} />
         <Route path="/admin/leads" element={<AdminLeads />} />
         <Route path="/admin/popup-numbers" element={<AdminPopupNumbers />} />
+        <Route path="/admin/catalog-sync" element={<AdminCatalogSync />} />
         <Route path="/admin/analytics" element={<AdminAnalytics />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
         <Route path="/admin/pages" element={<AdminPages />} />

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Package, BarChart3, LogOut, Home,
   Settings, FileText, BookOpen, Tag, Palette, Image, Search,
-  Layout, Layers, Receipt, MessageCircle, Loader2, Phone,
+  Layout, Layers, Receipt, MessageCircle, Loader2, Phone, RefreshCw,
 } from 'lucide-react';
 import { adminSignOut, useAdminSession } from '@/lib/adminAuth';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ const links = [
   { to: '/admin/theme-presets', label: 'Theme Presets', icon: Layers },
   { to: '/admin/media', label: 'Media Library', icon: Image },
   { to: '/admin/brand-rules', label: 'Brand Logo Rules', icon: Tag },
+  { to: '/admin/catalog-sync', label: 'Catalog Sync', icon: RefreshCw },
   { to: '/admin/seo', label: 'SEO Audit', icon: Search },
   { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
 ];

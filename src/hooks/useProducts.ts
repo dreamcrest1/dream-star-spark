@@ -42,6 +42,7 @@ export function useProducts() {
       const { data, error } = await supabase
         .from('products')
         .select('*')
+        .or('active.is.null,active.eq.true')
         .order('id', { ascending: true });
       if (mounted && !error && data && data.length > 0) {
         setProducts((data as unknown as DbProduct[]).map(mapDb));

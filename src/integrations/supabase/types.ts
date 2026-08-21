@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_tools: {
+        Row: {
+          activation: string
+          active: boolean
+          created_at: string
+          description: string
+          external_id: string | null
+          id: number
+          image: string
+          name: string
+          price: string
+          sort_order: number
+          synced_at: string | null
+          updated_at: string
+          validity: string
+        }
+        Insert: {
+          activation?: string
+          active?: boolean
+          created_at?: string
+          description?: string
+          external_id?: string | null
+          id?: number
+          image?: string
+          name: string
+          price?: string
+          sort_order?: number
+          synced_at?: string | null
+          updated_at?: string
+          validity?: string
+        }
+        Update: {
+          activation?: string
+          active?: boolean
+          created_at?: string
+          description?: string
+          external_id?: string | null
+          id?: number
+          image?: string
+          name?: string
+          price?: string
+          sort_order?: number
+          synced_at?: string | null
+          updated_at?: string
+          validity?: string
+        }
+        Relationships: []
+      }
       blogs: {
         Row: {
           author: string
@@ -316,42 +364,51 @@ export type Database = {
       }
       products: {
         Row: {
+          active: boolean
           button_text: string
           category: string
           created_at: string
           description: string
+          external_id: string | null
           external_url: string
           id: number
           image: string
           name: string
           regular_price: number
           sale_price: number | null
+          synced_at: string | null
           updated_at: string
         }
         Insert: {
+          active?: boolean
           button_text?: string
           category?: string
           created_at?: string
           description?: string
+          external_id?: string | null
           external_url?: string
           id: number
           image?: string
           name: string
           regular_price?: number
           sale_price?: number | null
+          synced_at?: string | null
           updated_at?: string
         }
         Update: {
+          active?: boolean
           button_text?: string
           category?: string
           created_at?: string
           description?: string
+          external_id?: string | null
           external_url?: string
           id?: number
           image?: string
           name?: string
           regular_price?: number
           sale_price?: number | null
+          synced_at?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -398,6 +455,54 @@ export type Database = {
           key?: string
           updated_at?: string
           value?: Json
+        }
+        Relationships: []
+      }
+      sync_runs: {
+        Row: {
+          error: string | null
+          finished_at: string | null
+          id: number
+          products_added: number
+          products_archived: number
+          products_updated: number
+          source: string
+          started_at: string
+          status: string
+          tools_added: number
+          tools_archived: number
+          tools_updated: number
+          trigger: string
+        }
+        Insert: {
+          error?: string | null
+          finished_at?: string | null
+          id?: number
+          products_added?: number
+          products_archived?: number
+          products_updated?: number
+          source?: string
+          started_at?: string
+          status?: string
+          tools_added?: number
+          tools_archived?: number
+          tools_updated?: number
+          trigger?: string
+        }
+        Update: {
+          error?: string | null
+          finished_at?: string | null
+          id?: number
+          products_added?: number
+          products_archived?: number
+          products_updated?: number
+          source?: string
+          started_at?: string
+          status?: string
+          tools_added?: number
+          tools_archived?: number
+          tools_updated?: number
+          trigger?: string
         }
         Relationships: []
       }

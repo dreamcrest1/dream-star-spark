@@ -23,6 +23,7 @@ export type Database = {
           external_id: string | null
           id: number
           image: string
+          important_note: string | null
           name: string
           price: string
           sort_order: number
@@ -38,6 +39,7 @@ export type Database = {
           external_id?: string | null
           id?: number
           image?: string
+          important_note?: string | null
           name: string
           price?: string
           sort_order?: number
@@ -53,6 +55,7 @@ export type Database = {
           external_id?: string | null
           id?: number
           image?: string
+          important_note?: string | null
           name?: string
           price?: string
           sort_order?: number
@@ -373,9 +376,17 @@ export type Database = {
           external_url: string
           id: number
           image: string
+          image_alt: string | null
+          important_note: string | null
+          is_hot_selling: boolean | null
           name: string
+          og_image_url: string | null
           regular_price: number
           sale_price: number | null
+          seo_description: string | null
+          seo_keywords: string | null
+          seo_title: string | null
+          slug: string | null
           synced_at: string | null
           updated_at: string
         }
@@ -389,9 +400,17 @@ export type Database = {
           external_url?: string
           id: number
           image?: string
+          image_alt?: string | null
+          important_note?: string | null
+          is_hot_selling?: boolean | null
           name: string
+          og_image_url?: string | null
           regular_price?: number
           sale_price?: number | null
+          seo_description?: string | null
+          seo_keywords?: string | null
+          seo_title?: string | null
+          slug?: string | null
           synced_at?: string | null
           updated_at?: string
         }
@@ -405,9 +424,17 @@ export type Database = {
           external_url?: string
           id?: number
           image?: string
+          image_alt?: string | null
+          important_note?: string | null
+          is_hot_selling?: boolean | null
           name?: string
+          og_image_url?: string | null
           regular_price?: number
           sale_price?: number | null
+          seo_description?: string | null
+          seo_keywords?: string | null
+          seo_title?: string | null
+          slug?: string | null
           synced_at?: string | null
           updated_at?: string
         }
@@ -460,12 +487,17 @@ export type Database = {
       }
       sync_runs: {
         Row: {
+          attempt: number
+          duration_ms: number | null
           error: string | null
+          etag: string | null
           finished_at: string | null
           id: number
+          logs: Json
           products_added: number
           products_archived: number
           products_updated: number
+          retry_of: number | null
           source: string
           started_at: string
           status: string
@@ -475,12 +507,17 @@ export type Database = {
           trigger: string
         }
         Insert: {
+          attempt?: number
+          duration_ms?: number | null
           error?: string | null
+          etag?: string | null
           finished_at?: string | null
           id?: number
+          logs?: Json
           products_added?: number
           products_archived?: number
           products_updated?: number
+          retry_of?: number | null
           source?: string
           started_at?: string
           status?: string
@@ -490,12 +527,17 @@ export type Database = {
           trigger?: string
         }
         Update: {
+          attempt?: number
+          duration_ms?: number | null
           error?: string | null
+          etag?: string | null
           finished_at?: string | null
           id?: number
+          logs?: Json
           products_added?: number
           products_archived?: number
           products_updated?: number
+          retry_of?: number | null
           source?: string
           started_at?: string
           status?: string
@@ -504,7 +546,15 @@ export type Database = {
           tools_updated?: number
           trigger?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sync_runs_retry_of_fkey"
+            columns: ["retry_of"]
+            isOneToOne: false
+            referencedRelation: "sync_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sync_secrets: {
         Row: {

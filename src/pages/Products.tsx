@@ -107,7 +107,7 @@ const Products = () => {
     <div className="min-h-screen relative">
       <SEO
         title="All Products – OTT Subscriptions, AI Tools, SEO & More"
-        description={`Browse ${products.length}+ premium digital products: Netflix, Prime Video, Disney+, ChatGPT, Canva, Adobe and more. Best prices in India. Trusted since 2021.`}
+        description={`Shop the full Dreamstar catalogue: ${products.length}+ OTT subscriptions, AI tools, SEO and software plans with live INR pricing, validity and instant delivery.`}
         keywords="OTT subscriptions India, premium AI tools, Netflix subscription, Canva Pro, Adobe Creative Cloud, group buy tools, digital products India"
       />
       <Navbar />

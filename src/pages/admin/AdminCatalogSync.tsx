@@ -64,7 +64,7 @@ const AdminCatalogSync = () => {
     const v = (setting?.value ?? {}) as { export_url?: string; enabled?: boolean };
     setExportUrl(v.export_url ?? FEED_URL);
     setEnabled(v.enabled !== false);
-    setRuns((runRows ?? []) as SyncRun[]);
+    setRuns((runRows ?? []) as unknown as SyncRun[]);
     setCounts({ products: products.count ?? 0, tools: tools.count ?? 0 });
   };
 

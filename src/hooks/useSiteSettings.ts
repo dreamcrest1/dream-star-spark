@@ -50,10 +50,11 @@ export const DEFAULT_SETTINGS: Record<string, any> = {
   },
   about: {
     eyebrow: 'About Us',
-    titlePink: 'Dreamcrest',
-    titleRest: ' Solutions',
+    titlePink: 'Dreamstar',
+    titleRest: ' Solution',
     body:
-      "Dreamcrest Group is a leading provider of OTT services and group buy tools at discounted prices. Founded in 2021, we've gained over 15,000+ customers and expanded our reach internationally. We're committed to providing genuine digital products at unbeatable prices.",
+      "Dreamstar Solution is a leading provider of OTT services and group buy tools at discounted prices. Founded in 2021, we've gained over 15,000+ customers and expanded our reach internationally. We're committed to providing genuine digital products at unbeatable prices.",
+
     features: [
       'Most Trusted Service Provider Since 2021',
       'Genuine Products with Warranty',

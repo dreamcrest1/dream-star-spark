@@ -36,7 +36,7 @@ const categoryMap: Record<string, string> = {
 const Products = () => {
   const [searchParams] = useSearchParams();
   const categoryFromUrl = searchParams.get('category');
-  const { products } = useProducts();
+  const { products, loading } = useProducts();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -212,6 +212,17 @@ const Products = () => {
             transition={{ delay: 0.2 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"
           >
+            {loading && products.length === 0 &&
+              Array.from({ length: 8 }).map((_, i) => (
+                <div key={`sk-${i}`} className="rounded-xl border border-border overflow-hidden">
+                  <div className="aspect-square bg-muted animate-pulse" />
+                  <div className="p-4 space-y-3">
+                    <div className="h-4 w-3/4 rounded bg-muted animate-pulse" />
+                    <div className="h-4 w-1/3 rounded bg-muted animate-pulse" />
+                    <div className="h-11 w-full rounded bg-muted animate-pulse" />
+                  </div>
+                </div>
+              ))}
             {filteredProducts.map((product, index) => (
               <motion.div
                 key={product.id}
@@ -225,7 +236,7 @@ const Products = () => {
           </motion.div>
 
           {/* No results */}
-          {filteredProducts.length === 0 && (
+          {!loading && filteredProducts.length === 0 && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

@@ -460,12 +460,17 @@ export type Database = {
       }
       sync_runs: {
         Row: {
+          attempt: number
+          duration_ms: number | null
           error: string | null
+          etag: string | null
           finished_at: string | null
           id: number
+          logs: Json
           products_added: number
           products_archived: number
           products_updated: number
+          retry_of: number | null
           source: string
           started_at: string
           status: string
@@ -475,12 +480,17 @@ export type Database = {
           trigger: string
         }
         Insert: {
+          attempt?: number
+          duration_ms?: number | null
           error?: string | null
+          etag?: string | null
           finished_at?: string | null
           id?: number
+          logs?: Json
           products_added?: number
           products_archived?: number
           products_updated?: number
+          retry_of?: number | null
           source?: string
           started_at?: string
           status?: string
@@ -490,12 +500,17 @@ export type Database = {
           trigger?: string
         }
         Update: {
+          attempt?: number
+          duration_ms?: number | null
           error?: string | null
+          etag?: string | null
           finished_at?: string | null
           id?: number
+          logs?: Json
           products_added?: number
           products_archived?: number
           products_updated?: number
+          retry_of?: number | null
           source?: string
           started_at?: string
           status?: string
@@ -504,7 +519,15 @@ export type Database = {
           tools_updated?: number
           trigger?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sync_runs_retry_of_fkey"
+            columns: ["retry_of"]
+            isOneToOne: false
+            referencedRelation: "sync_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sync_secrets: {
         Row: {

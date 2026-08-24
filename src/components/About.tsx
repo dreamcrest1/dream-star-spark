@@ -38,13 +38,14 @@ const About = () => {
               {a.eyebrow || 'About Us'}
             </p>
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-              <span className="text-primary">{a.titlePink || 'Dreamcrest'}</span>
-              {a.titleRest || ' Solutions'}
+              <span className="text-primary">{a.titlePink || 'Dreamstar'}</span>
+              {a.titleRest || ' Solution'}
             </h2>
             <p className="text-muted-foreground font-body text-lg leading-relaxed mb-8">
               {a.body ||
-                "Dreamcrest Group is a leading provider of OTT services and group buy tools at discounted prices. Founded in 2021, we've gained over 15,000+ customers and expanded our reach internationally. We're committed to providing genuine digital products at unbeatable prices."}
+                "Dreamstar Solution is a leading provider of OTT services and group buy tools at discounted prices. Founded in 2021, we've gained over 15,000+ customers and expanded our reach internationally. We're committed to providing genuine digital products at unbeatable prices."}
             </p>
+
 
             <ul className="space-y-4 mb-8">
               {features.map((feature, index) => (

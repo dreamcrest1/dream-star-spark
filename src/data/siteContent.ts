@@ -2,7 +2,7 @@ export const siteContent = {
   company: {
     name: "Dreamstar Solution",
     tagline: "India's Most Trusted & Oldest Multi Platform Service Provider",
-    description: "Dreamcrest Group is a leading provider of OTT services and group buy tools at discounted prices. Founded in 2021, Dreamcrest has gained over 15,000 plus customers and has expanded its reach internationally.",
+    description: "Dreamstar Solution is a leading provider of OTT services and group buy tools at discounted prices. Founded in 2021, Dreamstar Solution has gained over 15,000 plus customers and has expanded its reach internationally.",
     founded: 2021,
     customers: "15,000+",
     products: "200+"

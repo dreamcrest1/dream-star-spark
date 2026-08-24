@@ -13,7 +13,7 @@ const Blog = () => {
     <div className="min-h-screen relative">
       <SEO
         title="Blog – Tips, Guides & Insights on OTT, AI Tools & Streaming"
-        description="Read our latest articles about Netflix, Prime Video, AI tools, productivity software and digital services. Expert tips & honest reviews."
+        description="Guides, comparisons and honest reviews from the Dreamstar team: choosing streaming plans, getting more from AI tools, and saving money on software in India."
         keywords="OTT blog India, streaming guides, AI tools reviews, Netflix tips, Prime Video, productivity blog"
       />
       <Navbar />

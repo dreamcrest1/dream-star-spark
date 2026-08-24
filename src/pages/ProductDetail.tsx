@@ -21,7 +21,7 @@ import { getEditorial, fillTokens } from '@/lib/productEditorial';
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { products } = useProducts();
+  const { products, loading } = useProducts();
   const product = findProductByParam(products, id);
 
 
@@ -30,7 +30,28 @@ const ProductDetail = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
 
+  if (loading && !product) {
+    return (
+      <div className="min-h-screen relative">
+        <Navbar />
+        <main className="relative z-10 pt-24 pb-32 md:pb-24">
+          <div className="container mx-auto px-4 grid gap-8 md:grid-cols-2">
+            <div className="aspect-square rounded-xl bg-muted animate-pulse" />
+            <div className="space-y-4">
+              <div className="h-8 w-3/4 rounded bg-muted animate-pulse" />
+              <div className="h-5 w-1/3 rounded bg-muted animate-pulse" />
+              <div className="h-24 w-full rounded bg-muted animate-pulse" />
+              <div className="h-11 w-full rounded bg-muted animate-pulse" />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   if (!product) {
+
     return (
       <div className="min-h-screen relative">
         <SEO title="Product Not Found" description="The product you are looking for does not exist." noindex />

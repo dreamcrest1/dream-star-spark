@@ -32,27 +32,43 @@ const mapDb = (p: DbProduct): Product => {
   };
 };
 
+// Module-level cache so navigating between pages doesn't refetch / flash old data
+let cachedProducts: Product[] | null = null;
+let inflight: Promise<Product[]> | null = null;
+
+async function fetchProducts(): Promise<Product[]> {
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .or('active.is.null,active.eq.true')
+    .order('id', { ascending: true });
+  if (!error && data && data.length > 0) {
+    return (data as unknown as DbProduct[]).map(mapDb);
+  }
+  return staticProducts;
+}
+
 export function useProducts() {
-  const [products, setProducts] = useState<Product[]>(staticProducts);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState<Product[]>(cachedProducts ?? []);
+  const [loading, setLoading] = useState(!cachedProducts);
 
   useEffect(() => {
+    if (cachedProducts) return;
     let mounted = true;
-    (async () => {
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .or('active.is.null,active.eq.true')
-        .order('id', { ascending: true });
-      if (mounted && !error && data && data.length > 0) {
-        setProducts((data as unknown as DbProduct[]).map(mapDb));
+    inflight = inflight ?? fetchProducts();
+    inflight.then((list) => {
+      cachedProducts = list;
+      inflight = null;
+      if (mounted) {
+        setProducts(list);
+        setLoading(false);
       }
-      if (mounted) setLoading(false);
-    })();
+    });
     return () => { mounted = false; };
   }, []);
 
   return { products, loading };
 }
+
 
 export type { Product };

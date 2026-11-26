@@ -138,7 +138,7 @@ const AiTools = () => {
                     </BuyNowButton>
                   ) : (
                     <a
-                      href="https://wa.me/919991483279"
+                      href="https://wa.me/919176900244"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-primary/50 text-primary text-xs font-bold uppercase tracking-wider hover:bg-primary/10 transition-colors"

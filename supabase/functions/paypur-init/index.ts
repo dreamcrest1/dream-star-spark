@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
 
     // Server-side discount lookup — the source of truth for granted discounts.
     // Match by phone or the last 10 digits so different stored normalisations
-    // (e.g. "+919991483279" vs "9991483279") still resolve to the same lead.
+    // (e.g. "+919176900244" vs "9176900244") still resolve to the same lead.
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false } });
     const digits = phone.replace(/\D/g, '');
     const last10 = digits.slice(-10);

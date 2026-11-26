@@ -4,7 +4,7 @@ import { useSiteSettings } from '@/hooks/useSiteSettings';
 const WhatsAppButton = () => {
   const { settings } = useSiteSettings();
   const contact = settings.contact || {};
-  const phoneNumber = contact.whatsapp || '919991483279';
+  const phoneNumber = contact.whatsapp || '919176900244';
   const message = "Hi! I'm interested in your services at Dreamstar Solution.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

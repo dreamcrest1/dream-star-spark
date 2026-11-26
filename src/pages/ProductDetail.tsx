@@ -330,7 +330,7 @@ const ProductDetail = () => {
               <Link to={landing} className="text-primary hover:underline">{product.category} plans</Link>.
             </p>
             <a
-              href={`https://wa.me/919991483279?text=${encodeURIComponent(`Hi, I have a question about ${product.name}`)}`}
+              href={`https://wa.me/919176900244?text=${encodeURIComponent(`Hi, I have a question about ${product.name}`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"

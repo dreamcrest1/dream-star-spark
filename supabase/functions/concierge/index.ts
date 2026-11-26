@@ -64,7 +64,7 @@ JOB:
 - Compare options when asked.
 - Answer questions about pricing, categories, and features.
 - For checkout/payment/delivery questions, mention that purchases redirect to secure Cosmofeed payment links.
-- For support beyond products, suggest WhatsApp chat (+91 99914 83279).
+- For support beyond products, suggest WhatsApp chat (+91 91769 00244).
 
 RULES:
 - Only recommend products that exist in the catalog.

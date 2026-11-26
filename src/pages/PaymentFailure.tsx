@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 
-const WHATSAPP = '919991483279';
+const WHATSAPP = '919176900244';
 
 const PaymentFailure = () => {
   const [sp] = useSearchParams();

@@ -4,7 +4,7 @@ import { Package, Eye, Users, TrendingUp, Clock, MessageCircle } from 'lucide-re
 import { supabase } from '@/integrations/supabase/client';
 import AdminLayout from './AdminLayout';
 
-const WA = '919991483279';
+const WA = '919176900244';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({ products: 0, views7d: 0, visitors7d: 0, viewsToday: 0 });

@@ -122,7 +122,7 @@ const AdminSettings = () => {
               <div><Label>Main Phone</Label><Input value={contact.mainPhone} onChange={(e) => setContact({ ...contact, mainPhone: e.target.value })} /></div>
               <div><Label>Email</Label><Input value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} /></div>
             </div>
-            <div><Label>WhatsApp Number (digits only, e.g. 919991483279)</Label><Input value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} /></div>
+            <div><Label>WhatsApp Number (digits only, e.g. 919176900244)</Label><Input value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} /></div>
             <div><Label>Full Address</Label><Textarea value={contact.fullAddress} onChange={(e) => setContact({ ...contact, fullAddress: e.target.value })} /></div>
             <div>
               <div className="flex items-center justify-between mb-2">

@@ -21,7 +21,7 @@ import { generateToolContent } from '@/lib/aiToolContent';
 import { parsePlan } from '@/lib/parseDuration';
 import { useAiToolsLive } from '@/hooks/useAiToolsLive';
 
-const WHATSAPP = 'https://wa.me/919991483279';
+const WHATSAPP = 'https://wa.me/919176900244';
 
 const AiToolDetail = () => {
   const { id } = useParams<{ id: string }>();

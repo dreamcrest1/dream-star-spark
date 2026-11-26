@@ -9,9 +9,9 @@ export const siteContent = {
   },
   
   contact: {
-    mainPhone: "+91 99914 83279",
+    mainPhone: "+91 91769 00244",
     phones: [
-      "+91 99914 83279",
+      "+91 91769 00244",
       "+91 97292 13279",
       "+91 91769 00944",
       "+91 80030 78749"
@@ -19,7 +19,7 @@ export const siteContent = {
     email: "dreamstarott@gmail.com",
     address: "320 VGN Tranquil Chennai",
     fullAddress: "D-18 Richmond Heights, Sector 37, Gandhinagar, GJ 382010",
-    whatsapp: "+919991483279"
+    whatsapp: "+919176900244"
   },
   
   relatedBrands: {

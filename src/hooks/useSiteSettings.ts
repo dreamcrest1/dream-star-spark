@@ -23,16 +23,16 @@ export const DEFAULT_SETTINGS: Record<string, any> = {
     poweredByUrl: 'https://cosmofeed.com',
   },
   contact: {
-    mainPhone: '+91 99914 83279',
+    mainPhone: '+91 91769 00244',
     email: 'dreamstarott@gmail.com',
-    whatsapp: '919991483279',
+    whatsapp: '919176900244',
     fullAddress: 'D-18 Richmond Heights, Sector 37, Gandhinagar, GJ 382010',
-    phones: ['+91 99914 83279', '+91 97292 13279', '+91 91769 00944', '+91 80030 78749'],
+    phones: ['+91 91769 00244', '+91 97292 13279', '+91 91769 00944', '+91 80030 78749'],
   },
   social: {
     instagram: 'https://www.instagram.com/dreamstarsolution',
     youtube: 'https://www.youtube.com/@DreamstarSolution',
-    whatsapp: 'https://wa.me/919991483279',
+    whatsapp: 'https://wa.me/919176900244',
   },
   hero: {
     badge: 'Instant Digital Delivery',

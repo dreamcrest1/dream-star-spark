@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 
-const WHATSAPP = '919991483279';
+const WHATSAPP = '919176900244';
 
 const PaymentSuccess = () => {
   const [sp] = useSearchParams();

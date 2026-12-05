@@ -1,3 +1,6 @@
+# Prefer the static app over any legacy PHP default document on cPanel.
+DirectoryIndex index.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -43,6 +46,9 @@
   RewriteRule ^cart/?$ /products [R=301,L]
   RewriteRule ^checkout/?$ /products [R=301,L]
   RewriteRule ^my-account/?$ /my-orders [R=301,L]
+
+  # Serve the homepage after legacy redirects, even if index.php remains.
+  RewriteRule ^$ index.html [L]
 
   # SPA Routing - serve index.html for all non-file requests
   RewriteCond %{REQUEST_FILENAME} !-f

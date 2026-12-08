@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/shop", "destination": "/products", "permanent": true },
+    { "source": "/product/page/:page([0-9]+)", "destination": "/products", "permanent": true },
+    { "source": "/products/page/:page([0-9]+)", "destination": "/products", "permanent": true },
+    { "source": "/product-category/:category((?:indian-)?ott(?:-subscriptions)?)", "destination": "/ott-subscriptions", "permanent": true },
+    { "source": "/product-category/international-ott", "destination": "/international-ott", "permanent": true },
+    { "source": "/product-category/:category(ai|ai-tools)", "destination": "/ai-tools", "permanent": true },
+    { "source": "/product-category/:category(writing|writing-tools)", "destination": "/writing-tools", "permanent": true },
+    { "source": "/product-category/:category((?:software|windows|office).*)", "destination": "/software-keys", "permanent": true },
+    { "source": "/product-category/:category((?:cloud|cloud-services|storage).*)", "destination": "/cloud-services", "permanent": true },
+    { "source": "/product-category/:category((?:video|video-editing).*)", "destination": "/video-editing", "permanent": true },
+    { "source": "/product-category/:category((?:seo|seo-tools).*)", "destination": "/seo-tools", "permanent": true },
+    { "source": "/product-category/:category((?:lead|lead-generation).*)", "destination": "/lead-generation", "permanent": true },
+    { "source": "/product-category/:path*", "destination": "/categories", "permanent": true },
+    { "source": "/category/:path*", "destination": "/blog", "permanent": true },
+    { "source": "/tag/:path*", "destination": "/blog", "permanent": true },
+    { "source": "/:path*/feed", "destination": "/blog", "permanent": true },
+    { "source": "/wp-content/:path*", "destination": "/", "permanent": true },
+    { "source": "/wp-includes/:path*", "destination": "/", "permanent": true },
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/about-us", "destination": "/", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/:page(terms-and-conditions|refund-policy|privacy-policy)", "destination": "/terms", "permanent": true },
+    { "source": "/cart", "destination": "/products", "permanent": true },
+    { "source": "/checkout", "destination": "/products", "permanent": true },
+    { "source": "/my-account", "destination": "/my-orders", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/:path*", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
